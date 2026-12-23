@@ -280,3 +280,176 @@ WHAT COULD NOT BE VERIFIED HERE
 - DecompressionStream is used for the embedded dictionary and
   Bible; browsers without it fall back to fetching the shipped
   text files, so the panel and its files should stay together.
+
+================================================================
+UPDATE — 2026-12-23 (later the same day, at Captain Rick's word):
+"My ghost detector has to support all browsers" and "Give it
+all links to update itself." This is build v1.1.
+================================================================
+
+BROWSER SUPPORT — THE AUDIT AND THE FIXES
+-----------------------------------------
+Every browser API the panels touch was audited, and the gaps
+were closed with the standard fallback for each. Both panels
+(full + demo) got the pass.
+
+1. GZIP UNPACK (dictionary + Bible) — the big one. The loader
+   used new Blob([bytes]).stream().pipeThrough(new
+   DecompressionStream('gzip')) wrapped in new Response(...).
+   Blob.stream() and ReadableStream.pipeThrough do not exist
+   in Safari before v18, so on those Safaris the embedded
+   100,000-word dictionary and the whole Bible would have
+   failed to unpack and only the fetch fallback saved them —
+   and only when the text files sat beside the panel.
+   gdInflate now pumps the DecompressionStream by hand
+   (writer in, reader out, TextDecoder to finish), using only
+   pieces every browser that ships DecompressionStream also
+   ships. It never throws synchronously; failures reject and
+   the file fallback takes over, as before.
+2. WEBAUDIO — AudioContext already took the webkit prefix.
+   OfflineAudioContext now also falls back to
+   webkitOfflineAudioContext (old Safari) before giving up to
+   the live-synthesis EVP path.
+3. MICROPHONE + CAMERA — one shim, gdGetUserMedia: the
+   promise form on navigator.mediaDevices first, then the
+   legacy callback forms (navigator.getUserMedia /
+   webkitGetUserMedia / mozGetUserMedia), then null — and
+   both the EVP recorder and night vision say so plainly when
+   there is no API at all.
+4. EVP RECORDER — MediaRecorder construction is wrapped (a
+   browser that exposes it but refuses to start now gets the
+   plain message, not a dead button); the take's blob type
+   comes from the recorder itself, so Safari's mp4 takes are
+   labeled mp4, not webm; play() promise rejections (autoplay
+   policies) are swallowed instead of surfacing as errors.
+5. NIGHT VISION — video.srcObject falls back to an object
+   URL on browsers without srcObject (old Safari), and close
+   cleans up either way. The SNAPSHOT filter: canvas 2D
+   filters do not exist in Safari, which used to silently
+   save an unfiltered still — the panel now detects support
+   and the snapshot line says plainly when the still is the
+   plain camera frame. (The live view's green effect is CSS
+   and works in Safari; only the still was affected.)
+6. MOTION WATCH — desktop browsers expose DeviceMotionEvent
+   but never fire it, so the watch used to sit at "learning
+   stillness" forever. If no motion data arrives within 3 s
+   of starting, the panel now says exactly that and keeps
+   the watch on. The iOS requestPermission flow (motion and
+   compass) was already handled and is unchanged.
+7. PERMISSIONS — navigator.permissions.query({name:
+   'magnetometer'}) throws synchronously in browsers whose
+   permission-name list doesn't know 'magnetometer'. The
+   call is now wrapped; a throw falls through to trying the
+   sensor directly instead of killing START SENSOR.
+8. CSS — the night-vision overlays used inset:0 alone
+   (Safari 14.5+); explicit top/right/bottom/left now
+   precede it. IndexedDB: the panels do not use it — nothing
+   to fix. speechSynthesis was already guarded everywhere,
+   and the Bible's listen mode already chunks its text for
+   the speech queue (the Chrome long-utterance stall).
+
+WHAT WORKS WHERE (from the audit, stated plainly)
+--------------------------------------------------
+- Chrome (desktop + Android) and Edge: everything — real
+  Magnetometer (behind the 'magnetometer' permission ask),
+  sounds, EVP, recorder (webm), motion, night vision,
+  dictionary + Bible unpacked in-page, speech.
+- Firefox (desktop + Android): NO Magnetometer — Generic
+  Sensor is not shipped for it — so the honest unavailable
+  message + DEMO SWEEP. Everything else works; motion works
+  on Android, and on desktop the watch now reports that no
+  motion data is arriving. DecompressionStream needs
+  Firefox 113+; older Firefox loads the dictionary and
+  Bible from the shipped text files instead.
+- Safari (macOS + iOS), current: NO Magnetometer — same
+  honest message + DEMO SWEEP. Sounds, EVP, recorder (mp4),
+  night vision (snapshot still unfiltered, and the panel
+  says so), speech, motion behind the iOS permission tap.
+  DecompressionStream needs Safari 16.4+; before that the
+  dictionary and Bible load from the shipped text files —
+  keep the panel and its files together.
+- Older browsers generally: webkit audio prefixes, legacy
+  getUserMedia, and the srcObject fallback above; anything
+  still missing degrades to the honest on-panel message.
+- Bare-browser simulation (no audio, no sensors, no
+  recorder, no camera, no decompression, offline) is in the
+  verification run: every tool states its absence plainly —
+  no crashes, no dead buttons, no blank panel.
+
+UPDATES — "GIVE IT ALL LINKS TO UPDATE ITSELF"
+----------------------------------------------
+Both panels now carry an UPDATES box near the foot:
+- The version stamp: v1.1, built 2026-12-23 (rendered onto
+  the panel from the build stamp in the code).
+- Links: the public demo repo
+  (github.com/aarpotech1/captain-ricks-ghost-detector-demo),
+  its releases page, and its README; the demo also links
+  TESTING.md, and the full build also names its private repo
+  (github.com/aarpotech1/captain-ricks-ghost-detector) with a
+  note that the link opens for the owner's GitHub sign-in.
+- CHECK FOR UPDATES: queries the public GitHub API, no key —
+  GET /repos/aarpotech1/captain-ricks-ghost-detector-demo/
+  releases/latest; on 404 (no releases yet) it falls back to
+  GET .../commits?per_page=1 and compares the newest
+  commit's date with this copy's build stamp (one hour of
+  grace, so the push that carries a panel doesn't flag the
+  panel itself). It reports "You're current," or "A NEWER
+  BUILD IS POSTED" and lights up a GET THE NEW BUILD link
+  at the release/repo. Anonymous GitHub API calls are
+  rate-limited per IP; a check that can't get through says
+  so gracefully and the links above it still work.
+- The check is the ONLY network call the page makes, and
+  only when tapped. The panels' honest-limits box now says
+  exactly that (superseding the earlier "no network calls"
+  line), and also names the dictionary/Bible file fallback.
+- Live check of the API shape: the demo repo and its
+  releases page answer HTTP 200 (default branch main, HEAD
+  768c20f at check time), and the commits endpoint was
+  called live from the build sandbox and returned the exact
+  shape the panel parses (sha + commit.committer.date). The
+  releases/latest call itself was rate-limited (HTTP 403)
+  from the sandbox's shared IP at check time; it follows
+  the documented GitHub API pattern, and the panel handles
+  a 403 with the graceful message above.
+- This pass did NOT push to GitHub (a separate push was
+  already in flight). The local package zip was rebuilt
+  with the v1.1 files and is ready for a follow-up push.
+
+VERIFICATION — 2026-12-23 UPDATE (148 checks, 0 failures)
+---------------------------------------------------------
+A fresh headless harness (node vm + stubbed DOM/WebAudio/
+media APIs, written for this pass) booted the panels' real
+script blocks under six simulated browser surfaces —
+Chrome-like, Safari-like, legacy-getUserMedia, webkit-audio-
+only, throwing-permissions, Firefox-like, and a bare
+no-anything browser — plus the demo under two surfaces.
+All script blocks pass node --check. Exercised and passing:
+everything from the earlier 97-check list (17 sounds, 6 EVP
+examples with BACKWARDS/SLOW, the dictionary at exactly
+100,000 distinct words with recount-matched search, the
+end-to-end spike with REM pod + lights + spoken word, the
+spirit box, recorder, motion, ghost light, night vision,
+and the Bible at 66 books / 31,102 verses with exact spot
+verses, resolving ASK references, complete Hunt passages,
+counted search, topical ASK, and PLAY/PAUSE/STOP) — plus
+the new ground: dictionary and Bible loading through the
+file fallback with no DecompressionStream, the recorder and
+night vision running through the legacy getUserMedia shim,
+the unfiltered-snapshot note where canvas filters are
+absent, the motion no-data notice, the sensor starting
+despite a throwing permissions query, graceful absence
+messages for every tool in the bare browser, and the
+update check in all five outcomes (newer release, newer
+commit, current by release, current by commit, and GitHub
+unreachable). The demo still carries the EMF meter only —
+string-swept again after this pass, with the updates box
+the one addition Rick ordered for both panels.
+
+WHAT COULD NOT BE VERIFIED HERE
+-------------------------------
+- Real devices: the first true run of v1.1 on Rick's phone
+  (and any iPhone) is still the live-hardware test, as
+  before. Every browser branch above was exercised against
+  faithful stubs of that browser's API surface.
+- The releases/latest API call from a non-rate-limited
+  address (see UPDATES above).

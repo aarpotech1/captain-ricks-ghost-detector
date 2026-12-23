@@ -77,6 +77,26 @@ DEMO (public): the EMF meter only — ghost-detector-panel.html.
 FULL (private): everything above, plus the build notes and the
 dictionary and Bible text files.
 
+BROWSERS
+Runs in every modern browser — Chrome, Edge, Firefox, Safari
+(desktop, Android, iPhone). Where a browser does not expose
+the magnetometer (notably iPhone Safari and Firefox), the
+panel says so plainly and offers the labeled SIMULATED sweep;
+where a tool's API is missing (an older browser's recorder,
+a camera, a speech voice), that tool states it plainly
+instead of failing. The dictionary and Bible unpack in the
+page where the browser supports it, and load from the text
+files beside the panel where it does not. The full
+per-browser account is in BUILD-NOTES.txt.
+
+UPDATES
+The panel carries an UPDATES box with this program's own
+links — the public demo repo
+(github.com/aarpotech1/captain-ricks-ghost-detector-demo),
+its releases page and README, and the full build's private
+repo — plus a CHECK FOR UPDATES button that asks GitHub
+whether a newer build is posted, and says so when one is.
+
 Licensed under the AARPOTECH Attribution License — see
 LICENSE.txt. The AARPOTECH name rides on the work.
 
