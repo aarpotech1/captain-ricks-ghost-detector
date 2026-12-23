@@ -79,3 +79,204 @@ SENSOR AVAILABILITY, PLAINLY
   The panel will say so and offer only the labeled DEMO SWEEP.
 - Firefox: Generic Sensor API not shipped for Magnetometer — same
   honest-unavailable path, demo sweep only.
+
+================================================================
+UPDATE — 2026-12-23 (same day, at Captain Rick's word, in order):
+libraries, a 100,000-word dictionary, the full tool belt, night
+vision, the Bible, the full/demo packaging split, and the price.
+================================================================
+
+GHOST SOUND LIBRARY (full build)
+---------------------------------
+17 sound effects, all synthesized live with WebAudio — no audio
+files, following the Flatulence Button's synthesis pattern:
+- Whispers & Voices: Distant Whisper, Two Voices Murmuring
+  (layered band-passed noise with syllable envelopes), Woman's
+  Hum (vibrato sawtooth melody through a lowpass), Faint Laughter
+  (descending breathy pulses).
+- Knocks & Footsteps: Three Knocks, Single Knock (pitch-dropping
+  sine thump + noise tap), Footsteps — Wood, Footsteps — Gravel.
+- House Sounds: Door Creak, Floorboard Creak (stick-slip
+  setValueCurve glides through a bandpass), Bump in the Night
+  (deep thump + feedback-delay room echo), Window Rattle,
+  Chain Drag (inharmonic metallic clinks + scrape).
+- Chimes & Music Box: Music Box Lullaby (sine partial stacks,
+  one note deliberately detuned), Single Chime, Wind Chimes,
+  Distant Bell (inharmonic bell partials).
+The section is labeled on the panel: sound effects, synthesized
+in the page — not recordings, not captures.
+
+EVP EXAMPLES — SIMULATED (full build)
+-------------------------------------
+Six named examples: "GET OUT", "I'M COLD", "BEHIND YOU",
+"HELP ME", "DON'T GO", "I SEE YOU". Each is a syllable script
+(vowels as formant targets, fricatives/plosives/nasals as shaped
+noise) rendered with OfflineAudioContext: whispered noise through
+twin bandpass formant filters whose sweeps fall toward the target
+(the reversed-formant character), over a tape-hiss bed with
+random crackle pops, band-limited 280 Hz–3.4 kHz. BACKWARDS
+plays a reversed copy of the rendered buffer; SLOW plays at
+0.55 rate. Where OfflineAudioContext is absent, the same script
+is scheduled live and the panel says the toggles need it.
+Labeled SIMULATED on the panel, in the list, and in the status
+line after every play. Never presented as real recordings.
+
+WORD LIBRARY + WORD MODE (full build)
+-------------------------------------
+Quick bank: 307 words in 8 categories (NAMES 65, FEELINGS 32,
+PLACES 42, ACTIONS 40, OBJECTS 42, WARNINGS 26, FAMILY 26,
+ANSWERS & TIME 34), deduplicated at load, browsable by category
+and searchable; tapping a word displays and speaks it.
+WORD MODE: the detector's event logger calls a hook on every
+logged event; with WORD MODE on, a word is drawn at random from
+the dictionary (or the quick bank until the dictionary loads),
+shown big, spoken in the device speech voice, and logged in
+WORDS DRAWN with the spike's peak (and SIMULATED when the spike
+came from the demo sweep). The panel states plainly: the draw is
+the device's own random pick; a drawn word is NOT a proven
+message from a spirit.
+
+THE 100,000-WORD DICTIONARY (full build)
+----------------------------------------
+Source: the dwyl english-words list (words_alpha.txt, 370,105
+words, public word list). Method: lowercased, filtered to plain
+a–z, deduplicated, sorted; an even alphabetical spread
+(every ~3.7th word) selected exactly 100,000 distinct words —
+verified by count (100,000 lines, 100,000 distinct). The list
+ships as ghost-dictionary.txt and is embedded in the panel
+gzip-compressed (487,232 base64 characters), decompressed in
+page with DecompressionStream, with a fetch of the shipped file
+as fallback. Dictionary search: substring match with a live
+count of matches (recount-verified in testing), results capped
+at 120 tappable chips so the page never chokes.
+
+TOOL BELT (full build) — each tool buttoned, with on/off state
+--------------------------------------------------------------
+- EMF METER: the core above, plus the classic 5-light scale
+  (thresholds 20/30/50/80/120 µT on the total field), driven by
+  the same field pipeline (also in the demo — it is the EMF
+  meter's own dress).
+- SPIRIT BOX — SIMULATED: a web page has no radio receiver, and
+  the panel says so. Synthesized static bursts hopping bandpass
+  frequencies on a sweep timer (speed slider 60–320 ms), with
+  word fragments drawn from the dictionary/quick bank shown on
+  the readout every ~3.4 s, each with a short whisper burst.
+- EVP RECORDER: getUserMedia + MediaRecorder — records REAL
+  room audio; PLAY BACK and PLAY SLOW (0.55 rate, pitch not
+  preserved) on the take. Labeled as a recorder, nothing more.
+- REM POD: arms on the meter's feed via the field hook; a jump
+  of +12 µT over baseline (or a 20 µT sample-to-sample jump with
+  no baseline set) lights the pod and sounds a gated 880 Hz tone
+  until RESET. SIMULATED feed is named when the demo sweep is
+  what triggers it.
+- MOTION SENSOR: devicemotion where exposed; learns a 20-sample
+  stillness baseline, then calls out deviations over 3.0 m/s²
+  as BUMP DETECTED with a beep. iOS permission flow handled;
+  absent API gets the plain unavailable message.
+- GHOST LIGHT: strobing light panel, 1–12 Hz slider, with a
+  flashing-light caution on the panel.
+
+NIGHT VISION (full build)
+--------------------------
+getUserMedia camera view styled as night vision: CSS filter
+chain (grayscale, brightness/contrast gain, green-phosphor
+sepia/hue-rotate tint), grain and vignette overlays, SNAPSHOT
+button that captures a filtered still to an image the user can
+save. Labeled on the panel: a night-vision STYLE view — a phone
+camera is not true infrared and this tool does not sense
+infrared.
+
+THE BIBLE (full build)
+-----------------------
+The complete King James Version, public domain. Source text:
+the structured KJV dataset published by Thiago Bodruk
+(github.com/thiagobodruk/bible, en_kjv.json), converted to the
+shipped kjv-bible.txt (BOOK|name, then chapter:verse|text per
+line). Verified from the shipped text itself: 66 books,
+1,189 chapters, 31,102 verses; Genesis 1:1, John 3:16,
+Psalm 91:1 and Revelation 22:21 spot-checked word for word.
+The text is embedded in the panel gzip-compressed (1,732,912
+base64 characters) with the shipped file as fallback.
+- Reader: book/chapter selects, chapter rendered with verse
+  numbers.
+- LISTEN mode — "listen to the Bible and fight spirits": the
+  Bible has its OWN button row (PLAY / PAUSE / STOP, per Rick's
+  order), reading the opened chapter or passage aloud in the
+  device speech voice, chunked for the speech queue.
+- VERSES FOR THE HUNT shelf: Psalm 91, Psalm 23, Psalm 34:7,
+  Ephesians 6:11–18, Isaiah 54:17, Luke 10:19, 2 Timothy 1:7,
+  Joshua 1:9, Romans 8:31, Mark 16:17 — one tap to read, and
+  PLAY THE WHOLE SHELF ALOUD speaks the set in order.
+- SEARCH THE BIBLE — its own search engine and big button:
+  exact-phrase match first, then all-words match; results carry
+  a true match count and tap-to-open chapter context.
+- ASK THE BIBLE: a topical answer bank (fear, protection,
+  healing, death and comfort, family, anger, money and
+  provision, faith, prayer, spirits and spiritual warfare,
+  hope, forgiveness, strength) mapping question words to real
+  KJV references; every reference in the bank was verified
+  against the shipped text in testing (all resolve). Questions
+  outside the bank fall back to keyword search across the full
+  text. The panel states the answers are the Bible's own
+  verses, found by topic and by the words in the question.
+
+PACKAGING — RICK'S ORDER, 2026-12-23
+------------------------------------
+FULL build (private repo + full zip): the whole kit — EMF
+meter, sound library, EVP examples, quick bank + 100,000-word
+dictionary, tool belt, night vision, Bible.
+DEMO (public repo + demo zip): the EMF meter ONLY (with its
+5-light scale), plainly labeled "DEMO — EMF METER ONLY".
+No spirit box, no recorder, no libraries, no dictionary, no
+night vision, no Bible. The demo panel was string-swept in
+testing to confirm none of the full-only features are in it.
+
+PRICE — RICK'S, 2026-12-23
+--------------------------
+FULL build: $2.99 (against the competitor's $299 — his
+undercut). On the full panel and in the full README, in his
+words: "Theirs: $299 — ours: $2.99. You can't beat that deal
+anywhere." Product slogan, his words, on the full panel:
+"You got a ghost — we'll make it toast."
+The demo stays the free EMF-only demo; no price on it.
+
+VERIFICATION — 2026-12-23 UPDATE (97 checks, 0 failures)
+---------------------------------------------------------
+Headless harness (node vm + stubbed DOM/WebAudio/media APIs)
+ran the panels' real script blocks — all blocks pass
+node --check. Exercised and passing:
+- All 17 library sounds schedule real WebAudio sources.
+- All 6 EVP examples render offline; BACKWARDS/SLOW toggles
+  verified (reversed buffer played at 0.55 rate); status line
+  labels SIMULATED.
+- Dictionary: embedded blob decompressed for real in the test;
+  exactly 100,000 words, all distinct; search counts matched an
+  independent recount; zero-hit search reports 0.
+- End-to-end spike: baseline set -> spike -> REM pod triggered
+  and reset, EMF lights followed the field, event closed ->
+  WORD MODE drew a dictionary word, spoke it, logged it.
+- Spirit box start/stop + fragment draw; EVP recorder
+  record/stop/play/play-slow (0.55); motion watch (absent-API
+  message, baseline learning, BUMP DETECTED, stop); ghost light
+  strobe on/off; night vision open/snapshot/close (stubbed
+  camera stream).
+- Bible: 66 books / 31,102 verses counted from the parsed
+  shipped text; spot verses exact; every ASK bank reference
+  resolves; every Hunt passage complete; chapter render;
+  SEARCH counted results; ASK topical answer; shelf play-all
+  speaks; PLAY/PAUSE/STOP wired.
+- Demo panel: EMF lights driven by the meter both ways;
+  no price, slogan, or full-only feature strings present.
+- Name check: "Captain Rick's Ghost Detector" in the title,
+  heading, README and license of both builds.
+
+WHAT COULD NOT BE VERIFIED HERE
+-------------------------------
+- Live device hardware: real magnetometer stream, microphone
+  takes, camera frames, motion sensors, and speech voices need
+  the Captain's phone. Every one of those paths is coded with
+  its permission and failure branches and was exercised against
+  faithful stubs; the first true run happens on his device.
+- DecompressionStream is used for the embedded dictionary and
+  Bible; browsers without it fall back to fetching the shipped
+  text files, so the panel and its files should stay together.
