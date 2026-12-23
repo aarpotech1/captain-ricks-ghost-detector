@@ -1,0 +1,81 @@
+CAPTAIN RICK'S GHOST DETECTOR — BUILD NOTES
+AARPOTECH · built 2026-12-23
+
+WHAT WAS BUILT
+--------------
+ghost-detector-panel.html — one self-contained file, no network calls,
+no external assets. Dark-steel instrument panel in the house style
+(Share Tech Mono stack, phosphor-green on black, segmented TA-rail bar).
+
+1. EMF METER (the real sensor)
+   - Generic Sensor API `Magnetometer` at 15 Hz, x/y/z in µT.
+   - Total field strength, per-axis readouts, and change-from-baseline.
+   - 48-segment bar, 0–50 µT of change: calm (green) / active (amber) /
+     spike (red) zones.
+   - CALIBRATE button: samples the resting field for 3 s, averages the
+     vector and magnitude, sets the baseline. All readings and events
+     are reported against that baseline.
+   - Spike detection: a rise of +12 µT or more over baseline opens an
+     event; when the field falls back under +6 µT the event closes and
+     is logged with time, peak µT over baseline, and bearing. Re-arming
+     requires the fall below +6 µT, so one spike = one event, counted.
+
+2. GHOST RADAR
+   - Canvas radar, rotating sweep with fading trail (~3.8 s/rev).
+   - Each logged event plots a blip at the bearing of the field-change
+     vector, radius scaled by strength (full scale at +40 µT), fading
+     over ~3 sweeps.
+   - Bearing: direction of the horizontal field-change vector in the
+     device frame (0° = toward the top of the device). Where a compass
+     heading is available (DeviceOrientation / webkitCompassHeading)
+     it is added and the log says "° true"; where it is not, the log
+     says "° (device-relative — no compass on this device)".
+
+3. HONEST LIMITS, ON THE PANEL
+   - If `Magnetometer` is not exposed, permission is denied, or the
+     sensor errors, the panel states exactly that and why — including
+     naming iPhone Safari, which does not expose raw magnetometer
+     readings to web pages.
+   - DEMO SWEEP mode: a simulated field (resting ~45 µT with wander
+     and occasional spikes) feeding the same meter/log/radar pipeline.
+     A dashed SIMULATED banner shows while it runs, the status line
+     says SIMULATED, and demo events are marked SIMULATED in the log.
+     Simulated data is never presented as a reading.
+   - CLEAR LOG button empties the event log and radar blips.
+   - The panel states plainly that the channel also hears wiring,
+     speakers, motors and the Earth — a spike means the field changed;
+     the cause is the Captain's to judge.
+
+WHAT VERIFIED
+-------------
+- File re-read end to end after writing; one leftover expression in
+  the demo generator found and removed.
+- Script extracted and passed `node --check` (syntax valid).
+- Token sweep confirms all paths present in the shipped file:
+  Magnetometer construction, permissions query ('magnetometer'),
+  NotAllowedError / NotReadableError handlers, DeviceOrientation
+  requestPermission + webkitCompassHeading, CALIBRATE flow,
+  DEMO SWEEP + SIMULATED labeling, CLEAR LOG.
+- Confirmed the document contains no http/https references and no
+  external src — the page can make no network calls.
+
+WHAT COULD NOT BE VERIFIED HERE
+-------------------------------
+- Live sensor readings: no browser/device was available to this build,
+  so the Magnetometer stream itself was not exercised. The reading,
+  error, permission-denied, and API-absent branches are all coded and
+  syntax-checked, but the first real run happens on the Captain's
+  device.
+
+SENSOR AVAILABILITY, PLAINLY
+----------------------------
+- Android Chrome (and Chromium browsers with the sensor present):
+  Magnetometer API generally available; Chrome may gate it behind the
+  'magnetometer' permission — the panel asks and reports denial plainly.
+- Desktop Chrome/Edge: API present; many desktops have no magnetometer,
+  in which case readings may be absent or static — the panel reports
+  sensor errors rather than inventing data.
+- iPhone / iPad Safari: NO raw magnetometer access for web pages.
+  The panel will say so and offer only the labeled DEMO SWEEP.
+- Firefox: Generic Sensor API not shipped for Magnetometer — same
+  honest-unavailable path, demo sweep only.

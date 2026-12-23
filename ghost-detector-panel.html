@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAPTAIN RICK'S GHOST DETECTOR — AARPOTECH</title>
+<style>
+  :root{
+    --steel:#1a1d20; --steel2:#23272c; --edge:#3a4046;
+    --phos:#7dff9a; --phos-dim:#2e7d46; --amber:#ffc46b; --red:#ff6b5e;
+    --ink:#c9d1c9; --mono:"Share Tech Mono","Courier New",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0c0e0f;color:var(--ink);font-family:var(--mono);
+       display:flex;justify-content:center;padding:14px}
+  .unit{width:min(680px,100%);background:linear-gradient(180deg,var(--steel2),var(--steel));
+        border:2px solid var(--edge);border-radius:14px;padding:18px 18px 22px;
+        box-shadow:0 0 0 4px #101214,0 18px 40px rgba(0,0,0,.6)}
+  .plate{text-align:center;border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:12px}
+  .plate h1{margin:0;font-size:clamp(19px,4.6vw,28px);letter-spacing:.14em;color:var(--phos);
+            text-shadow:0 0 12px rgba(125,255,154,.45)}
+  .plate .sub{font-size:11px;letter-spacing:.3em;color:#8b968c;margin-top:4px}
+  .lamp-row{display:flex;align-items:center;gap:10px;margin:10px 0 4px}
+  .lamp{width:14px;height:14px;border-radius:50%;background:#444;border:1px solid #222;flex:none}
+  .lamp.live{background:var(--phos);box-shadow:0 0 10px var(--phos)}
+  .lamp.sim{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+  .lamp.err{background:var(--red);box-shadow:0 0 10px var(--red)}
+  #status{font-size:13px;line-height:1.45}
+  .sim-banner{display:none;margin:10px 0;padding:8px 10px;border:2px dashed var(--amber);
+              color:var(--amber);text-align:center;letter-spacing:.25em;font-size:13px}
+  .sim-banner.on{display:block}
+  .big{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+  .readout{flex:1 1 180px;background:#0a0f0b;border:1px solid var(--phos-dim);border-radius:8px;padding:10px 12px}
+  .readout .lbl{font-size:10px;letter-spacing:.25em;color:#8b968c}
+  .readout .val{font-size:34px;color:var(--phos);text-shadow:0 0 10px rgba(125,255,154,.35);line-height:1.1}
+  .readout .val small{font-size:15px}
+  .axes{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .axis{flex:1 1 90px;background:#101312;border:1px solid var(--edge);border-radius:6px;padding:6px 8px;font-size:13px}
+  .axis b{color:var(--phos)}
+  .barwrap{margin-top:14px}
+  .barlbl{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.2em;color:#8b968c;margin-bottom:4px}
+  #bar{display:flex;gap:2px;height:26px}
+  #bar i{flex:1;background:#141816;border-radius:2px}
+  #bar i.on-calm{background:var(--phos);box-shadow:0 0 6px rgba(125,255,154,.6)}
+  #bar i.on-active{background:var(--amber);box-shadow:0 0 6px rgba(255,196,107,.6)}
+  #bar i.on-spike{background:var(--red);box-shadow:0 0 8px rgba(255,107,94,.8)}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  button{font-family:var(--mono);font-size:13px;letter-spacing:.12em;cursor:pointer;
+         background:#2b3036;color:var(--ink);border:1px solid var(--edge);border-radius:8px;
+         padding:11px 14px;flex:1 1 140px}
+  button:active{transform:translateY(1px)}
+  button.primary{background:#14301c;border-color:var(--phos-dim);color:var(--phos)}
+  button:disabled{opacity:.45;cursor:default}
+  .mid{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+  .radarbox{flex:0 0 auto;margin:0 auto;text-align:center}
+  canvas{background:#06130a;border:1px solid var(--phos-dim);border-radius:50%}
+  .brg{font-size:12px;color:#8b968c;margin-top:6px;letter-spacing:.15em}
+  .logbox{flex:1 1 240px;background:#0a0f0b;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;min-height:200px}
+  .logbox h2{margin:0 0 8px;font-size:12px;letter-spacing:.25em;color:#8b968c}
+  #log{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.55;max-height:300px;overflow:auto}
+  #log li{border-bottom:1px dotted #243028;padding:3px 0}
+  #log .none{color:#667066;border-bottom:none}
+  .honest{margin-top:16px;border:1px solid var(--edge);border-radius:8px;padding:10px 12px;
+          font-size:12px;line-height:1.6;color:#a7b3a7;background:#101312}
+  .honest b{color:var(--amber);letter-spacing:.15em}
+</style>
+</head>
+<body>
+<div class="unit">
+  <div class="plate">
+    <h1>CAPTAIN RICK'S GHOST DETECTOR</h1>
+    <div class="sub">EMF FIELD WATCH &middot; AARPOTECH</div>
+  </div>
+
+  <div class="lamp-row">
+    <div class="lamp" id="lamp"></div>
+    <div id="status">Sensor idle. Press START SENSOR — or run DEMO SWEEP if this device won't share its magnetometer.</div>
+  </div>
+
+  <div class="sim-banner" id="simBanner">&#9888; SIMULATED SWEEP — NOT REAL READINGS &#9888;</div>
+
+  <div class="big">
+    <div class="readout">
+      <div class="lbl">TOTAL FIELD</div>
+      <div class="val"><span id="totalUt">&mdash;</span> <small>&micro;T</small></div>
+    </div>
+    <div class="readout">
+      <div class="lbl">CHANGE FROM BASELINE</div>
+      <div class="val"><span id="deltaUt">&mdash;</span> <small>&micro;T</small></div>
+    </div>
+  </div>
+
+  <div class="axes">
+    <div class="axis">X <b id="axX">&mdash;</b> &micro;T</div>
+    <div class="axis">Y <b id="axY">&mdash;</b> &micro;T</div>
+    <div class="axis">Z <b id="axZ">&mdash;</b> &micro;T</div>
+    <div class="axis">BASELINE <b id="baseVal">not set</b></div>
+  </div>
+
+  <div class="barwrap">
+    <div class="barlbl"><span>CALM</span><span>ACTIVE</span><span>SPIKE</span></div>
+    <div id="bar"></div>
+    <div class="barlbl" style="margin-top:4px">
+      <span id="barScale">bar shows change from baseline, 0&ndash;50 &micro;T</span>
+      <span>EVENT at +12 &micro;T over baseline</span>
+    </div>
+  </div>
+
+  <div class="btns">
+    <button class="primary" id="btnStart">START SENSOR</button>
+    <button id="btnCal" disabled>CALIBRATE (3s)</button>
+    <button id="btnDemo">DEMO SWEEP</button>
+    <button id="btnClear">CLEAR LOG</button>
+  </div>
+
+  <div class="mid">
+    <div class="radarbox">
+      <canvas id="radar" width="300" height="300"></canvas>
+      <div class="brg" id="brgLine">GHOST RADAR — no events yet</div>
+    </div>
+    <div class="logbox">
+      <h2>EVENT LOG</h2>
+      <ul id="log"><li class="none">No events logged. A spike of +12 &micro;T or more over baseline counts as one event — counted, never declared.</li></ul>
+    </div>
+  </div>
+
+  <div class="honest">
+    <b>HONEST LIMITS, STATED PLAIN:</b><br>
+    This instrument reads the magnetometer already inside this device, through the
+    browser's Magnetometer sensor API. It measures the magnetic field in this room —
+    wiring, speakers, motors, magnets, the Earth itself all speak on this channel.
+    A spike means the field changed; what caused it is for the Captain to judge.<br>
+    Not every browser hands over the sensor. iPhone Safari does not expose raw
+    magnetometer readings to web pages at all — on such a device this panel will say
+    so, and the only sweep available is DEMO SWEEP, which is simulated and labeled
+    SIMULATED wherever it appears. Simulated data is never presented as a reading.<br>
+    Nothing leaves this device. This page makes no network calls.
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============ helpers & state ============ */
+var $ = function(id){ return document.getElementById(id); };
+var THRESH = 12;        /* µT over baseline that counts as an EVENT */
+var REARM  = THRESH/2;  /* must fall below this before the next event can arm */
+var BAR_MAX = 50;       /* µT of change that fills the bar */
+
+var sensor = null, sensorLive = false;
+var demoOn = false, demoTimer = null, demoTick = 0, demoSpike = 0;
+var baseline = null;            /* {x,y,z,mag} once calibrated */
+var calibrating = false, calibSamples = [], calibUntil = 0;
+var last = null;                /* last processed {x,y,z,mag,delta} */
+var armed = true, curPeak = null; /* current in-progress spike {peak, brg, brgTrue} */
+var headingDeg = null;          /* compass heading of device top, true north, if known */
+var events = [];
+var blips = [];                 /* {angRad, r01, born} */
+var sweep = 0;                  /* radar sweep angle, radians */
+
+/* segmented bar */
+var SEGS = 48, segEls = [];
+(function buildBar(){
+  var bar = $('bar');
+  for (var i=0;i<SEGS;i++){ var s=document.createElement('i'); bar.appendChild(s); segEls.push(s); }
+})();
+function zoneClass(i){
+  var f = i/SEGS;
+  return f < 0.6 ? 'on-calm' : (f < 0.85 ? 'on-active' : 'on-spike');
+}
+function paintBar(delta){
+  var lit = 0;
+  if (typeof delta === 'number' && isFinite(delta))
+    lit = Math.max(0, Math.min(SEGS, Math.round((delta/BAR_MAX)*SEGS)));
+  for (var i=0;i<SEGS;i++)
+    segEls[i].className = i < lit ? zoneClass(i) : '';
+}
+
+/* ============ status / log ============ */
+function setStatus(txt, lampCls){
+  $('status').textContent = txt;
+  $('lamp').className = 'lamp' + (lampCls ? ' ' + lampCls : '');
+}
+function fmt(n, d){ return (typeof n === 'number' && isFinite(n)) ? n.toFixed(d) : '—'; }
+function logEvent(ev){
+  events.push(ev);
+  var ul = $('log');
+  var none = ul.querySelector('.none'); if (none) none.remove();
+  var li = document.createElement('li');
+  li.textContent = ev.time + ' — EVENT +' + fmt(ev.peak,1) + ' µT over baseline' +
+    ' — bearing ' + ev.brgText + (ev.sim ? ' — SIMULATED' : '');
+  ul.insertBefore(li, ul.firstChild);
+  $('brgLine').textContent = 'GHOST RADAR — last event bearing ' + ev.brgText +
+    ', strength +' + fmt(ev.peak,1) + ' µT';
+}
+
+/* ============ bearing ============ */
+/* Change vector in the device's own frame. 0° = toward the top of the device,
+   clockwise. If a compass heading is available it is added for a true bearing. */
+function bearingOf(dx, dy){
+  var dev = (Math.atan2(dx, dy) * 180/Math.PI + 360) % 360;
+  if (headingDeg !== null){
+    return { deg: Math.round((dev + headingDeg) % 360), text: Math.round((dev + headingDeg) % 360) + '° true' };
+  }
+  return { deg: Math.round(dev), text: Math.round(dev) + '° (device-relative — no compass on this device)' };
+}
+
+/* ============ the pipeline (real and demo both feed here) ============ */
+function processField(x, y, z, sim){
+  var mag = Math.sqrt(x*x + y*y + z*z);
+  if (calibrating){
+    calibSamples.push({x:x, y:y, z:z, mag:mag});
+    if (Date.now() >= calibUntil) finishCalibrate();
+  }
+  var delta = null, brg = null;
+  if (baseline){
+    delta = mag - baseline.mag;
+    brg = bearingOf(x - baseline.x, y - baseline.y);
+  }
+  last = {x:x, y:y, z:z, mag:mag, delta:delta};
+
+  $('totalUt').textContent = fmt(mag,1);
+  $('axX').textContent = fmt(x,1);
+  $('axY').textContent = fmt(y,1);
+  $('axZ').textContent = fmt(z,1);
+  $('deltaUt').textContent = (delta === null) ? '—' : (delta >= 0 ? '+' : '') + fmt(delta,1);
+  paintBar(delta === null ? 0 : delta);
+
+  /* spike detection — only against a set baseline */
+  if (baseline && delta !== null){
+    if (armed && delta >= THRESH){
+      armed = false;
+      curPeak = { peak: delta, brg: brg };
+    } else if (!armed && curPeak){
+      if (delta > curPeak.peak) curPeak = { peak: delta, brg: brg };
+      if (delta < REARM){
+        var ev = {
+          time: new Date().toLocaleTimeString(),
+          peak: curPeak.peak,
+          brgText: curPeak.brg.text,
+          sim: !!sim
+        };
+        blips.push({ angRad: (curPeak.brg.deg - 90) * Math.PI/180,
+                     r01: Math.min(1, curPeak.peak/40),
+                     born: Date.now() });
+        logEvent(ev);
+        curPeak = null; armed = true;
+      }
+    }
+  }
+}
+
+/* ============ calibration ============ */
+function startCalibrate(){
+  if (!sensorLive && !demoOn){
+    setStatus('Nothing to calibrate yet — start the sensor or the demo sweep first.', 'err');
+    return;
+  }
+  calibrating = true; calibSamples = []; calibUntil = Date.now() + 3000;
+  $('btnCal').disabled = true;
+  setStatus('Calibrating — hold the device still, sampling this room\u2019s resting field for 3 seconds\u2026',
+            demoOn ? 'sim' : 'live');
+}
+function finishCalibrate(){
+  calibrating = false;
+  $('btnCal').disabled = false;
+  if (!calibSamples.length){
+    setStatus('Calibration got no samples — try again.', 'err');
+    return;
+  }
+  var sx=0, sy=0, sz=0, sm=0;
+  calibSamples.forEach(function(s){ sx+=s.x; sy+=s.y; sz+=s.z; sm+=s.mag; });
+  var n = calibSamples.length;
+  baseline = { x:sx/n, y:sy/n, z:sz/n, mag:sm/n };
+  armed = true; curPeak = null;
+  $('baseVal').textContent = fmt(baseline.mag,1) + ' µT (' + n + ' samples)';
+  setStatus('Baseline set: ' + fmt(baseline.mag,1) + ' µT. Readings now report change from this room\u2019s resting field. Events arm at +' + THRESH + ' µT.',
+            demoOn ? 'sim' : 'live');
+}
+
+/* ============ real sensor ============ */
+function sensorFail(msg){
+  sensorLive = false;
+  $('btnStart').disabled = false;
+  setStatus(msg + ' DEMO SWEEP below still works, and is labeled SIMULATED wherever it appears.', 'err');
+}
+function startSensor(){
+  if (!('Magnetometer' in window)){
+    sensorFail('This browser does not expose a Magnetometer sensor to web pages — no raw EMF readings are available on this device/browser (this includes iPhone Safari). Nothing was faked to fill the gap.');
+    return;
+  }
+  var begin = function(){
+    try {
+      sensor = new Magnetometer({ frequency: 15 });
+    } catch(e){
+      sensorFail('The Magnetometer could not be constructed here (' + e.name + ').');
+      return;
+    }
+    sensor.addEventListener('reading', function(){
+      processField(sensor.x, sensor.y, sensor.z, false);
+    });
+    sensor.addEventListener('error', function(e){
+      if (e.error && e.error.name === 'NotAllowedError')
+        sensorFail('Magnetometer permission was denied by this browser/device.');
+      else if (e.error && e.error.name === 'NotReadableError')
+        sensorFail('The magnetometer exists but could not be read (' + e.error.name + ').');
+      else
+        sensorFail('Magnetometer error: ' + (e.error ? e.error.name : 'unknown') + '.');
+    });
+    try {
+      sensor.start();
+      sensorLive = true;
+      $('btnStart').disabled = true;
+      $('btnCal').disabled = false;
+      setStatus('Sensor live. Calibrate to set this room\u2019s baseline, then walk the room — spikes of +' + THRESH + ' µT over baseline log as events.', 'live');
+    } catch(e){
+      sensorFail('The Magnetometer refused to start (' + e.name + ').');
+    }
+  };
+  /* Chrome gates the sensor behind the 'magnetometer' permission — ask plainly. */
+  if (navigator.permissions && navigator.permissions.query){
+    navigator.permissions.query({ name: 'magnetometer' }).then(function(res){
+      if (res.state === 'denied'){
+        sensorFail('Magnetometer permission is denied for this page in the browser settings.');
+      } else begin();
+    }).catch(function(){ begin(); });
+  } else begin();
+  startCompass();
+}
+
+/* ============ compass (optional, for true bearings) ============ */
+function onOrient(e){
+  if (typeof e.webkitCompassHeading === 'number'){
+    headingDeg = e.webkitCompassHeading; /* iOS: degrees clockwise from north */
+  } else if (e.absolute && typeof e.alpha === 'number'){
+    headingDeg = (360 - e.alpha) % 360;
+  }
+}
+function startCompass(){
+  var attach = function(){
+    window.addEventListener('deviceorientationabsolute', onOrient, true);
+    window.addEventListener('deviceorientation', onOrient, true);
+  };
+  if (typeof DeviceOrientationEvent !== 'undefined' &&
+      typeof DeviceOrientationEvent.requestPermission === 'function'){
+    DeviceOrientationEvent.requestPermission().then(function(state){
+      if (state === 'granted') attach();
+    }).catch(function(){ /* no compass — bearings stay device-relative, panel says so */ });
+  } else attach();
+}
+
+/* ============ demo sweep — SIMULATED, labeled as such ============ */
+function demoField(){
+  demoTick++;
+  var t = demoTick / 10;
+  /* a resting room around 45 µT with a slow wander, in a slowly turning frame */
+  var bx = 20 + 3*Math.sin(t*0.31), by = 32 + 3*Math.cos(t*0.23), bz = 24 + 2*Math.sin(t*0.41);
+  var spike = 0;
+  if (demoSpike > 0){ spike = demoSpike; demoSpike = Math.max(0, demoSpike - 1.6); }
+  else if (Math.random() < 0.006){ demoSpike = 14 + Math.random()*22; spike = demoSpike; }
+  var ang = t*0.15;
+  var sx = Math.cos(ang)*spike, sy = Math.sin(ang)*spike;
+  processField(bx + sx + (Math.random()-0.5)*0.6,
+               by + sy + (Math.random()-0.5)*0.6,
+               bz + (Math.random()-0.5)*0.6, true);
+}
+function toggleDemo(){
+  if (demoOn){
+    demoOn = false;
+    clearInterval(demoTimer); demoTimer = null;
+    $('simBanner').className = 'sim-banner';
+    $('btnDemo').textContent = 'DEMO SWEEP';
+    if (!sensorLive) $('btnCal').disabled = true;
+    setStatus('Demo sweep off. No readings — simulated data was never logged as real.', '');
+    return;
+  }
+  demoOn = true; demoTick = 0; demoSpike = 0;
+  $('simBanner').className = 'sim-banner on';
+  $('btnDemo').textContent = 'STOP DEMO';
+  $('btnCal').disabled = false;
+  demoTimer = setInterval(demoField, 100);
+  setStatus('DEMO SWEEP running — SIMULATED field, not readings. Calibrate against it to watch the event log and radar work.', 'sim');
+}
+
+/* ============ ghost radar ============ */
+var ctx = $('radar').getContext('2d');
+function drawRadar(now){
+  var W = 300, C = W/2, R = C - 8;
+  ctx.clearRect(0,0,W,W);
+  ctx.fillStyle = '#06130a';
+  ctx.beginPath(); ctx.arc(C,C,R,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#2e7d46'; ctx.lineWidth = 1;
+  [0.33, 0.66, 1].forEach(function(f){
+    ctx.beginPath(); ctx.arc(C,C,R*f,0,Math.PI*2); ctx.stroke();
+  });
+  ctx.beginPath();
+  ctx.moveTo(C-R,C); ctx.lineTo(C+R,C); ctx.moveTo(C,C-R); ctx.lineTo(C,C+R);
+  ctx.stroke();
+  ctx.fillStyle = '#7dff9a'; ctx.font = '11px monospace';
+  ctx.fillText('N', C-3, C-R+12);
+  /* sweep with a fading trail */
+  for (var i=0;i<28;i++){
+    var a = sweep - i*0.022;
+    ctx.strokeStyle = 'rgba(125,255,154,' + (0.5*(1 - i/28)) + ')';
+    ctx.beginPath(); ctx.moveTo(C,C);
+    ctx.lineTo(C + R*Math.cos(a), C + R*Math.sin(a)); ctx.stroke();
+  }
+  /* blips fade over ~3 sweeps (sweep period ≈ 3.8 s, blip life 11 s) */
+  blips = blips.filter(function(b){ return now - b.born < 11000; });
+  blips.forEach(function(b){
+    var age = (now - b.born)/11000;
+    var x = C + R*b.r01*Math.cos(b.angRad), y = C + R*b.r01*Math.sin(b.angRad);
+    ctx.fillStyle = 'rgba(255,107,94,' + (1-age) + ')';
+    ctx.beginPath(); ctx.arc(x, y, 5*(1-age*0.5), 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,107,94,' + (0.6*(1-age)) + ')';
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI*2); ctx.stroke();
+  });
+  sweep += 0.028;
+  requestAnimationFrame(drawRadar);
+}
+requestAnimationFrame(drawRadar);
+
+/* ============ wiring ============ */
+$('btnStart').addEventListener('click', startSensor);
+$('btnCal').addEventListener('click', startCalibrate);
+$('btnDemo').addEventListener('click', toggleDemo);
+$('btnClear').addEventListener('click', function(){
+  events = []; blips = [];
+  $('log').innerHTML = '<li class="none">Log cleared. A spike of +12 &micro;T or more over baseline counts as one event — counted, never declared.</li>';
+  $('brgLine').textContent = 'GHOST RADAR — no events yet';
+});
+</script>
+</body>
+</html>
