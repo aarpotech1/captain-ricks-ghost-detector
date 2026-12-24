@@ -1,0 +1,52 @@
+THE BOOK OF NAMES — SOURCES AND CREDITS
+Captain Rick's Ghost Detector — the Spirit Box's name store
+
+The Book of Names holds the name rolls the Spirit Box speaks from.
+Both rolls are United States federal public-domain data: free to
+redistribute, no attribution required. Attribution is given anyway,
+because credit is the house rule.
+
+GIVEN NAMES — names-given.txt — 100,364 distinct names
+  Source: "Baby Names from Social Security Card Applications,
+  National Data", U.S. Social Security Administration — every
+  distinct given name recorded on a Social Security card
+  application from 1880 to the present, sexes merged. (The SSA
+  publishes only names given to at least five babies of one sex in
+  a year.) Public domain (U.S. federal work; also listed CC0 on
+  data.gov).
+  Official home: https://www.ssa.gov/oact/babynames/
+
+SURNAMES — names-surnames.txt — 162,253 distinct names
+  Source: "Frequently Occurring Surnames from the Census of
+  Population and Housing", U.S. Census Bureau — every surname
+  occurring 100 or more times in the 2010 Census. (Counts were in
+  the source file; the Book stores the names, not the tallies.)
+  Public domain (U.S. federal work).
+  Official home: https://www.census.gov/topics/population/
+  genealogy/data/2010_surnames.html
+
+FETCH ROUTE (stated plain, 2026-12-23): ssa.gov and census.gov
+block this build machine's address at their CDN edge (HTTP 403
+from both, verified), so the identical public-domain data was
+fetched from public GitHub mirrors and verified against the
+publishers' own stated figures before use:
+  - Given names: github.com/hackerb9/ssa-baby-names, allnames.txt
+    — the mirror states 100,364 names, Aaban to Zzyzx; the fetched
+    file holds exactly 100,364, AABAN first and ZZYZX last.
+  - Surnames: github.com/NickLiapin/tdcv2,
+    data/sources/us/person/lastName.csv — 162,253 rows built from
+    the Census Bureau's Names_2010Census.csv; the file's head reads
+    Smith 2,442,977 and Johnson 1,932,812, the Census Bureau's
+    published 2010 counts.
+  Regenerate any time with build_names.py, which documents the
+  same route and re-checks the same figures.
+
+THE COUNTED TRUTH (from the built database itself):
+  100,364 given names x 100,364 middle names (drawn from the same
+  given-name roll) x 162,253 surnames
+  = 1,634,363,516,273,488 different full names the Spirit Box can
+  speak — FIRST, MIDDLE and LAST. Rick asked for two million
+  names; the Book holds the parts for over 1.6 quadrillion.
+
+The Book belongs to the Spirit Box alone: no other tool in the
+Detector generates names from these rolls.

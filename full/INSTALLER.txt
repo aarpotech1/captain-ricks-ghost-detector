@@ -1,0 +1,54 @@
+THE HOUSE ROAD — HOW CAPTAIN RICK'S GHOST DETECTOR INSTALLS AND UPDATES
+AARPOTECH · the fleet-wide distribution law (the Captain's word, Dec 23, 2026)
+
+THE ROAD, IN PLAIN WORDS
+  The seed is ONE small file: gd_installer.py, our own house executable
+  (Python 3, standard library only — Windows and Linux). The seed carries
+  no build inside it. Run it and it walks THE HOUSE ROAD:
+
+  1. MICRO INSTALL — the seed fetches the build from our own house only:
+     the aarpotech1 GitHub (the captain-ricks-ghost-detector-demo repo's
+     "house-road" release). Never third-party servers. The installer
+     refuses any other host.
+  2. 1 MB MICRO-TRANSFERS — the build travels as chunks of 1,048,576
+     bytes (the last chunk of a file is smaller), one chunk per transfer,
+     each chunk its own file on the road, listed in manifest.json.
+  3. SLOWER ON PURPOSE — a deliberate pace between chunks (default
+     0.35 s, --pace). The pace is printed on screen, never hidden.
+  4. CHECKSUM AS IT LANDS — every chunk's SHA-256 is verified the moment
+     it lands. A bad chunk is fetched once more; a second failure stops
+     that layer and installs nothing from it.
+  5. BUILD, THEN PURGE — the build lands in rounds (layers): THE PANEL,
+     then THE LIBRARY DATA, then THE MEDIA. Each round: stage, verify,
+     assemble into place, verify every whole file, then PURGE the
+     staging. No construction mess is left on the machine.
+  6. A PEAK METER ON THE INSTALL — before Round 1, the installer runs a
+     BAND CHECK the BT way (Captain Rick's Bandwidth Tester): ping,
+     send and receive, timed both ways. That measured band sets the
+     meter's scale; while chunks land, the install's peak meter
+     (green -> yellow -> red) reads the transfer load against the band
+     and holds its peak.
+
+SIZES, STATED HONEST (this build — see the report for the counted figures)
+  Seed download: gd_installer.py alone (tens of KB).
+  Road download: the manifest's download_bytes — every chunk, counted.
+  Installed size: the manifest's installed_bytes — what stands when
+  she is built. (Chunks carry the files byte for byte, so road download
+  and installed size match apart from the manifest itself.)
+
+COMMANDS
+  Install:   python3 gd_installer.py install [--target DIR] [--pace SEC]
+  Band only: python3 gd_installer.py band
+  Updates ride the same road: re-run install and the house's current
+  manifest is what lands — that is the update, the version-ladder way.
+
+HOUSE SIDE — POSTING THE ROAD (the Captain's taps, from the house)
+  python3 gd_installer.py make-road --from <build folder> --out <road folder>
+  then post manifest.json + the chunks/ folder to the demo repo's
+  "house-road" release. Until that is posted, the installer says so
+  plainly — "THE HOUSE ROAD IS NOT POSTED YET" — and installs nothing.
+  A local road folder (--source DIR) is the bench stand-in and is
+  labeled as one on screen.
+
+NEVER ON THE ROAD: the sealed core key (stan-core.key) is excluded from
+every road and every package by name. No exceptions.

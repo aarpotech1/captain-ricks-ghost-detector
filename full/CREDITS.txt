@@ -1,0 +1,33 @@
+CREDITS — CAPTAIN RICK'S GHOST DETECTOR
+Every person and project whose work helped build her, named with
+what they gave and under what license. Nobody's work rides in her
+unnamed. (The Captain's acknowledgment law, Dec 23, 2026.)
+
+UPDATE +0.1 — NOTES & CREDITS UPDATE, December 23, 2026: version 1.51.1 → 1.61.1 on her papers (the +0.1 lands on the minor number; no behavior changes).
+
+THE MAKERS
+  Captain Rick of AARPOTECH — design, direction, and the word on
+  every build. Sunny at the desk — build and papers. AARPOTECH's own
+  code rides under the license in this folder.
+
+BORROWED — NAMED WITH SOURCE AND LICENSE (full texts aboard)
+  SCOWL — the word list in her dictionary; collective work
+  © 2000–2018 Kevin Atkinson and contributors (SCOWL-COPYRIGHT.txt).
+  sql.js — the database engine beside her library; MIT License,
+  © 2017 the sql.js authors (SQLJS-LICENSE.txt).
+  canvas-gauges — her dial faces; MIT License, © 2016 Mykhailo
+  Stadnyk (CANVAS-GAUGES-LICENSE.txt).
+  The Book of Names — United States federal public-domain data
+  (given names: U.S. Social Security Administration national data),
+  credited anyway because credit is the house rule (NAMES-CREDITS.txt).
+  Entity icons — game-icons.net, CC BY 3.0 (ICON-CREDITS.txt).
+  The King James Bible text in her library — public domain.
+
+LANGUAGES & PLATFORMS — THANKED BY NAME
+  Python — the Python Software Foundation and the Python community
+  (python.org). Her core is written in Python.
+  The web platform — HTML, CSS, and JavaScript, the open standards
+  kept by the W3C and the WHATWG. Her face is written in them.
+
+THE HOUSE'S OWN WORK
+  A full restructure to a database-backed library (v1.2), the census dial and thermometer (v1.51), and session words (v1.51.1) — her gauges, her Spirit Box, and her Book of Names are the house's own build.

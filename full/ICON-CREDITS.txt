@@ -1,0 +1,48 @@
+ICON CREDITS — GHOST & ENTITY LIBRARY (v1.51)
+==============================================
+Every entity in the Ghost Library carries an icon from the
+permissive shelves catalogued for this build. The icons ship in
+the icons/ folder beside the panel, one file per entity.
+
+GAME-ICONS.NET — CC BY 3.0
+--------------------------
+Icons by the contributors of game-icons.net, used under the
+Creative Commons Attribution 3.0 Unported license (CC BY 3.0,
+https://creativecommons.org/licenses/by/3.0/). This credit line
+is the attribution that license asks for.
+
+  By Lorc (https://lorcblog.blogspot.com):
+    ghost.svg (Ghost), specter.svg (Specter), wraith.svg (Wraith),
+    shade.svg (Shade), white-lady.svg (White Lady),
+    headless-horseman.svg (Headless Horseman),
+    doppelganger.svg (Doppelganger), crisis-apparition.svg
+    (Crisis Apparition), shadow-person.svg (Shadow Person),
+    hat-man.svg (Hat Man), residual-haunting.svg (Residual
+    Haunting), intelligent-haunting.svg (Intelligent Haunting),
+    poltergeist.svg (Poltergeist), demon.svg (Demon), imp.svg
+    (Imp), revenant.svg (Revenant), werewolf.svg (Werewolf),
+    banshee.svg (Banshee), black-dog.svg (Black Dog),
+    elemental.svg (Elemental), will-o-wisp.svg (Will-o'-the-Wisp),
+    angel.svg (Angel), ancestral-spirit.svg (Ancestral Spirit),
+    orb.svg (Orb), vortex.svg (Vortex), cold-spot.svg (Cold Spot),
+    old-hag.svg (Old Hag), wendigo.svg (Wendigo), yurei.svg (Yurei)
+
+  By Delapouite (https://delapouite.com):
+    phantom.svg (Phantom), ghoul.svg (Ghoul), vampire.svg
+    (Vampire), zombie.svg (Zombie), church-grim.svg (Church
+    Grim), fairy.svg (Fairy), djinn.svg (Djinn),
+    ectoplasm.svg (Ectoplasm)
+
+  By Sbed (https://opengameart.org/content/95-game-icons):
+    la-llorona.svg (La Llorona)
+
+TABLER ICONS — MIT
+------------------
+  apparition.svg (Apparition) — the "ghost-2" icon from Tabler
+  Icons (https://tabler.io/icons), MIT license, (c) Tabler
+  contributors. Recolored white-on-black to match the set;
+  the Tabler MIT license ships with the set at tabler.io.
+
+The library's words — every description and every story — are
+AARPOTECH's own telling of public folklore, written for this
+program. No text was copied from any source.

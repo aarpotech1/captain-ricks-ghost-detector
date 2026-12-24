@@ -1,0 +1,1910 @@
+{
+ "wordbank": {
+  "NAMES": [
+   "JAMES",
+   "JOHN",
+   "ROBERT",
+   "MICHAEL",
+   "WILLIAM",
+   "RICHARD",
+   "JOSEPH",
+   "THOMAS",
+   "CHARLES",
+   "GEORGE",
+   "FRANK",
+   "EDWARD",
+   "HAROLD",
+   "PAUL",
+   "RAYMOND",
+   "WALTER",
+   "JACK",
+   "HENRY",
+   "ARTHUR",
+   "ALBERT",
+   "EUGENE",
+   "RALPH",
+   "HOWARD",
+   "CARL",
+   "DANIEL",
+   "ERNEST",
+   "STEPHEN",
+   "FRED",
+   "ANTHONY",
+   "SILAS",
+   "SAMUEL",
+   "ISAAC",
+   "EZRA",
+   "MARY",
+   "ELIZABETH",
+   "MARGARET",
+   "DOROTHY",
+   "HELEN",
+   "BETTY",
+   "DONNA",
+   "CAROL",
+   "RUTH",
+   "SHARON",
+   "LAURA",
+   "SARAH",
+   "DEBORAH",
+   "JESSICA",
+   "SHIRLEY",
+   "ANGELA",
+   "MELISSA",
+   "BRENDA",
+   "AMY",
+   "ANNA",
+   "REBECCA",
+   "VIRGINIA",
+   "KATHLEEN",
+   "PAMELA",
+   "MARTHA",
+   "DEBRA",
+   "AMANDA",
+   "STEPHANIE",
+   "CAROLYN",
+   "CHRISTINE",
+   "CLARA",
+   "PEARL"
+  ],
+  "FEELINGS": [
+   "COLD",
+   "AFRAID",
+   "SAD",
+   "LONELY",
+   "ANGRY",
+   "HURT",
+   "LOST",
+   "TIRED",
+   "HAPPY",
+   "PEACEFUL",
+   "CONFUSED",
+   "WORRIED",
+   "SORRY",
+   "GUILTY",
+   "EMPTY",
+   "HEAVY",
+   "NUMB",
+   "RESTLESS",
+   "CALM",
+   "TRAPPED",
+   "FREE",
+   "WAITING",
+   "WATCHING",
+   "LISTENING",
+   "HIDING",
+   "SEARCHING",
+   "HUNGRY",
+   "THIRSTY",
+   "SICK",
+   "DIZZY",
+   "SLEEPY",
+   "HOMESICK"
+  ],
+  "PLACES": [
+   "BASEMENT",
+   "ATTIC",
+   "STAIRS",
+   "HALLWAY",
+   "DOORWAY",
+   "CEMETERY",
+   "CHURCH",
+   "HOSPITAL",
+   "SCHOOL",
+   "PRISON",
+   "ASYLUM",
+   "FARMHOUSE",
+   "BARN",
+   "WOODS",
+   "RIVER",
+   "BRIDGE",
+   "ROAD",
+   "TUNNEL",
+   "CELLAR",
+   "KITCHEN",
+   "BEDROOM",
+   "BATHROOM",
+   "PORCH",
+   "GARDEN",
+   "FIELD",
+   "CROSSROADS",
+   "LIGHTHOUSE",
+   "THEATER",
+   "HOTEL",
+   "ORPHANAGE",
+   "BATTLEFIELD",
+   "MINE",
+   "WELL",
+   "UPSTAIRS",
+   "DOWNSTAIRS",
+   "OUTSIDE",
+   "CLOSET",
+   "NURSERY",
+   "SWAMP",
+   "HARBOR",
+   "DEPOT",
+   "MILL"
+  ],
+  "ACTIONS": [
+   "RUN",
+   "HIDE",
+   "LEAVE",
+   "STAY",
+   "COME",
+   "GO",
+   "LOOK",
+   "LISTEN",
+   "FOLLOW",
+   "WAIT",
+   "HELP",
+   "FIND",
+   "SEEK",
+   "KNOCK",
+   "OPEN",
+   "CLOSE",
+   "PUSH",
+   "PULL",
+   "TOUCH",
+   "WHISPER",
+   "SCREAM",
+   "CRY",
+   "LAUGH",
+   "SING",
+   "PRAY",
+   "DIG",
+   "BURY",
+   "CLIMB",
+   "FALL",
+   "SPEAK",
+   "ANSWER",
+   "BREATHE",
+   "REMEMBER",
+   "FORGET",
+   "PLAY",
+   "DANCE",
+   "WRITE",
+   "READ",
+   "COUNT",
+   "POINT"
+  ],
+  "OBJECTS": [
+   "KEY",
+   "DOOR",
+   "WINDOW",
+   "MIRROR",
+   "CANDLE",
+   "BELL",
+   "CHAIR",
+   "TABLE",
+   "BOOK",
+   "PHOTOGRAPH",
+   "LETTER",
+   "RING",
+   "NECKLACE",
+   "COIN",
+   "KNIFE",
+   "ROPE",
+   "BOX",
+   "CHEST",
+   "CLOCK",
+   "DOLL",
+   "BALL",
+   "LANTERN",
+   "CROSS",
+   "BIBLE",
+   "FLOWER",
+   "STONE",
+   "BONE",
+   "PHONE",
+   "RADIO",
+   "CAMERA",
+   "BICYCLE",
+   "CAR",
+   "TRAIN",
+   "BOAT",
+   "TEDDY",
+   "PIANO",
+   "VIOLIN",
+   "TRUNK",
+   "MAP",
+   "COMPASS",
+   "JOURNAL",
+   "LOCKET"
+  ],
+  "WARNINGS": [
+   "DANGER",
+   "BEWARE",
+   "STOP",
+   "NEVER",
+   "DARKNESS",
+   "EVIL",
+   "DEMON",
+   "CURSED",
+   "DEATH",
+   "BLOOD",
+   "FIRE",
+   "DROWNING",
+   "TRAP",
+   "POISON",
+   "CAREFUL",
+   "WRONG",
+   "LIES",
+   "SECRET",
+   "HIDDEN",
+   "BURIED",
+   "MURDER",
+   "ACCIDENT",
+   "SUFFER",
+   "PAIN",
+   "DEVIL",
+   "CURSE"
+  ],
+  "FAMILY": [
+   "MOTHER",
+   "FATHER",
+   "MOMMY",
+   "DADDY",
+   "SISTER",
+   "BROTHER",
+   "BABY",
+   "CHILD",
+   "DAUGHTER",
+   "SON",
+   "GRANDMOTHER",
+   "GRANDFATHER",
+   "HUSBAND",
+   "WIFE",
+   "FAMILY",
+   "FRIEND",
+   "BOY",
+   "GIRL",
+   "MAN",
+   "WOMAN",
+   "OLD",
+   "YOUNG",
+   "ALONE",
+   "TOGETHER",
+   "LITTLE",
+   "TWINS"
+  ],
+  "ANSWERS & TIME": [
+   "YES",
+   "NO",
+   "MAYBE",
+   "NOW",
+   "LATER",
+   "SOON",
+   "TONIGHT",
+   "MIDNIGHT",
+   "BEFORE",
+   "AFTER",
+   "AGAIN",
+   "ALWAYS",
+   "YESTERDAY",
+   "TOMORROW",
+   "HEAVEN",
+   "HELL",
+   "GOD",
+   "ANGEL",
+   "SPIRIT",
+   "SOUL",
+   "GHOST",
+   "LIGHT",
+   "SHADOW",
+   "PORTAL",
+   "ENERGY",
+   "DEAD",
+   "ALIVE",
+   "ASLEEP",
+   "AWAKE",
+   "DREAM",
+   "ONE",
+   "TWO",
+   "THREE",
+   "SEVEN"
+  ]
+ },
+ "evp": [
+  {
+   "name": "\"GET OUT\"",
+   "said": "the classic — said to be caught in homes and cemeteries alike",
+   "script": [
+    [
+     "p",
+     0,
+     0,
+     0.05
+    ],
+    [
+     "v",
+     "e",
+     0,
+     0.17
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.05
+    ],
+    [
+     "g",
+     0,
+     0,
+     0.08
+    ],
+    [
+     "v",
+     "a",
+     "u",
+     0.36
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.06
+    ]
+   ]
+  },
+  {
+   "name": "\"I'M COLD\"",
+   "said": "said to be heard where a room turns suddenly cold",
+   "script": [
+    [
+     "v",
+     "i",
+     0,
+     0.15
+    ],
+    [
+     "n",
+     0,
+     0,
+     0.09
+    ],
+    [
+     "g",
+     0,
+     0,
+     0.05
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.04
+    ],
+    [
+     "v",
+     "o",
+     0,
+     0.32
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.05
+    ]
+   ]
+  },
+  {
+   "name": "\"BEHIND YOU\"",
+   "said": "the one every investigator hopes not to hear",
+   "script": [
+    [
+     "p",
+     0,
+     0,
+     0.04
+    ],
+    [
+     "v",
+     "e",
+     0,
+     0.1
+    ],
+    [
+     "f",
+     5200,
+     0,
+     0.07
+    ],
+    [
+     "v",
+     "a",
+     0,
+     0.15
+    ],
+    [
+     "n",
+     0,
+     0,
+     0.08
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.04
+    ],
+    [
+     "g",
+     0,
+     0,
+     0.06
+    ],
+    [
+     "v",
+     "u",
+     0,
+     0.3
+    ]
+   ]
+  },
+  {
+   "name": "\"HELP ME\"",
+   "said": "said to be caught near old hospitals and asylums",
+   "script": [
+    [
+     "f",
+     5400,
+     0,
+     0.07
+    ],
+    [
+     "v",
+     "e",
+     0,
+     0.18
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.05
+    ],
+    [
+     "g",
+     0,
+     0,
+     0.05
+    ],
+    [
+     "n",
+     0,
+     0,
+     0.1
+    ],
+    [
+     "v",
+     "i",
+     0,
+     0.28
+    ]
+   ]
+  },
+  {
+   "name": "\"DON'T GO\"",
+   "said": "said to be heard when a session is ending",
+   "script": [
+    [
+     "p",
+     0,
+     0,
+     0.04
+    ],
+    [
+     "v",
+     "o",
+     0,
+     0.26
+    ],
+    [
+     "n",
+     0,
+     0,
+     0.09
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.04
+    ],
+    [
+     "g",
+     0,
+     0,
+     0.06
+    ],
+    [
+     "p",
+     0,
+     0,
+     0.04
+    ],
+    [
+     "v",
+     "o",
+     0,
+     0.38
+    ]
+   ]
+  },
+  {
+   "name": "\"I SEE YOU\"",
+   "said": "said to be caught answering a direct question",
+   "script": [
+    [
+     "v",
+     "i",
+     0,
+     0.13
+    ],
+    [
+     "g",
+     0,
+     0,
+     0.04
+    ],
+    [
+     "f",
+     6600,
+     0,
+     0.17
+    ],
+    [
+     "v",
+     "i",
+     0,
+     0.15
+    ],
+    [
+     "g",
+     0,
+     0,
+     0.05
+    ],
+    [
+     "v",
+     "u",
+     0,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "hunt": [
+  {
+   "label": "PSALM 91",
+   "say": "Psalm 91",
+   "book": "Psalms",
+   "c": 91,
+   "v1": 1,
+   "v2": 16
+  },
+  {
+   "label": "PSALM 23",
+   "say": "Psalm 23",
+   "book": "Psalms",
+   "c": 23,
+   "v1": 1,
+   "v2": 6
+  },
+  {
+   "label": "PSALM 34:7",
+   "say": "Psalm 34 verse 7",
+   "book": "Psalms",
+   "c": 34,
+   "v1": 7,
+   "v2": 7
+  },
+  {
+   "label": "EPHESIANS 6:11–18 — THE WHOLE ARMOUR",
+   "say": "Ephesians 6, verses 11 to 18",
+   "book": "Ephesians",
+   "c": 6,
+   "v1": 11,
+   "v2": 18
+  },
+  {
+   "label": "ISAIAH 54:17",
+   "say": "Isaiah 54 verse 17",
+   "book": "Isaiah",
+   "c": 54,
+   "v1": 17,
+   "v2": 17
+  },
+  {
+   "label": "LUKE 10:19",
+   "say": "Luke 10 verse 19",
+   "book": "Luke",
+   "c": 10,
+   "v1": 19,
+   "v2": 19
+  },
+  {
+   "label": "2 TIMOTHY 1:7",
+   "say": "Second Timothy 1 verse 7",
+   "book": "2 Timothy",
+   "c": 1,
+   "v1": 7,
+   "v2": 7
+  },
+  {
+   "label": "JOSHUA 1:9",
+   "say": "Joshua 1 verse 9",
+   "book": "Joshua",
+   "c": 1,
+   "v1": 9,
+   "v2": 9
+  },
+  {
+   "label": "ROMANS 8:31",
+   "say": "Romans 8 verse 31",
+   "book": "Romans",
+   "c": 8,
+   "v1": 31,
+   "v2": 31
+  },
+  {
+   "label": "MARK 16:17",
+   "say": "Mark 16 verse 17",
+   "book": "Mark",
+   "c": 16,
+   "v1": 17,
+   "v2": 17
+  }
+ ],
+ "topics": [
+  {
+   "topic": "FEAR",
+   "keys": [
+    "fear",
+    "afraid",
+    "scared",
+    "frighten",
+    "anxious",
+    "anxiety",
+    "worry",
+    "worried",
+    "panic"
+   ],
+   "refs": [
+    [
+     "Psalms",
+     56,
+     3
+    ],
+    [
+     "Psalms",
+     23,
+     4
+    ],
+    [
+     "2 Timothy",
+     1,
+     7
+    ],
+    [
+     "Isaiah",
+     41,
+     10
+    ],
+    [
+     "Joshua",
+     1,
+     9
+    ],
+    [
+     "Deuteronomy",
+     31,
+     6
+    ]
+   ]
+  },
+  {
+   "topic": "PROTECTION",
+   "keys": [
+    "protect",
+    "safe",
+    "safety",
+    "danger",
+    "guard",
+    "shield",
+    "attack",
+    "harm"
+   ],
+   "refs": [
+    [
+     "Psalms",
+     91,
+     1
+    ],
+    [
+     "Psalms",
+     91,
+     2
+    ],
+    [
+     "Psalms",
+     91,
+     11
+    ],
+    [
+     "Psalms",
+     34,
+     7
+    ],
+    [
+     "Isaiah",
+     54,
+     17
+    ],
+    [
+     "Psalms",
+     121,
+     7
+    ],
+    [
+     "Psalms",
+     121,
+     8
+    ]
+   ]
+  },
+  {
+   "topic": "HEALING",
+   "keys": [
+    "heal",
+    "sick",
+    "ill",
+    "disease",
+    "pain",
+    "health",
+    "doctor",
+    "cancer",
+    "hurt"
+   ],
+   "refs": [
+    [
+     "Isaiah",
+     53,
+     5
+    ],
+    [
+     "Psalms",
+     103,
+     2
+    ],
+    [
+     "Psalms",
+     103,
+     3
+    ],
+    [
+     "James",
+     5,
+     14
+    ],
+    [
+     "James",
+     5,
+     15
+    ],
+    [
+     "Jeremiah",
+     17,
+     14
+    ],
+    [
+     "Psalms",
+     41,
+     3
+    ]
+   ]
+  },
+  {
+   "topic": "DEATH AND COMFORT",
+   "keys": [
+    "death",
+    "died",
+    "dead",
+    "grief",
+    "grieve",
+    "loss",
+    "comfort",
+    "mourn",
+    "funeral",
+    "bury",
+    "gone"
+   ],
+   "refs": [
+    [
+     "John",
+     11,
+     25
+    ],
+    [
+     "Revelation",
+     21,
+     4
+    ],
+    [
+     "Psalms",
+     23,
+     4
+    ],
+    [
+     "Psalms",
+     34,
+     18
+    ],
+    [
+     "Matthew",
+     5,
+     4
+    ],
+    [
+     "1 Thessalonians",
+     4,
+     13
+    ],
+    [
+     "1 Thessalonians",
+     4,
+     14
+    ]
+   ]
+  },
+  {
+   "topic": "FAMILY",
+   "keys": [
+    "family",
+    "children",
+    "child",
+    "kids",
+    "wife",
+    "husband",
+    "marriage",
+    "home",
+    "mother",
+    "father",
+    "parents",
+    "son",
+    "daughter"
+   ],
+   "refs": [
+    [
+     "Joshua",
+     24,
+     15
+    ],
+    [
+     "Proverbs",
+     22,
+     6
+    ],
+    [
+     "Psalms",
+     127,
+     3
+    ],
+    [
+     "Ephesians",
+     6,
+     4
+    ],
+    [
+     "Exodus",
+     20,
+     12
+    ]
+   ]
+  },
+  {
+   "topic": "ANGER",
+   "keys": [
+    "anger",
+    "angry",
+    "mad",
+    "temper",
+    "wrath",
+    "furious"
+   ],
+   "refs": [
+    [
+     "Proverbs",
+     15,
+     1
+    ],
+    [
+     "James",
+     1,
+     19
+    ],
+    [
+     "James",
+     1,
+     20
+    ],
+    [
+     "Ephesians",
+     4,
+     26
+    ],
+    [
+     "Psalms",
+     37,
+     8
+    ],
+    [
+     "Proverbs",
+     14,
+     29
+    ]
+   ]
+  },
+  {
+   "topic": "MONEY AND PROVISION",
+   "keys": [
+    "money",
+    "debt",
+    "poor",
+    "rich",
+    "bills",
+    "provision",
+    "provide",
+    "needs"
+   ],
+   "refs": [
+    [
+     "Philippians",
+     4,
+     19
+    ],
+    [
+     "Proverbs",
+     22,
+     7
+    ],
+    [
+     "Hebrews",
+     13,
+     5
+    ],
+    [
+     "Proverbs",
+     3,
+     9
+    ],
+    [
+     "Proverbs",
+     3,
+     10
+    ],
+    [
+     "Luke",
+     14,
+     28
+    ]
+   ]
+  },
+  {
+   "topic": "FAITH",
+   "keys": [
+    "faith",
+    "believe",
+    "belief",
+    "doubt",
+    "trust"
+   ],
+   "refs": [
+    [
+     "Hebrews",
+     11,
+     1
+    ],
+    [
+     "Hebrews",
+     11,
+     6
+    ],
+    [
+     "Romans",
+     10,
+     17
+    ],
+    [
+     "Mark",
+     11,
+     22
+    ],
+    [
+     "Mark",
+     11,
+     24
+    ],
+    [
+     "2 Corinthians",
+     5,
+     7
+    ]
+   ]
+  },
+  {
+   "topic": "PRAYER",
+   "keys": [
+    "pray",
+    "prayer",
+    "praying"
+   ],
+   "refs": [
+    [
+     "Philippians",
+     4,
+     6
+    ],
+    [
+     "Matthew",
+     7,
+     7
+    ],
+    [
+     "Mark",
+     11,
+     24
+    ],
+    [
+     "Jeremiah",
+     29,
+     12
+    ],
+    [
+     "1 Thessalonians",
+     5,
+     17
+    ]
+   ]
+  },
+  {
+   "topic": "SPIRITS AND SPIRITUAL WARFARE",
+   "keys": [
+    "spirit",
+    "ghost",
+    "demon",
+    "devil",
+    "evil",
+    "warfare",
+    "fight",
+    "haunted",
+    "haunting",
+    "darkness"
+   ],
+   "refs": [
+    [
+     "Ephesians",
+     6,
+     11
+    ],
+    [
+     "Ephesians",
+     6,
+     12
+    ],
+    [
+     "Ephesians",
+     6,
+     16
+    ],
+    [
+     "Luke",
+     10,
+     19
+    ],
+    [
+     "Mark",
+     16,
+     17
+    ],
+    [
+     "James",
+     4,
+     7
+    ],
+    [
+     "1 John",
+     4,
+     4
+    ],
+    [
+     "Romans",
+     8,
+     31
+    ]
+   ]
+  },
+  {
+   "topic": "HOPE",
+   "keys": [
+    "hope",
+    "hopeless",
+    "future",
+    "tomorrow",
+    "despair",
+    "give up"
+   ],
+   "refs": [
+    [
+     "Jeremiah",
+     29,
+     11
+    ],
+    [
+     "Romans",
+     15,
+     13
+    ],
+    [
+     "Psalms",
+     42,
+     11
+    ],
+    [
+     "Isaiah",
+     40,
+     31
+    ],
+    [
+     "Hebrews",
+     6,
+     19
+    ]
+   ]
+  },
+  {
+   "topic": "FORGIVENESS",
+   "keys": [
+    "forgive",
+    "forgiveness",
+    "guilt",
+    "guilty",
+    "sin",
+    "repent"
+   ],
+   "refs": [
+    [
+     "1 John",
+     1,
+     9
+    ],
+    [
+     "Ephesians",
+     4,
+     32
+    ],
+    [
+     "Matthew",
+     6,
+     14
+    ],
+    [
+     "Colossians",
+     3,
+     13
+    ],
+    [
+     "Psalms",
+     103,
+     12
+    ]
+   ]
+  },
+  {
+   "topic": "STRENGTH",
+   "keys": [
+    "strength",
+    "strong",
+    "weak",
+    "tired",
+    "weary",
+    "endure"
+   ],
+   "refs": [
+    [
+     "Philippians",
+     4,
+     13
+    ],
+    [
+     "Psalms",
+     46,
+     1
+    ],
+    [
+     "Isaiah",
+     40,
+     31
+    ],
+    [
+     "Deuteronomy",
+     31,
+     8
+    ],
+    [
+     "Nehemiah",
+     8,
+     10
+    ]
+   ]
+  }
+ ],
+ "entities": [
+  {
+   "id": "ghost",
+   "name": "Ghost",
+   "category": "APPARITIONS",
+   "icon": "ghost.svg",
+   "aka": "the classic spirit of the dead",
+   "description": "The ghost is the oldest and plainest entry in the whole census: the spirit of a dead person, said to linger where it lived, died, or left something unfinished. Folklore across nearly every culture describes the same figure — a human shape, pale or translucent, aware or half-aware, bound to a place, a person, or an object. Some traditions hold that a ghost does not know it is dead; others say it stays by choice, guarding or grieving. Signs most often reported are a sudden cold, a voice where no one stands, and the feeling of being watched in an empty room.",
+   "story": "A lighthouse keeper on the Great Lakes was found dead at his post one winter, and the light never missed a night afterward — though the log showed weeks where no living keeper was assigned. Fishermen swore they saw a figure trimming the lamp on the darkest nights, and the new keeper, a skeptic, began leaving a second cup of coffee on the stove out of respect. He said he never saw anything. He also said the cup was empty some mornings, and the stove was cold.",
+   "signs": [
+    "cold_drop",
+    "evp_voice",
+    "figure_seen",
+    "dread",
+    "name_called",
+    "orbs"
+   ],
+   "notes": "The all-round hunt: EMF meter for field spikes, EVP recorder and Captain Rick's Spirit Box for voices, the Lens Rack for anything the eye half-catches. Run the Thermometer's Cold Spot Watch — ghosts are the cold's oldest explanation."
+  },
+  {
+   "id": "apparition",
+   "name": "Apparition",
+   "category": "APPARITIONS",
+   "icon": "apparition.svg",
+   "aka": "a visible manifestation of a spirit",
+   "description": "An apparition is any visible appearance of a spirit — the seeing itself, whatever form it takes. Where a ghost is the being, the apparition is the event: a figure in the doorway, a face in the window, a shape on the stairs that is gone when you look twice. Reports range from solid, lifelike figures mistaken for living people to wisps no clearer than heat shimmer. Apparitions are the rarest of the classic reports and the most prized by investigators, because a thing seen can sometimes be caught by a camera standing beside the witness.",
+   "story": "A night nurse in an old county hospital told of a woman in a gray dress who rode the elevator between the third floor and the basement, always at the quiet hour before dawn. She never spoke and never rode up. Security footage, reviewed after the nurse quit, showed the elevator doors opening on an empty car, again and again, at 3:12 a.m. — the floor indicator lit for a basement that had been sealed since 1974.",
+   "signs": [
+    "figure_seen",
+    "cold_drop",
+    "lights_flicker",
+    "dread"
+   ],
+   "notes": "Camera work first: the Night Vision lens rack and snapshot button are the tools for a thing that shows itself. Keep the EMF meter running beside the camera — a spike at the moment of a sighting is the pairing hunters look for."
+  },
+  {
+   "id": "specter",
+   "name": "Specter",
+   "category": "APPARITIONS",
+   "icon": "specter.svg",
+   "aka": "a dreaded visible ghost; a haunting presence",
+   "description": "A specter is a ghost under its darker name — a visible spirit whose appearance carries dread with it, often taken as an omen. The word comes down from Latin spectrum, an appearance or image, and old writers used it for any phantom that showed itself to frighten or to warn. Specters in the tales are rarely chatty; they point, they stare, they stand where a death happened or will happen. Where a ghost may simply be lost, a specter is usually reported with purpose — and the purpose is seldom good news for the one who sees it.",
+   "story": "On a moor road in the old country, coach drivers once refused the midnight run past a certain mile-marker, where a tall specter in a winding sheet was said to step into the road and raise one arm. A young driver laughed at the tale and took the run — and came back at dawn walking, leading his horse, refusing to say more than this: 'It did not stop me. It only pointed — down the road, the way I was going.' He never drove that road again, in daylight or dark.",
+   "signs": [
+    "figure_seen",
+    "dread",
+    "cold_drop",
+    "animal_react"
+   ],
+   "notes": "Specter reports are sighting reports: Lens Rack up, snapshot ready. Animals are said to sense them first — if the dog will not enter a room, run the EMF meter and the Cold Spot Watch there before you follow."
+  },
+  {
+   "id": "phantom",
+   "name": "Phantom",
+   "category": "APPARITIONS",
+   "icon": "phantom.svg",
+   "aka": "an illusion-like apparition; phantom ships, armies and coaches",
+   "description": "A phantom is an apparition with a dreamlike, unreal quality — seen clearly, yet understood even by the witness to be impossible. The folklore is full of phantom things larger than people: phantom ships sailing against the wind, phantom armies fighting silent battles, phantom coaches that pass without a sound of hooves. A phantom seems to belong to the place and the moment rather than to a soul; it appears, it performs its scene, and it is gone, leaving the witness unsure whether to trust his own eyes. Phantom reports often come at dusk, in fog, or at sea.",
+   "story": "Sailors off Nova Scotia have told for two centuries of a burning ship seen in the strait — masts and sails all aflame, yet never consumed, gone when a boat rows out to her. In 1928 a whole harbor village watched her burn for an hour. The next morning's papers carried the wreck of a steamer lost with all hands in those same waters — three days before the village saw her burn.",
+   "signs": [
+    "figure_seen",
+    "mist",
+    "dread",
+    "music"
+   ],
+   "notes": "Phantoms are visual and distant — the Lens Rack's SPECTRAL and EDGE lenses are made for this, pulling a shape out of dusk and fog. Sound rarely comes with them, so a silent EVP session beside a loud sighting fits the pattern."
+  },
+  {
+   "id": "wraith",
+   "name": "Wraith",
+   "category": "APPARITIONS",
+   "icon": "wraith.svg",
+   "aka": "a ghostly double seen as an omen of death",
+   "description": "The wraith, from Scots folklore, is the ghostly image of a living person — or a spectral form of someone newly dead — whose appearance foretells death. To see your own wraith was the grimmest omen of all; to see another's meant their end was near. Wraiths are described as exact likenesses, down to the clothes, but with the color and warmth drained out of them, like a photograph of the person left in the rain. In some tales the wraith comes to fetch the dying; in others it is simply the soul, seen a moment out of its body.",
+   "story": "A Scottish minister was called late to a dying parishioner and met the man himself on the path, walking briskly toward the village in his Sunday coat. 'You're mending, then,' the minister said — and the figure passed without a word and was gone at the bend. At the house, the family said he had died ten minutes before, without waking. The minister preached the funeral and told the story once, and would never tell it again.",
+   "signs": [
+    "figure_seen",
+    "dreams",
+    "dread",
+    "cold_drop"
+   ],
+   "notes": "A wraith is a sighting, not a session — there is little to sweep for. If a double is reported, note the time to the minute; folklore says the hour matters. The library's SENSE match weighs dreams and dread heavily for this one."
+  },
+  {
+   "id": "shade",
+   "name": "Shade",
+   "category": "APPARITIONS",
+   "icon": "shade.svg",
+   "aka": "a shadow-spirit of the dead, from the ancient underworld",
+   "description": "The shade is among the oldest ghost-words in the world: in Greek and Roman belief, the dead went down as shades — shadow-selves, dim and thirsty for life, crowding the banks of the underworld rivers. A shade is not the full person but their shadow cast into death: it remembers, it grieves, but it has no warmth and no strength unless the living give it attention. In modern reports the word fits the faintest class of apparition — a darkness shaped like a person, more an absence of light than a presence, seen at the edge of vision.",
+   "story": "Odysseus, in the oldest ghost story the West kept, sailed to the edge of the world and dug a pit, and the shades came crowding up out of the dark — first strangers, then comrades, then his own mother, who had been alive when he left home. Three times he tried to hold her, and three times his arms closed on empty air, and she told him this is the law of the dead: the sinews no longer hold the flesh, and the soul flits away like a dream.",
+   "signs": [
+    "shadow_seen",
+    "cold_drop",
+    "dread",
+    "whisper"
+   ],
+   "notes": "Shades belong to dark rooms and peripheral vision: run the Night Vision lens and the Ghost Light, and work the edges of the room with the EMF meter. Whispers on the EVP recorder fit a shade better than a voice on the spirit box."
+  },
+  {
+   "id": "white-lady",
+   "name": "White Lady",
+   "category": "APPARITIONS",
+   "icon": "white-lady.svg",
+   "aka": "the lady in white; the most-reported ghost in the world",
+   "description": "If the census had a most-wanted poster, it would be her: a woman in a long white dress, seen in castles, manor houses, country roads and cemeteries on every continent. The White Lady's stories follow a pattern — she died grieving, betrayed, or waiting: for a lover, a child, a wedding that never came. She is usually sorrowful rather than frightening, gliding a fixed route — a corridor, a staircase, a stretch of road where she is sometimes picked up by drivers and vanishes from the back seat. Many great houses keep one; some roads have had the same lady for three hundred years.",
+   "story": "On a road outside a dozen towns — the tale travels — a driver picks up a young woman in white at a lonely bend, cold and quiet, and she gives an address in the village. When the car arrives, the seat behind him is empty, and the people at the house go pale: their daughter, dressed for a dance she never reached, has been dead fifty years. The driver finds her shawl still folded on the back seat, damp, as if from standing in the night air.",
+   "signs": [
+    "figure_seen",
+    "crying",
+    "cold_drop",
+    "scent",
+    "music"
+   ],
+   "notes": "A visual classic: Lens Rack on the route she walks, at the hour she walks it. Crying on an EVP take and a sudden smell of perfume are her calling cards — keep the recorder rolling and the Cold Spot Watch on."
+  },
+  {
+   "id": "headless-horseman",
+   "name": "Headless Horseman",
+   "category": "APPARITIONS",
+   "icon": "headless-horseman.svg",
+   "aka": "the dullahan; the headless rider of the roads",
+   "description": "The headless rider gallops through the folklore of Ireland, Germany, and America alike: in Ireland he is the Dullahan, a fairy rider carrying his head under his arm, whose stopping at a house means a death inside; in Washington Irving's Sleepy Hollow he is a Hessian soldier who lost his head to a cannonball and rides the glen hunting for it. He belongs to roads, bridges and churchyards at night, and the sound of him — hooves that make no echo — often comes before the sight. Unlike most ghosts he moves fast and with purpose, and the tales say not to watch him pass.",
+   "story": "Ichabod Crane, schoolmaster of Sleepy Hollow, rode home from a quilting frolic full of ghost stories and too much supper, and where the road passed the church bridge, a cloaked rider on a huge black horse drew alongside and matched his pace, hill for hill. When Ichabod finally looked square at his companion, the moon broke through — and the rider held his head, not on his shoulders, but before him on the saddle. What crossed the bridge that night, and what was found at dawn — a shattered pumpkin, a schoolmaster's hat, and no schoolmaster — the Hollow argues to this day.",
+   "signs": [
+    "footsteps",
+    "figure_seen",
+    "animal_react",
+    "dread"
+   ],
+   "notes": "Hooves are a sound before they are a sight: the EVP recorder and the Motion Watch earn their keep on a haunted road, and horses and dogs are said to know first. Lens Rack ready — he does not stop for portraits."
+  },
+  {
+   "id": "doppelganger",
+   "name": "Doppelgänger",
+   "category": "APPARITIONS",
+   "icon": "doppelganger.svg",
+   "aka": "the double; the fetch; one's own ghost seen alive",
+   "description": "The doppelgänger is your own ghost walking ahead of you: a double, exact in face and dress, seen by you or by others while you are somewhere else entirely. German folklore held that everyone casts such a double, and to meet your own — face to face — was an omen of your death; to have it seen by friends meant illness or ill luck riding toward you. Doubles in the reports do not speak and cast no shadow, and they repeat the person's own habits — walking their route, sitting in their chair — like an echo that got ahead of the sound.",
+   "story": "The poet Shelley, weeks before he drowned in the Gulf of Spezia, asked his wife Mary what ailed her — she had turned white at the window. She had seen him, she said, walk across the terrace and look in at her — while he stood beside her asking. He laughed it off, but wrote to a friend that he had 'been much plagued by doubles.' The sea took him within the month, and the tale has been told against the light ever since.",
+   "signs": [
+    "figure_seen",
+    "dreams",
+    "dread",
+    "shadow_seen"
+   ],
+   "notes": "A double leaves almost nothing for the instruments — the hunt here is witness work: times, places, and who else saw it. If a SENSE match points here, check the library's Wraith entry too; the two are cousins in the old books."
+  },
+  {
+   "id": "crisis-apparition",
+   "name": "Crisis Apparition",
+   "category": "APPARITIONS",
+   "icon": "crisis-apparition.svg",
+   "aka": "a wraith seen at the moment of death or disaster",
+   "description": "The crisis apparition is the best-documented oddity in the old psychical research books: a person is seen, heard, or strongly sensed by someone who knows them, at the very hour that person is dying or in mortal danger far away. Mothers see sons at the foot of the bed the night a ship goes down; a sister hears her name called in an empty house at the moment of a distant accident. The figure usually appears once, delivers no message beyond itself, and is never seen again. Researchers of the 1880s filled volumes with sworn accounts, always with the same spine: the hour matched.",
+   "story": "A lighthouse keeper's wife on the Cornish coast woke at two in the morning certain her husband stood dripping in the doorway, though his station was forty miles out at sea. She lit the lamp; no one was there; the door was dry. She wrote the time in the household book beside the bread accounts. The relief boat came in three days later with the news that the light had gone out in a storm — and that her husband had been swept from the gallery at two o'clock on that same night.",
+   "signs": [
+    "name_called",
+    "dreams",
+    "figure_seen",
+    "voice_heard"
+   ],
+   "notes": "Nothing to hunt in the field — a crisis apparition comes once, uninvited. The Detector's part is the log: if your name is called in an empty room, note the hour exactly. The EVENT LOG habit this panel teaches is built for such a night."
+  },
+  {
+   "id": "shadow-person",
+   "name": "Shadow Person",
+   "category": "APPARITIONS",
+   "icon": "shadow-person.svg",
+   "aka": "shadow people; the dark ones at the edge of sight",
+   "description": "Shadow people are the modern era's most-reported apparition: figures of living darkness, blacker than the black room around them, usually caught at the edge of vision — standing in a doorway, crossing a hall, watching from a corner — and gone when looked at straight. Witnesses describe them as human-shaped but featureless, sometimes with a sense of weight or malice out of all proportion to a shadow. They are reported in bedrooms at night, in hospitals, and by the sleep-deprived; skeptics point to the brain's edge-detection in the dark, and witnesses answer that a shadow should not be able to stand between you and the light.",
+   "story": "A radio host in the 1990s began asking his night audience about 'shadow people,' expecting a quiet hour — and the phones lit up with thousands of callers who had each believed they were the only one. A trucker told of a figure that paced his cab at a rest stop, always at the corner of the mirror. A nurse told of one that stood at the foot of empty beds on the night ward. None of them had ever told a soul before that night. That, the host said afterward, was the strangest part of all.",
+   "signs": [
+    "shadow_seen",
+    "dread",
+    "paralysis",
+    "emf_spike"
+   ],
+   "notes": "Peripheral figures are a Lens Rack job — EDGE and SPECTRAL lenses pull shape out of murk. Keep the EMF meter at the bedside: a spike logged while the room is 'watched' is the classic pairing in the reports."
+  },
+  {
+   "id": "hat-man",
+   "name": "Hat Man",
+   "category": "APPARITIONS",
+   "icon": "hat-man.svg",
+   "aka": "the man in the hat; the phantom in the brimmed hat and coat",
+   "description": "Among shadow people one figure is reported so consistently that he has his own name: a tall man in a wide-brimmed hat — sometimes a fedora, sometimes a top hat — and a long dark coat, seen standing in bedrooms and doorways, watching. Witnesses across countries who have never heard of each other describe the same silhouette and the same feeling: not an attack, but an inspection, heavy with dread. He is most often seen at night, by children, and by people waking unable to move. Where the ordinary shadow person flees the gaze, the Hat Man, in many accounts, simply stays a moment longer — then is gone.",
+   "story": "A boy in Ohio in the 1970s woke night after night to a man in a hat standing by his closet, and did not tell his parents because, he said, 'he was just watching, and I didn't want him to come closer.' Grown, at a family dinner forty years later, he mentioned it for the first time — and his younger sister went white and said: 'By the closet? In the hat? I thought he was mine.' Neither had ever spoken of it. Both described the same corner of the same room.",
+   "signs": [
+    "shadow_seen",
+    "paralysis",
+    "dread",
+    "figure_seen"
+   ],
+   "notes": "A watcher, not a talker: the kit is the Lens Rack and patience, plus the Motion Watch by the door he favors. If the SENSE match names him, the Old Hag entry is his close kin — read both."
+  },
+  {
+   "id": "residual-haunting",
+   "name": "Residual Haunting",
+   "category": "HAUNTINGS",
+   "icon": "residual-haunting.svg",
+   "aka": "a place-memory; an event replaying like a recording",
+   "description": "A residual haunting is not a spirit at all, in the theory that names it: it is an event burned into a place, replaying like a recording when conditions are right. The figures do not see you, do not answer, and repeat the same actions on the same route — a woman descending stairs, soldiers crossing a field — indifferent to the living. The theory holds that strong emotion, especially terror and violent death, can imprint stone, earth and water the way a voice cuts a groove in wax. Residual hauntings explain why some ghosts walk through walls where a door used to be: they are walking the floor that was.",
+   "story": "In a farmhouse in Yorkshire, workmen breaking open a cellar wall in 1953 found a Roman road beneath the floor — and the plumber, Harry Martindale, watched a troop of Roman soldiers march through the cellar at knee height, as if the rest of them walked a road below the floor. A centurion on a tired horse led them; one blew a horn Martindale could not hear. They did not look at him. Archaeologists confirmed the road ran exactly there, at exactly that depth — the soldiers' missing legs walked on Roman stone.",
+   "signs": [
+    "figure_seen",
+    "footsteps",
+    "music",
+    "cold_drop"
+   ],
+   "notes": "A recording cannot answer questions — if the figure never reacts, do not waste the spirit box on it. Film the route instead (Lens Rack), and note whether the replay follows the old floor plan: doors and stairs that are no longer there are the residual signature."
+  },
+  {
+   "id": "intelligent-haunting",
+   "name": "Intelligent Haunting",
+   "category": "HAUNTINGS",
+   "icon": "intelligent-haunting.svg",
+   "aka": "an interactive spirit; a haunting that answers back",
+   "description": "An intelligent haunting is the other half of the theory: a spirit that is present, aware, and able to respond. It answers knocks with knocks, speaks on recordings, moves objects on request, and knows when it is being addressed. Where the residual haunting is a recording, the intelligent haunting is a resident. Investigators prize and dread it in equal measure, because interaction cuts both ways — a thing that can answer your questions can also learn your name. Most of the classic tools of the hunt, from the spirit box to the knock-and-answer, were built for this one kind of haunting.",
+   "story": "In 1977, in a council house in Enfield, London, a family reported furniture moving, knocks answering questions, and a gruff voice that spoke — in front of police officers, journalists and researchers — through the family's eleven-year-old daughter, claiming to be a man who had died in that house years before. Voice experts argued; tapes were made; the arguments have never ended. What no side disputes is that dozens of sober witnesses signed statements about a house that answered back.",
+   "signs": [
+    "knocks",
+    "evp_voice",
+    "object_moved",
+    "emf_spike",
+    "voice_heard",
+    "cold_drop"
+   ],
+   "notes": "This is the full-belt hunt: Captain Rick's Spirit Box sweeping, the EVP recorder rolling, knocks answered on the Motion Watch, EMF spikes logged in the EVENT LOG. Ask a question, then wait — the folklore says the answer comes in the pause."
+  },
+  {
+   "id": "poltergeist",
+   "name": "Poltergeist",
+   "category": "HAUNTINGS",
+   "icon": "poltergeist.svg",
+   "aka": "the noisy ghost; the rattling, throwing spirit",
+   "description": "Poltergeist is German for 'noisy spirit,' and noise is the least of it: raps and bangs, thrown stones and crockery, furniture dragged, fires kindled, objects appearing in mid-air and dropping warm. Cases in the literature flare around a household — often, famously, around an adolescent — burn bright for weeks or months, and die away as suddenly as they came. The old theory blames a mischievous ghost; the newer one blames the living, suggesting the energy pours unconsciously from a stressed young person in the house. Either way, the poltergeist is the most physical haunting in the census: it does not appear — it acts.",
+   "story": "In 1716, in the rectory at Epworth, the Wesley family endured weeks of groans, knockings and a thing that walked the attic in what sounded like boots — the household named it Old Jeffery. Doors latched themselves; a handmill turned with no hand on it; the family dog hid, but the family, being Wesleys, mostly took notes. Young John Wesley grew up to found Methodism and to say, as an old man, that he had never in his life been able to explain away what walked his father's house.",
+   "signs": [
+    "knocks",
+    "object_moved",
+    "footsteps",
+    "lights_flicker",
+    "battery_drain",
+    "animal_react"
+   ],
+   "notes": "The Motion Watch is the poltergeist's natural enemy — bumps logged with times, no argument. Keep the EMF meter and the EVENT LOG running, and put the recorder where the bangs come from: this haunting is loud, and loud records well."
+  },
+  {
+   "id": "demon",
+   "name": "Demon",
+   "category": "DARK ENTITIES",
+   "icon": "demon.svg",
+   "aka": "an evil spirit; a fallen angel in the old theology",
+   "description": "In the theology that named them, demons are fallen angels — spirits of pure malice that were never human at all. That is what sets the demon apart in the census from every ghost on the list: it did not live, it did not die, and it is not lost. Demon lore describes a hierarchy of deceivers that study a household, imitate the voices of the dead to be welcomed in, and grow stronger the more they are feared and fed with attention. Reported signs run heavier than a haunting: growls, scratches in threes, foul smells, objects defaced, and an oppression witnesses describe as the air itself turning hostile.",
+   "story": "In 1949, in Cottage City, Maryland, priests were called to a boy tormented by scratchings inside the walls, a bed that shook, and words that welled up red on his skin. The case — diaries kept, witnesses named — became the seed of the most famous possession story ever filmed. The family's own pastor wrote that whatever it was, it knew things about the household it could not have learned in the house. The diaries end with a quiet house and a boy who remembered almost none of it, which the priests counted as the victory.",
+   "signs": [
+    "scratches",
+    "knocks",
+    "scent",
+    "dread",
+    "voice_heard",
+    "object_moved"
+   ],
+   "notes": "The Detector does not fight anything — it records. If a session turns to scratches, growls and mockery, the folklore's own advice is to stop the session, and the library's Bible shelf (Psalm 91) is one tap over. Log everything; provoke nothing."
+  },
+  {
+   "id": "imp",
+   "name": "Imp",
+   "category": "DARK ENTITIES",
+   "icon": "imp.svg",
+   "aka": "a small mischievous demon; a familiar spirit",
+   "description": "The imp is the small change of the demon world: a lesser evil spirit, more prankster than prince of darkness. In medieval folklore imps were the familiars of witches and sorcerers, kept in bottles and rings, fed and petted — and forever trying to slip their leash for a little mischief of their own. They hide tools, sour milk, pinch sleepers, and imitate voices in the next room. Unlike the great demons, an imp is said to be lonely and attention-hungry, more likely to follow a person home for the company than for any grand design of evil.",
+   "story": "A Lincolnshire tale tells of a mason who, carving in the cathedral, mocked a little figure that kept appearing in the scaffolding — and the figure, in revenge, turned to stone mid-leap and stayed there, grinning from a pillar where it grins still: the Lincoln Imp, famous in stone for six hundred years. Tour guides will tell you the wind stopped blowing the day he was caught, and that his companion, who got away, still worries the rafters on storm nights looking for him.",
+   "signs": [
+    "object_moved",
+    "laughter",
+    "knocks",
+    "lights_flicker",
+    "touch"
+   ],
+   "notes": "Imp sign is small mischief: things moved a short way, giggles on the EVP take, taps answered by taps. The Motion Watch and a camera on the tool bench will tell you more than the spirit box will — imps, in the tales, prefer props to conversation."
+  },
+  {
+   "id": "ghoul",
+   "name": "Ghoul",
+   "category": "DARK ENTITIES",
+   "icon": "ghoul.svg",
+   "aka": "the grave-eater of Arabian folklore",
+   "description": "The ghoul came out of pre-Islamic Arabia with the Arabian Nights: a desert demon that haunts burial grounds and eats the dead. The ghūl of the old tales is a shape-shifter that lures travelers off the road by imitating a fellow wanderer, then falls on them in lonely places; its one giveaway, in the stories, is its feet — cloven hooves no disguise can hide. In the West the word slid down to mean any graveyard-haunting horror, and graveyards are still where the ghoul belongs in the census: the entity of the violated grave and the unquiet burial ground.",
+   "story": "In the tale of Sidi-Nouman from the Arabian Nights, a husband follows his wife by night to a cemetery and watches, frozen, as she joins a ghoul among the tombs to feast. The story traveled with the Nights into every language in Europe, and for centuries afterward, gravediggers from Baghdad to Boston left a lantern burning at the cemetery gate — not, they would tell you, to see by. To keep the eaters polite, and at their distance.",
+   "signs": [
+    "scent",
+    "animal_react",
+    "footsteps",
+    "dread",
+    "shadow_seen"
+   ],
+   "notes": "A cemetery entity, if it is anything: work the graveyard kit — EMF meter among the stones, EVP recorder rolling, and watch the animals. A smell of decay with no source is the ghoul's oldest calling card; log the wind before you credit it."
+  },
+  {
+   "id": "revenant",
+   "name": "Revenant",
+   "category": "DARK ENTITIES",
+   "icon": "revenant.svg",
+   "aka": "one who returns; the walking dead of medieval chronicles",
+   "description": "The revenant is the corpse that will not stay buried — the dead returned in the flesh, not as a wisp but as a body, walking out of the grave to trouble the living. Medieval English chroniclers recorded them soberly: men who died wicked or unshriven, rose, and spread sickness and terror through their villages until the corpse was dug up and dealt with. The revenant is the ancestor of both the vampire and the zombie in the family tree of folklore, and the grimmest thing about it is its physicality: it can be heard breathing at the door, and its hand on the latch is heavy.",
+   "story": "William of Newburgh, a careful historian of the 1190s, set down the case of a Buckinghamshire man who died, and returned to his wife's bedchamber night after night, 'crushing her with his weight,' until the whole village kept watch with the corpse's brother — and seized the thing in the churchyard, solid and struggling. The Bishop of Lincoln, consulted by letter, advised a written absolution laid on the breast. It was done, the grave resealed — and, the chronicle says, the walking stopped. William adds, drily, that he would not have believed it from a lesser witness.",
+   "signs": [
+    "footsteps",
+    "touch",
+    "scent",
+    "knocks",
+    "dread"
+   ],
+   "notes": "The revenant is a body in the tales, so hunt it like one: Motion Watch for the tread, the Lens Rack on the churchyard path, and the microphone for breath and weight. Footsteps that register as bumps — heavy ones — are its signature in a session log."
+  },
+  {
+   "id": "vampire",
+   "name": "Vampire",
+   "category": "DARK ENTITIES",
+   "icon": "vampire.svg",
+   "aka": "the undead blood-drinker of Slavic and Balkan folklore",
+   "description": "Long before the cape and the castle, the vampire was a village terror of the Slavic and Balkan countryside: a corpse that rose bloated and ruddy from its grave to drain the life of its family, one relative at a time, while plague and wasting sickness did the visible work. Villages exhumed suspects and found, to their horror, bodies that had not decayed as they should — and dealt with them by stake, fire, or the head turned face-down. The vampire of folklore is not a seducer; it is a neighbor's grave gone wrong, and its visits begin, almost always, with dreams and a weight on the chest at night.",
+   "story": "In Exeter, Rhode Island, in 1892, the Brown family was dying of consumption one by one. When young Mercy Brown followed her mother and sister into the grave, the village — with her father's desperate consent — opened the three graves. Mother and sister were bones. Mercy, two months buried in the winter cold, lay fresh, with blood in her heart. They burned the heart on a rock and gave the ashes to her dying brother in water, as the old remedy prescribed. He died anyway — but Exeter never opened another grave, and America calls Mercy its last vampire.",
+   "signs": [
+    "dreams",
+    "paralysis",
+    "dread",
+    "animal_react",
+    "scratches"
+   ],
+   "notes": "The vampire's signs are bedroom signs — dreams, pressure on the chest, wasting dread — which makes the Old Hag and the Shadow Person required reading beside it. In the field, work the grave plot with EMF and camera; the folklore is specific that it keeps country hours and hates a crowd."
+  },
+  {
+   "id": "zombie",
+   "name": "Zombie",
+   "category": "DARK ENTITIES",
+   "icon": "zombie.svg",
+   "aka": "the raised servant of Haitian folklore",
+   "description": "The zombie of Haitian folklore is not the flesh-eating horde of the movies — it is something sadder and stranger: a dead person raised by a sorcerer, a bokor, and enslaved, body and will together, to work and obey without rest or complaint. In the tradition, the true horror is not being eaten but being taken: to die, and wake, and find your life owned by another. Salt, in the tales, is the zombie's awakening — taste it, and the raised one knows what he is, and goes to his grave to lie down at last. The figure traveled the world, but its roots are in the sugar fields and the memory of slavery, and the folklore never forgets it.",
+   "story": "In 1962, so the Haitian account runs, a man named Clairvius Narcisse walked into a village and greeted his sister — who had attended his burial in 1962 no longer than eighteen years before. He told of being dug up, beaten, drugged and set to work on a sugar plantation beside other silent laborers, freed only when the master died and the drug wore off. Doctors who studied the case argued over poisons and puffer fish; the sister never argued at all. She had buried him, she said, and she knew his face.",
+   "signs": [
+    "footsteps",
+    "dread",
+    "voice_heard",
+    "shadow_seen"
+   ],
+   "notes": "Folklore's zombie is a person, not a monster — the hunt kit matters less here than the history, and the library carries it for the census, not the chase. If a site works the zombie angle for tourists, the Detector's honest tools will tell you about the site, not the legend."
+  },
+  {
+   "id": "werewolf",
+   "name": "Werewolf",
+   "category": "DARK ENTITIES",
+   "icon": "werewolf.svg",
+   "aka": "the wolf-man; the loup-garou; the skin-walker of the North",
+   "description": "The werewolf is humanity's oldest shape-shifter: the person who becomes a wolf — by curse, by a wolf-skin belt, by the full moon, or by their own dark wish — and hunts as a wolf while the person sleeps or raves. Greece had King Lycaon, turned wolf for serving human flesh to a god; France had the Beast of Gévaudan, which killed scores in the 1760s and was shot, in the end, as a very large wolf — or something wearing one's shape. The werewolf sits at the edge of the ghost census: not a spirit, but a living curse, and the folklore insists the man and the wolf share one soul between them.",
+   "story": "Between 1764 and 1767 something came down out of the hills of the Gévaudan and killed over a hundred people, mostly women and children, mostly by the throat, and survived — the survivors said — musket fire at close range. The King of France sent his own gun-bearer; the countryside prayed and set silver in the traps. When Jean Chastel finally brought down a huge wolf in June of 1767, the killing stopped as if a tap had closed. The beast was stuffed and sent to Paris, and rotted, and was thrown away — leaving the question exactly where the folklore likes it.",
+   "signs": [
+    "animal_react",
+    "footsteps",
+    "scratches",
+    "dread"
+   ],
+   "notes": "Not a ghost and the Detector will not pretend otherwise — but on a hunt, animal panic, tracks and scratches are data too, and the EVENT LOG does not care what made the pattern. Moon phase is the folklore's clock; note it in the log beside the hour."
+  },
+  {
+   "id": "banshee",
+   "name": "Banshee",
+   "category": "OMENS & HERALDS",
+   "icon": "banshee.svg",
+   "aka": "the bean sídhe; the woman of the fairy mound who keens for the dying",
+   "description": "The banshee — bean sídhe, 'woman of the fairy mound' — is Ireland's herald of death: not a killer, but a mourner, whose keening cry under a window or along a riverbank foretells a death in the family she is attached to. The great old families of Ireland each had their own; she is described as a woman in white or gray, sometimes young and beautiful, sometimes an old crone, combing her long hair — and to find her comb on the road is a famous ill omen. Her cry is the center of the lore: a sound between weeping and song that no witness ever mistakes for anything earthly twice.",
+   "story": "In the great houses of Ireland, the banshee's visits were written down like weather. The night before a lord of one Munster family died in 1842, three women of the household independently heard keening from the direction of the river, rising and falling for the length of a psalm, though the night was still and the servants all abed. The family did not send to ask who it was. They lit the candles in the death chamber instead — the cry, in that house, had never once been wrong, and it was never, they said, for strangers.",
+   "signs": [
+    "crying",
+    "voice_heard",
+    "music",
+    "dread",
+    "name_called"
+   ],
+   "notes": "The banshee is a sound, and the EVP recorder is the tool — long takes, quiet rooms, and check the take at slow playback, her way. If crying comes through the spirit box sweep, stop the sweep and simply record: folklore says she is not talking to you, and that is the point."
+  },
+  {
+   "id": "church-grim",
+   "name": "Church Grim",
+   "category": "OMENS & HERALDS",
+   "icon": "church-grim.svg",
+   "aka": "the churchyard guardian; the kirk-grim of England and Scandinavia",
+   "description": "The church grim is the guardian of the churchyard: in English and Scandinavian folklore, the first being buried in a new churchyard was bound to guard it against the Devil and grave-robbers forever — and so, in the grim old custom the tales remember, a black dog was sometimes buried alive in the foundation or the first grave, to stand the watch in humanity's place. The grim walks the yard on stormy nights, appears at the church porch during funerals, and — the sextons swore — could be seen from the church tower foretelling which parishioners would die within the year by the order it took among the graves.",
+   "story": "A Yorkshire sexton, caught by a storm while digging a grave at dusk, swore he saw the grim — a black dog the size of a calf — pacing the new-dug row in the rain, stopping at the third plot and lying down across it, though no burial was booked there. He told no one but his wife. Within the month, the parish buried the miller's son in that very plot, taken by a fever no one saw coming. The sexton dug graves for forty more years and never again worked past dusk in the rain.",
+   "signs": [
+    "animal_react",
+    "footsteps",
+    "shadow_seen",
+    "dread"
+   ],
+   "notes": "Churchyard work: the Lens Rack on the porch and the rows, the Motion Watch by the gate, and mind the living dogs — a yard dog that stares at an empty plot is the oldest grim-detector there is. Log the weather; he walks in storms, the tales say."
+  },
+  {
+   "id": "black-dog",
+   "name": "Black Dog",
+   "category": "OMENS & HERALDS",
+   "icon": "black-dog.svg",
+   "aka": "Black Shuck; the Barghest; the Padfoot of the lanes",
+   "description": "Britain's lanes are haunted by enormous black dogs — Shuck in East Anglia, the Barghest in Yorkshire, Padfoot in the Midlands — hounds the size of calves with eyes like coals or saucers, padding silently beside night travelers or standing across the path. To meet one is an omen, though the tales argue about what kind: death within the year, in the sternest versions; in kinder ones, the dog is a guardian that walks the lonely safely home and vanishes at their door. They favor churchyards, crossroads, gallows-hills and the old corpse-roads — the whole geography of death in the countryside walks on four feet in this folklore.",
+   "story": "On the 4th of August 1577, during a terrible storm, a black dog burst into the church at Bungay in Suffolk during the service — so the pamphlet printed that same year insists — ran down the aisle past the congregation, and left two men dead where it passed, 'as if their necks had been broken,' and the church tower struck by lightning besides. The weather vane of that church carries a black dog to this day, and the town puts him on its signs: whatever ran down that aisle, Bungay has never been allowed to forget it.",
+   "signs": [
+    "animal_react",
+    "footsteps",
+    "shadow_seen",
+    "dread"
+   ],
+   "notes": "Lane and churchyard work: camera and Lens Rack first — the dog is seen, not heard. A real dog's behavior is your best early warning; if yours refuses a lane at night, the folklore suggests you take another lane and log the place for a daylight look."
+  },
+  {
+   "id": "elemental",
+   "name": "Elemental",
+   "category": "THE OLD ONES",
+   "icon": "elemental.svg",
+   "aka": "a spirit of earth, air, fire or water; a nature spirit",
+   "description": "Elementals are the spirits of the elements themselves in the old occult philosophy: gnomes of the earth, sylphs of the air, salamanders of the fire, undines of the water — beings native to one element the way fish are native to the sea. In haunting lore the term covers the entity that belongs to a place rather than a person: the presence in the mine, the wood, the river bend, that was there before the house and will be there after it. Elemental hauntings are reported as heavy, primitive and territorial — less like meeting a person, more like weather with a temper.",
+   "story": "Lead miners in the old Cornish tin mines swore by the knockers — the little earth-spirits whose tapping in the rock warned of a collapse or pointed to a rich seam, and who were owed a crust of every pasty, left on a ledge, in payment. A mine captain who mocked the custom and ate a whole pasty himself heard, the story says, the knocking stop — and then, from deep in the dark of the level, begin again, all around him, at once. He left the crust after that, like everyone else, and his level never fell in.",
+   "signs": [
+    "knocks",
+    "dread",
+    "cold_drop",
+    "emf_spike",
+    "scent"
+   ],
+   "notes": "Place-spirits get place-tools: the EMF meter and Thermometer on the land itself — a mine, a spring, a crossroads — and patience. An elemental in the tales does not perform for the spirit box; watch instead for the site to change around you: air, smell, and the feeling of being in someone's way."
+  },
+  {
+   "id": "fairy",
+   "name": "Fairy",
+   "category": "THE OLD ONES",
+   "icon": "fairy.svg",
+   "aka": "the Fae; the Good Folk; the hidden people",
+   "description": "The fairies of the old folklore are not the glittering sprites of the nursery: they are the Good Folk, the Hidden People — a parallel nation, beautiful and dangerous, living under the hills and at the edges of fields, bound by rules the living break at their peril. They steal children and leave changelings, lead travelers astray with lights and music, curdle milk, tie knots in horses' manes — and reward courtesy with gold that may be leaves by morning. In the oldest strata of the tales, the fairies and the dead share an address: the hollow hills are both the fairy court and the country of the dead, which is why the Fae stand in this census.",
+   "story": "A midwife in the Highlands was fetched one night by a tall gentleman to attend a birth in a house under the hill, and was given an ointment for the child's eyes — a drop of which, by accident, touched her own. With that eye, afterward, she saw the market-day crowd as it truly was, and the fine gentleman a ragged fairy among the stalls, stealing. He caught her gaze, asked which eye she saw him with — and breathed on it, and that eye saw the world's glamour never again. The tale is told in a dozen countries, and always ends with the same economy: the sight is a loan, and the Folk collect.",
+   "signs": [
+    "music",
+    "laughter",
+    "lights_flicker",
+    "orbs",
+    "dreams"
+   ],
+   "notes": "The Fae are a lights-and-music haunting: orbs on the Lens Rack, laughter and music on the EVP take. The folklore's fieldcraft is courtesy — hunters who mock the Good Folk in the stories come home with empty recorders and wet boots. Log the place respectfully and leave it as you found it."
+  },
+  {
+   "id": "djinn",
+   "name": "Djinn",
+   "category": "THE OLD ONES",
+   "icon": "djinn.svg",
+   "aka": "the jinn; beings of smokeless fire in Arabian and Islamic tradition",
+   "description": "The djinn are, in Arabian and Islamic tradition, a people made of smokeless fire, living alongside humanity in a world of their own — in ruins, deserts, wells and lonely places. They are not ghosts and not demons exactly: like people, they marry, argue, keep faith or break it, and will answer for themselves on the last day. Some are kindly, some are terrors — the ghoul of this census is kin to them — and all are proud. The tales warn that a djinn's haunts are to be respected: you announce yourself at a ruin, you do not whistle in a deserted place at night, and you never, ever mock what you cannot see.",
+   "story": "In the Arabian Nights, a fisherman of Baghdad hauls up a copper bottle sealed with the seal of Solomon, and out pours a djinn grown to the clouds in four hundred years of imprisonment — who has sworn, century by century, first to enrich his rescuer, then to serve him, and finally, in bitterness, to kill him on sight. The fisherman survives by the oldest weapon in the book: he doubts the giant can fit back in the bottle — and the djinn, proud as all his kind, pours himself in to prove it. The seal goes back on. Pride, the tale concludes, is the lock on every bottle.",
+   "signs": [
+    "voice_heard",
+    "scent",
+    "dread",
+    "shadow_seen",
+    "lights_flicker"
+   ],
+   "notes": "Ruins and deserted places are djinn country in the lore: announce yourself, work respectfully, and treat a voice that answers out of an empty ruin with the recorder's courtesy — long takes, no taunting. The spirit box sweep in an old ruin is the classic pairing in modern reports."
+  },
+  {
+   "id": "will-o-wisp",
+   "name": "Will-o'-the-Wisp",
+   "category": "THE OLD ONES",
+   "icon": "will-o-wisp.svg",
+   "aka": "ignis fatuus; the corpse candle; jack-o'-lantern of the marshes",
+   "description": "The will-o'-the-wisp is a light with a reputation: a pale flame that dances over marshes, bogs and churchyards at night, retreating as you approach, and — in the warning every culture attaches to it — leading travelers off the path into the mire. Science points to marsh gas and foxfire; folklore points back and says the light knows your name. In Wales the corpse candle foretold a death along the route it traveled; in England, Jack-o'-Lantern was a soul shut out of both heaven and hell, carrying a coal in a turnip. It is the slightest entity in the census — a light, a lure, and a lesson about paths.",
+   "story": "A traveler crossing a Shropshire marsh at dusk saw a lantern ahead and blessed his luck, and followed it an hour as it kept its distance, until his foot went into black water to the knee and the light — the stories always include this detail — bobbed once, as if laughing, and went out. He spent the night on a tussock, soaked and alive, and at dawn found the road a hundred paces behind him. He had walked in a great circle all night, the light at its center, like the hand of a clock.",
+   "signs": [
+    "orbs",
+    "lights_flicker",
+    "mist"
+   ],
+   "notes": "A light is a camera problem: Lens Rack, SPECTRAL lens, and video if you can — a wisp's retreat is its signature, and stills will not show it. Mark your path before you follow anything that glows; the folklore and the safety briefing agree on this one completely."
+  },
+  {
+   "id": "angel",
+   "name": "Angel",
+   "category": "THE OLD ONES",
+   "icon": "angel.svg",
+   "aka": "a messenger; a guardian; the bright end of the census",
+   "description": "The census is not all dread: at its bright end stand the angels — messengers and guardians in Jewish, Christian and Islamic tradition, beings of light whose first recorded words, again and again, are 'fear not.' Guardian angels are assigned in the lore to persons, churches and even nations; encounters are reported as a presence of overwhelming peace, a figure in light, a warning that arrives in time, or a stranger who helps and cannot afterward be found. Where the demon of this census deceives, the angel announces itself plainly. Investigators meet the angel mostly in the margins of other cases — the night a bad session simply stopped, and the room felt, in a witness's words, 'occupied by something better.'",
+   "story": "In 1914, as the British Expeditionary Force fell back from Mons in good order and bad shape, a story ran through the ranks and then the whole country: bowmen of Agincourt — or angels, the versions divide — had stood in the air between the British line and the German cavalry, and the cavalry would not advance. Soldiers swore to it who had not read the magazine story that likely seeded it. Historians have argued the facts for a century; the men who marched out of Mons kept the version they needed, and the Angels of Mons march with them still.",
+   "signs": [
+    "dread",
+    "music",
+    "lights_flicker",
+    "dreams",
+    "scent"
+   ],
+   "notes": "Hunters do not summon angels with a spirit box, and the Detector will not pretend to rate one. But log the good anomalies too — the sudden peace, the sweet smell, the session that ends gently. A complete EVENT LOG is the whole point of the instrument, in both directions."
+  },
+  {
+   "id": "ancestral-spirit",
+   "name": "Ancestral Spirit",
+   "category": "THE OLD ONES",
+   "icon": "ancestral-spirit.svg",
+   "aka": "the family dead; the ancestors who stay on watch",
+   "description": "In much of the world — in African, Asian, Native American and old European tradition alike — the honored dead do not leave: they stay on as ancestors, watching over the family, owed remembrance and owed respect, and able to bless or to trouble the house that forgets them. The ancestral spirit is the most domestic entity in the census: its signs are dreams of grandparents, the smell of a father's pipe in an empty room, a family photograph that will not stay hung. Where the West files these under haunting, older traditions file them under family — the dead keeping their seat at the table.",
+   "story": "A Michigan farm wife, widowed in the spring, told her grandchildren that she set her husband's place at the table for a year, 'because he had never missed a supper in fifty years and I was not going to be the one to break the run.' The grandchildren grew up and told it as a joke — until the night of the first harvest without her, when the farmhouse kitchen smelled, all at once and unmistakably, of her bread and his pipe tobacco together. The youngest set two places before anyone could say a word. Some customs, the family says, set themselves.",
+   "signs": [
+    "scent",
+    "dreams",
+    "name_called",
+    "music",
+    "cold_drop"
+   ],
+   "notes": "The home hunt: scents, dreams and small domestic signs lead here, and the EVP recorder in a family kitchen has caught more 'grandmother' reports than any asylum corridor. Ask the family's questions, not the textbook's — this entity, in every tradition, answers to kin."
+  },
+  {
+   "id": "orb",
+   "name": "Orb",
+   "category": "PHENOMENA",
+   "icon": "orb.svg",
+   "aka": "a ball of light caught on camera; the most argued-over image in the field",
+   "description": "Orbs are the small bright spheres that swarm in flash photographs at haunted sites — offered by believers as spirits or spirit energy made visible, and explained by skeptics, with the stronger evidence, as dust, moisture and insects close to the lens, thrown out of focus by the flash. The honest entry in this census must say plainly: most orbs are dust. And yet the phenomenon earns its page, because a rarer class of report — a light seen with the naked eye, moving with apparent purpose, sometimes lighting a room — predates flash photography entirely, and the will-o'-the-wisp stands in this same book as its grandfather.",
+   "story": "A Gettysburg tour guide, tired of orb photographs, began making her groups turn their flashes off and simply watch the tree line at dusk. On the third night of the experiment, a guest grabbed her arm: a light the size of a lantern-flame was moving between the monuments, against the wind, pausing — the whole group saw it — at the regimental marker of a unit that had held that ground. It made no sound. It did not hurry. The guide, who tells the story against her own skepticism, ends it the same way every time: 'I still don't photograph dust. But I look up now.'",
+   "signs": [
+    "orbs",
+    "lights_flicker",
+    "battery_drain",
+    "mist"
+   ],
+   "notes": "Dust discipline is the whole game: shoot pairs of frames, note rain and insects, and distrust any orb that obligingly appears beside a flash in a dusty room. A light seen by eyes first and camera second is the only class worth the Lens Rack's time — clean the lens, then hunt."
+  },
+  {
+   "id": "ectoplasm",
+   "name": "Ectoplasm",
+   "category": "PHENOMENA",
+   "icon": "ectoplasm.svg",
+   "aka": "the mist; spirit fog; the substance of séances",
+   "description": "Ectoplasm entered the language in the séance rooms of the 1890s: a whitish, vaporous substance said to issue from a medium's body and shape itself into faces, hands, and forms — the raw stuff of spirits made visible. The séance era's ectoplasm did not survive its investigators: too much of it turned out to be cheesecloth and regurgitated muslin, and the word became a byword for fraud. But the underlying report outlived the fraud — the mist that forms in a cold room, the fog that takes a shape on camera where the eye saw clear air — and modern hunters file their 'spirit mist' photographs under this entry's long shadow.",
+   "story": "The great mediums were undone, in the end, by their own ectoplasm. One celebrated London medium of the 1930s produced spirit faces of uncanny familiarity — until an investigator recognized the features of a magazine photograph, cut out and pasted on cloth. The exposure ruined her and delighted the newspapers. And yet the same decade's files hold photographs no one has explained, taken by skeptics, in locked rooms. The census keeps ectoplasm where the evidence puts it: mostly muslin, occasionally a mystery, and always a lesson in checking the cloth first.",
+   "signs": [
+    "mist",
+    "cold_drop",
+    "figure_seen"
+   ],
+   "notes": "Mist is a Lens Rack phenomenon — shoot the NV GREEN and SPECTRAL lenses and compare frames; breath in cold air is the great impostor, so log the temperature (Cold Spot Watch) and hold your breath for the take. A shape in one frame of twenty is dust's cousin; a shape that grows across five frames earns its page."
+  },
+  {
+   "id": "vortex",
+   "name": "Vortex",
+   "category": "PHENOMENA",
+   "icon": "vortex.svg",
+   "aka": "a portal; a doorway or funnel where things come through",
+   "description": "The vortex is the modern census's doorway: a spot — a photograph's swirling funnel of light, a corner of a room, a mirror, a stretch of road — where the veil is said to be thin and things pass through. Photographic vortexes, like orbs, have a mundane twin: a camera strap or hair near the lens makes a perfect white funnel, and honest hunters check for it first. But the older idea beneath the photograph is ancient: crossroads, wells, caves and doorways have been thin places in every folklore on earth, and the vortex entry is simply the newest name for the oldest address in the book — the place where the world is worn through.",
+   "story": "Every old house of any size, the caretakers say, has one room the staff will not use — and at a certain Ohio asylum-turned-museum, that room is a seclusion cell on the third floor where tour groups' phones die in batches and the air, in summer, stands ten degrees colder than the corridor. The museum, to its credit, sells the story and hides nothing. The guides walk the groups past the door and let the door do the work. More than one skeptic, the senior guide says, has finished the tour holding a dead phone and a quieter opinion.",
+   "signs": [
+    "battery_drain",
+    "cold_drop",
+    "mist",
+    "emf_spike",
+    "orbs"
+   ],
+   "notes": "A vortex address is a station, not a sighting: park the full kit on the spot — EMF meter logging, Cold Spot Watch running, Lens Rack shooting — and let the place perform or not. Battery drain beside a cold drop beside a spike is the trifecta this entry is matched on."
+  },
+  {
+   "id": "cold-spot",
+   "name": "Cold Spot",
+   "category": "PHENOMENA",
+   "icon": "cold-spot.svg",
+   "aka": "a sudden localized drop in temperature; the ghost's calling card",
+   "description": "The cold spot is the most widely reported sign in the whole census: a patch of air, sometimes no bigger than a chair, that stands suddenly and inexplicably cold — cold enough to raise gooseflesh and fog a breath — while the room around it stays warm. The theory offered by hunters is that a manifesting spirit draws heat from the air to make itself; the skeptical reading points to drafts, downdrafts and old houses breathing. What no one argues is the experience: investigators across a century describe walking into an invisible wall of winter in a summer room, and the hair on their arms standing before their minds have caught up.",
+   "story": "A BBC sound engineer recording in a reputedly haunted Gloucestershire manor in the 1970s kept a log that radio men still quote: at 11:40 p.m., in the panelled library, his breath began to fog and the reel-to-reel's metal deck went cold to the touch 'like a freezer shelf,' while the corridor outside stayed warm enough that the producer took off his jacket. The tape from that hour holds forty minutes of room tone and, at 11:52, three slow knocks the engineer swore on his pension he did not make. The BBC archived the tape. Engineers, being engineers, filed it under 'unexplained, technical.'",
+   "signs": [
+    "cold_drop",
+    "dread",
+    "mist",
+    "emf_spike"
+   ],
+   "notes": "This is the Thermometer's home entry: run the Cold Spot Watch, and when the DROP ALERT fires, mark the spot, measure its edges with your own hand, and check for the draft before you credit the drop. A cold spot with an EMF spike on top is the pairing that fills logbooks."
+  },
+  {
+   "id": "old-hag",
+   "name": "Old Hag",
+   "category": "MORE FOLKLORE",
+   "icon": "old-hag.svg",
+   "aka": "the night hag; the mare; the rider who sits on sleepers' chests",
+   "description": "The Old Hag is the terror of the border between sleeping and waking: a figure — often an old woman, sometimes a shadow, sometimes the Hat Man of this census — that comes in the night, sits upon the sleeper's chest, and holds them paralyzed and gasping while the room stands horribly awake around them. Newfoundland calls it the Old Hag; Scandinavia blamed the mare, which gives us the word nightmare; Japan knows the same visitor as kanashibari, 'bound in metal.' Modern sleep science names it sleep paralysis and can describe the mechanism in detail — and the folklore answers that naming a thing is not the same as being alone with it at 3 a.m.",
+   "story": "David Hufford, a young folklorist in Newfoundland in the 1970s, collected the Old Hag accounts expecting quaint superstition — and then had the experience himself: awake, in his own bed, a crushing weight, a figure at the bedside, and terror entirely out of proportion to a dream. He spent his career on the encounter, interviewing hundreds who had 'been hagged,' many of whom had never heard the tradition. His conclusion became a classic of the field: the experience is real, universal, and older than every explanation of it — the explanations are what change with the century.",
+   "signs": [
+    "paralysis",
+    "shadow_seen",
+    "dread",
+    "touch"
+   ],
+   "notes": "The Detector's role here is the honest log: time, sleep state, and what the room's instruments said. A Motion Watch by the bed and a recorder running overnight make the best file — and if it is only sleep paralysis, the log will show a quiet room, which is also an answer worth having."
+  },
+  {
+   "id": "la-llorona",
+   "name": "La Llorona",
+   "category": "MORE FOLKLORE",
+   "icon": "la-llorona.svg",
+   "aka": "the weeping woman; the wailer of the rivers",
+   "description": "La Llorona — the Weeping Woman — is the great ghost of Mexico and the Spanish-speaking Southwest: a woman in white who drowned her children, in most tellings in a madness of grief or betrayal, and is condemned to wander the rivers and arroyos forever, weeping and searching for them. Her cry — '¡Ay, mis hijos!' — is said to be heard along the water at night, and children are warned from the banks by her name, because in the darkest versions she takes living children in place of her own. She is kin to the White Lady of this census and to the banshee: three continents agreeing that grief, given a river, does not dry.",
+   "story": "Along the Rio Grande near Socorro, New Mexico, the old families tell of a night in the 1930s when a ditch-rider — the man who walks the irrigation channels by lantern — heard a woman weeping ahead of him on the bank and called out, thinking someone lost. The weeping stopped. His lantern showed wet footprints on the dust of the path, small and bare, going down toward the water and not coming back up. He finished his rounds at a run, the story says, and for the rest of his life walked the far bank on that stretch, lantern or no lantern.",
+   "signs": [
+    "crying",
+    "voice_heard",
+    "figure_seen",
+    "cold_drop"
+   ],
+   "notes": "River work: the EVP recorder is the primary tool — her sign is a cry on moving water's noise, so record long and listen slow, and let the river have its say first. White figure reports pair with the Lens Rack; keep off the banks in the dark, as both the folklore and the ditch-rider advise."
+  },
+  {
+   "id": "wendigo",
+   "name": "Wendigo",
+   "category": "MORE FOLKLORE",
+   "icon": "wendigo.svg",
+   "aka": "the hunger spirit of the northern woods; the winter cannibal",
+   "description": "The wendigo stalks the winter folklore of the Algonquian peoples of the northern forests: a gaunt giant of ice and hunger, fifteen feet of bone and ash-grey skin, lips eaten away, whose heart is ice and whose appetite grows with every meal until it starves in the act of feeding. It is the spirit of winter famine and of the taboo against cannibalism, given a shape; some tales make it a possessed human wasting into the monster, others a creature of the deep woods that calls travelers by name in the voice of a friend. In the census it stands as the North's answer to the ghoul — hunger with a mythology — and it is treated, in the nations whose story it is, with complete seriousness.",
+   "story": "In the winter of 1878–79, on the Saskatchewan plains, a Cree trapper named Swift Runner came out of the bush alone, well-fed, from a camp where his whole family — wife, children, mother — had perished, he said, of starvation. The Mounted Police who rode back to his camp found the bones, and the marrow sucked from them, and a pot. Swift Runner spoke, in custody, of the wendigo that had come to him in dreams and eaten his heart first. The court hanged him for murder; the Cree who testified called it another name. The file, like the winter, keeps both.",
+   "signs": [
+    "voice_heard",
+    "name_called",
+    "animal_react",
+    "dread",
+    "footsteps"
+   ],
+   "notes": "Winter woods are serious country and the wendigo is a serious story — the Detector treats this entry as the nations that own it do. In the field, the signs are voice and track: recorder and Motion Watch, and a companion, always. Some entries in this census are for the logbook, not the chase."
+  },
+  {
+   "id": "yurei",
+   "name": "Yūrei",
+   "category": "MORE FOLKLORE",
+   "icon": "yurei.svg",
+   "aka": "the faint spirit of Japan; the white-clad ghost of the wronged dead",
+   "description": "The yūrei is Japan's ghost, and she is drawn as precisely as a uniform: white burial kimono, long black hair fallen loose over the face, hands hanging limp from the wrists, no feet below the hem, and — in the theatre tradition — two blue flames, hitodama, drifting at her shoulders. She is the dead who died wrong: murdered, unavenged, unburied, or drowned in grief, bound to the world by a feeling too strong for death. Unlike the Western ghost, the yūrei is rarely lost or confused; she knows exactly what she wants, and the great Japanese ghost stories — the kaidan — are the record of her collecting it.",
+   "story": "In the most famous kaidan of all, the story of Oiwa, a faithless samurai poisons his wife to marry into money, and her face — ruined in death by the poison — begins to appear where faces should not be: in the lantern by his new bride's bed, in the reflection of the water, in his own mirror. The play has been staged for two hundred years, and the tradition around it is not theatrical at all: actors who play Oiwa visit her grave in Tokyo first, to ask permission. The grave is real. The visits are real. The theatre does not care to learn which part of the story is.",
+   "signs": [
+    "figure_seen",
+    "dread",
+    "lights_flicker",
+    "voice_heard",
+    "cold_drop"
+   ],
+   "notes": "A visual and deliberate ghost: Lens Rack work, and stills over sweeps. Flickering lights are her stage machinery in the theatre tradition — if the lights answer the session, log the pattern; the kaidan are precise about grudges keeping appointments."
+  }
+ ]
+}
