@@ -1,0 +1,2222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+  GHOST HUNTER — AARPOTECH
+  A playable browser ghost-hunting game modeled on Captain Rick's Ghost Detector.
+
+  CAPTAIN RICK'S GHOST DETECTOR — AARPOTECH ATTRIBUTION LICENSE
+
+  Copyright (c) 2016–2026 AARPOTECH.
+  All rights reserved except as granted below.
+
+  THE NAME CLAUSE (the heart of this license)
+  The name of the inventor — AARPOTECH — and the
+  name AARPOTECH ride on this work permanently. Any use,
+  copy, modification, product, publication, or derivative work
+  built on Captain Rick's Ghost Detector, in whole or in part, must carry the
+  credit, visibly and unaltered:
+
+      "Captain Rick's Ghost Detector, by AARPOTECH"
+
+  The credit requirement flows downstream: every subsequent
+  work built on a work built on Captain Rick's Ghost Detector carries the same
+  credit, on the same terms. The name is never bought off,
+  stripped, renamed, or separated from the work. Use of this
+  work without the credit terminates this license
+  automatically, and any further use is infringement.
+
+  WHAT IS GRANTED
+  Permission is granted to use, study, copy, modify, and build
+  upon this work, including for commercial purposes, provided
+  the Name Clause above is honored in full and this license
+  text accompanies the work or is linked from it wherever the
+  work is distributed.
+
+  WHAT IS NOT GRANTED
+  No right is granted to claim authorship or invention of
+  Captain Rick's Ghost Detector or of any part of its design. No patent rights are
+  granted or implied by this license; patent rights, if any,
+  are held separately by the inventor. The names "Captain Rick's Ghost Detector"
+  and "AARPOTECH" may not be used to imply endorsement of any
+  product or work the inventor has not endorsed.
+
+  AS-IS
+  This work is provided as-is, without warranty of any kind.
+
+  Inventor: AARPOTECH, Lansing, Michigan
+  Business: AARPOTECH (est. 2002)
+  Design motto: "What it wants to be."
+  Recorded: December 21, 2026
+
+  Built for Richard Dale Medcoff Jr. / AARPOTECH.
+  Reference inspirations (acknowledged, not copied):
+    - Nasir684/Ghost-detector-EMI (MIT License) — Var-Rho anomaly engine, EMF in µT,
+      "EMF > 65 µT + high variance = entity".
+    - deavid/unhaunter (Apache License 2.0) — data-driven catalog of 44 ghost types
+      and 8 evidence types. The ghost/evidence table below follows that catalog.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>GHOST HUNTER — AARPOTECH</title>
+<style>
+  :root{
+    --steel:#1a1d20; --steel2:#23272c; --edge:#3a4046;
+    --phos:#7dff9a; --phos-dim:#2e7d46; --amber:#ffc46b; --red:#ff6b5e;
+    --ink:#c9d1c9; --muted:#8b968c; --mono:"Share Tech Mono","Courier New",ui-monospace,monospace;
+    --cold:#8fd3ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#0c0e0f;color:var(--ink);font-family:var(--mono)}
+  body{display:flex;justify-content:center;padding:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  .unit{width:min(760px,100%);background:linear-gradient(180deg,var(--steel2),var(--steel));
+        border:2px solid var(--edge);border-radius:14px;padding:14px 14px 18px;
+        box-shadow:0 0 0 4px #101214,0 18px 40px rgba(0,0,0,.6)}
+  .plate{text-align:center;border-bottom:1px solid var(--edge);padding-bottom:10px;margin-bottom:10px}
+  .plate h1{margin:0;font-size:clamp(22px,6vw,32px);letter-spacing:.16em;color:var(--phos);
+            text-shadow:0 0 12px rgba(125,255,154,.45)}
+  .plate .sub{font-size:11px;letter-spacing:.3em;color:var(--muted);margin-top:4px}
+  .plate .slogan{font-size:12px;color:var(--amber);margin-top:6px;letter-spacing:.08em}
+  .credit{font-size:11px;color:var(--muted);margin-top:6px}
+  .credit b{color:var(--ink);font-weight:normal}
+
+  .lamp-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+  .lamp{width:14px;height:14px;border-radius:50%;background:#444;border:1px solid #222;flex:none}
+  .lamp.live{background:var(--phos);box-shadow:0 0 10px var(--phos)}
+  .lamp.sim{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+  .lamp.err{background:var(--red);box-shadow:0 0 10px var(--red)}
+  #status{font-size:13px;line-height:1.4}
+  .sim-banner{display:none;margin:8px 0;padding:7px 10px;border:2px dashed var(--amber);
+              color:var(--amber);text-align:center;letter-spacing:.2em;font-size:12px}
+  .sim-banner.on{display:block}
+
+  .phases{display:flex;gap:4px;margin:10px 0 4px}
+  .phases span{flex:1;text-align:center;font-size:10px;letter-spacing:.12em;padding:6px 2px;
+               border:1px solid var(--edge);border-radius:5px;color:var(--muted);background:#101312;
+               display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  @media (max-width:420px){ .phases span{font-size:9px;letter-spacing:.03em;padding:6px 1px} }
+  .phases span.on{color:#0c0e0f;background:var(--phos);border-color:var(--phos);font-weight:bold}
+  .phases span.done{color:var(--phos);border-color:var(--phos-dim)}
+
+  .panel{border:1px solid var(--edge);border-radius:10px;padding:10px;margin-top:12px;background:rgba(10,12,13,.45)}
+  .panel h2{margin:0 0 8px;font-size:13px;letter-spacing:.22em;color:var(--phos);font-weight:normal}
+  .panel h2 small{color:var(--muted);letter-spacing:.1em}
+
+  .sweepgrid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:620px){ .sweepgrid{grid-template-columns:minmax(260px,340px) 1fr} }
+  canvas{display:block;width:100%;height:auto;background:#070a08;border:1px solid var(--phos-dim);border-radius:8px;touch-action:none}
+  #radar{aspect-ratio:1/1;max-width:420px;margin:0 auto}
+
+  .big{display:flex;gap:8px;flex-wrap:wrap}
+  .readout{flex:1 1 120px;background:#0a0f0b;border:1px solid var(--phos-dim);border-radius:8px;padding:8px 10px}
+  .readout .lbl{font-size:10px;letter-spacing:.22em;color:var(--muted)}
+  .readout .val{font-size:30px;color:var(--phos);text-shadow:0 0 10px rgba(125,255,154,.35);line-height:1.1;white-space:nowrap}
+  .readout .val small{font-size:14px}
+  .readout .val.green{color:var(--phos)}
+  .readout .val.orange{color:var(--amber);text-shadow:0 0 10px rgba(255,196,107,.4)}
+  .readout .val.red{color:var(--red);text-shadow:0 0 10px rgba(255,107,94,.45)}
+  .readout .val.cold{color:var(--cold)}
+  .axes{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .axis{flex:1 1 70px;background:#101312;border:1px solid var(--edge);border-radius:6px;padding:5px 7px;font-size:12px}
+  .axis b{color:var(--phos);font-weight:normal}
+
+  .barwrap{margin-top:10px}
+  .barlbl{display:flex;justify-content:space-between;gap:6px;font-size:10px;letter-spacing:.18em;color:var(--muted);margin-bottom:4px}
+  .barlbl span{white-space:nowrap}
+  .barlbl .legend{white-space:normal;text-align:center;letter-spacing:.08em}
+  .segbar{display:flex;gap:2px;height:22px}
+  .segbar i{flex:1;background:#141816;border-radius:2px}
+  .segbar i.on-calm{background:var(--phos);box-shadow:0 0 6px rgba(125,255,154,.6)}
+  .segbar i.on-active{background:var(--amber);box-shadow:0 0 6px rgba(255,196,107,.6)}
+  .segbar i.on-spike{background:var(--red);box-shadow:0 0 8px rgba(255,107,94,.8)}
+
+  .vr{margin-top:10px;padding:8px 10px;border-radius:8px;border:1px solid var(--edge);background:#101312;font-size:13px;letter-spacing:.08em}
+  .vr.green{border-color:var(--phos-dim);color:var(--phos)}
+  .vr.orange{border-color:#8a6a2e;color:var(--amber)}
+  .vr.red{border-color:var(--red);color:var(--red);animation:pulse 1s infinite alternate}
+  @keyframes pulse{from{box-shadow:0 0 0 rgba(255,107,94,0)}to{box-shadow:0 0 14px rgba(255,107,94,.55)}}
+  .vr .sub2{display:block;font-size:11px;color:var(--muted);letter-spacing:.04em;margin-top:3px}
+
+  .lockwrap{margin-top:10px}
+  .lockbar{height:14px;border:1px solid var(--edge);border-radius:7px;background:#0a0c0b;overflow:hidden}
+  .lockbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--phos-dim),var(--phos));transition:width .15s}
+  .lockbar.locked i{background:linear-gradient(90deg,#b8862e,var(--amber))}
+
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  button,.btnlink{font-family:var(--mono);font-size:13px;letter-spacing:.1em;cursor:pointer;
+    background:#141816;color:var(--phos);border:1px solid var(--phos-dim);border-radius:7px;
+    padding:10px 12px;min-height:42px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+  button:active{transform:translateY(1px)}
+  button:disabled{opacity:.38;cursor:not-allowed}
+  button.amber{color:var(--amber);border-color:#8a6a2e}
+  button.red{color:var(--red);border-color:#8a3a34}
+  button.primary{background:#12301c;border-color:var(--phos)}
+  button.on{background:var(--phos);color:#0c0e0f}
+  button.small{min-height:34px;padding:6px 9px;font-size:12px}
+  .seg{display:inline-flex;border:1px solid var(--edge);border-radius:8px;overflow:hidden}
+  .seg button{border:0;border-radius:0;min-height:38px}
+  .seg button.on{background:var(--amber);color:#0c0e0f}
+
+  .ctl{margin-top:10px}
+  .ctl label{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:4px}
+  input[type=range]{width:100%;accent-color:#7dff9a;height:32px}
+  .dpad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:10px auto 0}
+  .dpad button{min-height:46px;font-size:16px}
+  .dpad .sp{visibility:hidden}
+
+  .gear{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  @media (min-width:560px){ .gear{grid-template-columns:repeat(4,1fr)} }
+  .tool{border:1px solid var(--edge);border-radius:8px;padding:8px;background:#101312;display:flex;flex-direction:column;gap:6px}
+  .tool.star{border-color:#8a6a2e}
+  .tool .tn{font-size:12px;letter-spacing:.1em;color:var(--ink)}
+  .tool .te{font-size:10px;color:var(--muted);letter-spacing:.06em}
+  .tool .tr{font-size:18px;color:var(--phos);min-height:24px}
+  .tool .tr.hit{color:var(--amber)}
+  .tool .tr.neg{color:var(--muted)}
+  .tool button{width:100%}
+  .tool .prog{height:5px;background:#0a0c0b;border-radius:3px;overflow:hidden}
+  .tool .prog i{display:block;height:100%;width:0;background:var(--amber)}
+
+  #wave{height:90px;border-color:#2e5d7d}
+  .evpwords{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;min-height:24px}
+  .evpwords span{border:1px solid #2e5d7d;color:var(--cold);border-radius:5px;padding:3px 7px;font-size:12px}
+  .clips{list-style:none;padding:0;margin:8px 0 0}
+  .clips li{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--edge);padding:6px 0;font-size:12px}
+  .clips audio{height:32px;max-width:100%}
+  .recdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#552;margin-right:6px;vertical-align:middle}
+  .recdot.on{background:var(--red);box-shadow:0 0 8px var(--red);animation:pulse 0.6s infinite alternate}
+
+  .evlist{display:grid;grid-template-columns:1fr;gap:6px}
+  @media (min-width:560px){ .evlist{grid-template-columns:1fr 1fr} }
+  .evrow{display:flex;align-items:center;gap:6px;border:1px solid var(--edge);border-radius:7px;padding:6px 8px;background:#101312}
+  .evrow .en{flex:1;font-size:13px}
+  .evrow .en small{display:block;color:var(--muted);font-size:10px}
+  .evrow button{min-height:32px;padding:4px 8px;font-size:11px}
+  .evrow.found{border-color:var(--phos-dim)}
+  .evrow.found .en{color:var(--phos)}
+  .evrow.ruled{opacity:.7}
+  .evrow.ruled .en{text-decoration:line-through}
+
+  .jcount{font-size:12px;color:var(--amber);letter-spacing:.1em;margin:8px 0}
+  .ghosts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-height:420px;overflow:auto;padding-right:2px}
+  @media (min-width:560px){ .ghosts{grid-template-columns:repeat(3,1fr)} }
+  .gcard{border:1px solid var(--edge);border-radius:7px;padding:6px 8px;background:#101312;cursor:pointer;text-align:left;
+         font-family:var(--mono);color:var(--ink);min-height:0;display:block;letter-spacing:.04em}
+  .gcard .gn{font-size:13px;color:var(--phos)}
+  .gcard .ge{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.35}
+  .gcard.out{opacity:.32;cursor:default}
+  .gcard.out .gn{color:var(--muted);text-decoration:line-through}
+  .gcard.pick{border-color:var(--amber);box-shadow:0 0 8px rgba(255,196,107,.35)}
+  .gcard.pick .gn{color:var(--amber)}
+
+  .ritual{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .ritual .step{flex:1 1 80px;text-align:center;border:1px dashed var(--edge);border-radius:7px;padding:8px 4px;font-size:12px;color:var(--muted)}
+  .ritual .step.ok{border-style:solid;border-color:var(--phos);color:var(--phos)}
+  .ritual .step.bad{border-style:solid;border-color:var(--red);color:var(--red)}
+  .seals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .trapmeter{height:18px;border:1px solid var(--edge);border-radius:9px;background:#0a0c0b;overflow:hidden;margin-top:8px}
+  .trapmeter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7a2e2e,var(--red))}
+
+  .log{list-style:none;margin:0;padding:0;max-height:180px;overflow:auto;font-size:12px;line-height:1.5}
+  .log li{border-bottom:1px dotted #2a2f33;padding:2px 0}
+  .log li.sim{color:var(--amber)}
+  .note{font-size:12px;line-height:1.5;color:var(--muted)}
+  .note b{color:var(--ink);font-weight:normal}
+
+  .overlay{position:fixed;inset:0;background:rgba(4,6,5,.86);display:none;align-items:center;justify-content:center;padding:14px;z-index:20;overflow:auto}
+  .overlay.on{display:flex}
+  .card{width:min(560px,100%);background:linear-gradient(180deg,var(--steel2),var(--steel));border:2px solid var(--edge);border-radius:12px;padding:16px}
+  .card h2{margin:0 0 8px;letter-spacing:.18em;font-weight:normal;font-size:20px}
+  .card h2.win{color:var(--phos)}
+  .card h2.loss{color:var(--red)}
+  .card table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  .card td{border-bottom:1px dotted #2a2f33;padding:5px 2px;vertical-align:top}
+  .card td:first-child{color:var(--muted);width:46%;letter-spacing:.08em;font-size:11px}
+
+  footer{margin-top:16px;border-top:1px solid var(--edge);padding-top:10px;font-size:11px;color:var(--muted);line-height:1.55}
+  footer .req{color:var(--ink);letter-spacing:.06em}
+  footer details{margin-top:8px}
+  footer summary{cursor:pointer;color:var(--amber);letter-spacing:.1em}
+  #camView{aspect-ratio:4/3;max-height:420px;object-fit:contain;border-color:#2e5d7d;background:#020403}
+  .camgrid{display:grid;grid-template-columns:1fr;gap:10px}
+  @media (min-width:620px){ .camgrid{grid-template-columns:minmax(260px,420px) 1fr} }
+  .dongle-state{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+  .dongle-state.live{color:var(--phos)}
+  select{font-family:var(--mono);font-size:13px;background:#141816;color:var(--phos);border:1px solid var(--phos-dim);border-radius:7px;padding:8px;min-height:42px}
+  footer pre{white-space:pre-wrap;font-family:var(--mono);font-size:11px;background:#0a0c0b;border:1px solid var(--edge);border-radius:6px;padding:8px}
+  .hidden{display:none !important}
+</style>
+</head>
+<body>
+<div class="unit">
+  <div class="plate">
+    <h1>GHOST HUNTER</h1>
+    <div class="sub">FIELD INVESTIGATION UNIT &middot; AARPOTECH</div>
+    <div class="slogan">&ldquo;YOU GOT A GHOST — WE'LL MAKE IT TOAST.&rdquo;</div>
+    <div class="credit">Modeled on <b>Captain Rick's Ghost Detector, by AARPOTECH</b> &middot; for Richard Dale Medcoff Jr. / AARPOTECH</div>
+  </div>
+
+  <div class="lamp-row">
+    <div class="lamp sim" id="lamp"></div>
+    <div id="status">Field simulator ready. Tap ENABLE PHONE SENSORS on a phone to use the real magnetometer, compass, motion and microphone.</div>
+  </div>
+  <div class="sim-banner on" id="simBanner">&#9888; FIELD SIMULATOR — SIMULATED READINGS &#9888;</div>
+
+  <div class="btns" style="align-items:center">
+    <div class="seg" role="group" aria-label="Sensor mode">
+      <button id="modeReal" type="button">REAL SENSORS</button>
+      <button id="modeSim" type="button" class="on">FIELD SIMULATOR</button>
+    </div>
+    <button id="btnEnable" type="button" class="amber">ENABLE PHONE SENSORS</button>
+    <button id="btnNew" type="button" class="primary">NEW HUNT</button>
+  </div>
+  <div class="note" id="sensorNote" style="margin-top:6px"></div>
+
+  <div class="phases" id="phases">
+    <span data-p="sweep">1 SWEEP</span>
+    <span data-p="evidence">2 EVIDENCE</span>
+    <span data-p="identify">3 IDENTIFY</span>
+    <span data-p="resolve">4 TRAP / BANISH</span>
+  </div>
+
+  <!-- ================= SWEEP ================= -->
+  <div class="panel" id="panelSweep">
+    <h2>SWEEP &amp; LOCATE <small id="caseId"></small></h2>
+    <div class="sweepgrid">
+      <div>
+        <canvas id="radar" width="340" height="340" aria-label="Ghost radar and room sweep"></canvas>
+        <div class="note" id="radarNote" style="text-align:center;margin-top:4px">Drag on the radar or use the controls to sweep.</div>
+      </div>
+      <div>
+        <div class="big">
+          <div class="readout">
+            <div class="lbl">EMF TOTAL FIELD</div>
+            <div class="val green" id="emfVal">&mdash; <small>&micro;T</small></div>
+          </div>
+          <div class="readout">
+            <div class="lbl">EMF LEVEL</div>
+            <div class="val green" id="emfLevel">&mdash;</div>
+          </div>
+        </div>
+        <div class="axes">
+          <div class="axis">X <b id="axX">&mdash;</b></div>
+          <div class="axis">Y <b id="ayY">&mdash;</b></div>
+          <div class="axis">Z <b id="azZ">&mdash;</b></div>
+          <div class="axis">SRC <b id="emfSrc">SIM</b></div>
+        </div>
+        <div class="barwrap">
+          <div class="barlbl"><span>0 &micro;T</span><span class="legend">GREEN &lt;50 &middot; ORANGE 50–65 &middot; RED &gt;65</span><span>100 &micro;T</span></div>
+          <div class="segbar" id="emfBar"></div>
+        </div>
+        <div class="vr green" id="vrBox">VAR-RHO: STANDBY<span class="sub2" id="vrSub">Rolling variance over 25 readings.</span></div>
+        <div class="lockwrap">
+          <div class="barlbl"><span>LOCATION LOCK</span><span id="lockTxt">searching</span></div>
+          <div class="lockbar" id="lockBar"><i></i></div>
+        </div>
+        <div class="axes">
+          <div class="axis">BEARING <b id="bearingVal">&mdash;</b></div>
+          <div class="axis">POSITION <b id="posVal">&mdash;</b></div>
+          <div class="axis">COMPASS <b id="compassVal">&mdash;</b></div>
+          <div class="axis">MOTION <b id="motionVal">&mdash;</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="simControls">
+      <div class="ctl">
+        <label for="bearingSlider"><span>SWEEP BEARING</span><span id="bearingSliderVal">0&deg;</span></label>
+        <input type="range" id="bearingSlider" min="0" max="359" step="1" value="0">
+      </div>
+      <div class="dpad" aria-label="Move in room">
+        <span class="sp"></span><button type="button" data-move="f" aria-label="Step forward">&#9650;</button><span class="sp"></span>
+        <button type="button" data-move="l" aria-label="Turn left">&#9664;</button><button type="button" data-move="b" aria-label="Step back">&#9660;</button><button type="button" data-move="r" aria-label="Turn right">&#9654;</button>
+      </div>
+    </div>
+    <div id="realControls" class="hidden">
+      <div class="note">REAL SWEEP: turn your body / phone to change bearing (compass). Walk to step through the room, or use the step and turn buttons (arrow keys work too). EMF comes from the phone magnetometer when the browser exposes it, or from an external sensor dongle.</div>
+      <div class="btns">
+        <button type="button" data-move="l">&#9664; TURN LEFT</button>
+        <button type="button" data-move="f">STEP FORWARD</button>
+        <button type="button" data-move="b">STEP BACK</button>
+        <button type="button" data-move="r">TURN RIGHT &#9654;</button>
+        <button type="button" id="btnRecenter" class="small">RECENTER COMPASS</button>
+      </div>
+    </div>
+    <div class="btns">
+      <button type="button" id="btnLocate" class="amber" disabled>MARK LOCATION</button>
+    </div>
+    <div class="note" id="locateNote" style="margin-top:6px">Follow rising &micro;T and Var-Rho alerts toward the hotspot. Hold a steady lock (close + facing it) to mark the location.</div>
+  </div>
+
+  <!-- ================= EVIDENCE ================= -->
+  <div class="panel" id="panelEvidence">
+    <h2>EVIDENCE GEAR <small>— stand near the hotspot for the clearest readings</small></h2>
+    <div class="gear" id="gear"></div>
+  </div>
+
+  <!-- ================= CAMERA ANOMALY SENSOR ================= -->
+  <div class="panel" id="panelCamera">
+    <h2>CAMERA ANOMALY SENSOR <small>— rear camera &middot; motion &amp; light-shift detection</small></h2>
+    <div class="lamp-row">
+      <div class="lamp" id="camLamp"></div>
+      <div id="camStatus" class="note">Camera off. Start the camera to watch the live view for motion and sudden light shifts. If no camera is available or permission is denied, the simulated camera view runs instead.</div>
+    </div>
+    <div class="camgrid">
+      <div>
+        <canvas id="camView" width="320" height="240" aria-label="Camera anomaly view"></canvas>
+        <video id="camVideo" playsinline muted autoplay class="hidden"></video>
+      </div>
+      <div>
+        <div class="big">
+          <div class="readout">
+            <div class="lbl">MOTION</div>
+            <div class="val green" id="camMotion">0.0<small>%</small></div>
+          </div>
+          <div class="readout">
+            <div class="lbl">LIGHT SHIFT</div>
+            <div class="val green" id="camLight">0.0</div>
+          </div>
+        </div>
+        <div class="barwrap">
+          <div class="barlbl"><span>ANOMALY SCORE</span><span id="camScoreTxt">0</span></div>
+          <div class="segbar" id="camBar"></div>
+        </div>
+        <div class="vr green" id="camVerdict">CAMERA: STANDBY<span class="sub2" id="camSub">Frame-difference analysis starts with the camera.</span></div>
+        <div class="axes">
+          <div class="axis">SOURCE <b id="camSrc">OFF</b></div>
+          <div class="axis">EVENTS <b id="camEvents">0</b></div>
+          <div class="axis">VIEW <b id="camViewMode">NIGHT VISION</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="btns">
+      <button type="button" id="btnCam" class="primary">START CAMERA</button>
+      <button type="button" id="btnCamView" class="small">VIEW: NIGHT VISION</button>
+      <button type="button" id="btnCamSwitch" class="small" disabled>SWITCH CAMERA</button>
+    </div>
+    <div class="note" style="margin-top:6px">Real camera analysis: each frame is compared with the one before. Moving shapes raise MOTION; sudden brightening or darkening raises LIGHT SHIFT. Ordinary movement, lights, insects and reflections trigger it too — it flags changes, it does not prove a presence. Frames are analysed on this device only and never recorded or uploaded.</div>
+  </div>
+
+  <!-- ================= EXTERNAL SENSOR DONGLE ================= -->
+  <div class="panel" id="panelDongle">
+    <h2>EXTERNAL SENSOR DONGLE <small>— optional USB / Bluetooth EMF sensor</small></h2>
+    <div class="lamp-row">
+      <div class="lamp" id="dongleLamp"></div>
+      <div id="dongleStatus" class="note dongle-state">No dongle connected. The phone magnetometer or the Field Simulator supplies EMF.</div>
+    </div>
+    <div class="axes">
+      <div class="axis">LINK <b id="dongleLink">NONE</b></div>
+      <div class="axis">DONGLE <b id="dongleVal">&mdash;</b></div>
+      <div class="axis">LINES <b id="dongleLines">0</b></div>
+      <div class="axis">LAST LINE <b id="dongleLast">&mdash;</b></div>
+    </div>
+    <div class="btns" style="align-items:center">
+      <button type="button" id="btnSerial">CONNECT USB (SERIAL)</button>
+      <button type="button" id="btnBt">CONNECT BLUETOOTH</button>
+      <button type="button" id="btnDongleOff" class="small" disabled>DISCONNECT</button>
+      <label class="note" for="serialBaud">BAUD <select id="serialBaud"><option>9600</option><option>19200</option><option>38400</option><option>57600</option><option selected>115200</option></select></label>
+    </div>
+    <div class="note" id="dongleSupport" style="margin-top:6px"></div>
+    <div class="note" style="margin-top:4px">Expected data: one reading per line, for example <b>45.2</b>, <b>EMF: 45.2 uT</b>, or three axes <b>12.1,-3.4,40.0</b> (the total field is computed). While a dongle is live its field replaces the phone magnetometer as the EMF base, labeled DONGLE.</div>
+  </div>
+
+  <!-- ================= EVP ================= -->
+  <div class="panel" id="panelEvp">
+    <h2>EVP RECORDER <small>— microphone</small></h2>
+    <div class="lamp-row">
+      <span class="recdot" id="recDot"></span>
+      <div id="micStatus" class="note">Microphone off. EVP words can also be captured by the simulated recorder when you are near the ghost.</div>
+    </div>
+    <canvas id="wave" width="680" height="90" aria-label="Microphone waveform"></canvas>
+    <div class="barwrap">
+      <div class="barlbl"><span>MIC LEVEL</span><span id="dbVal">&mdash; dB</span></div>
+      <div class="segbar" id="dbBar"></div>
+    </div>
+    <div class="btns">
+      <button type="button" id="btnMic">START MIC</button>
+      <button type="button" id="btnRec" class="red" disabled>&#9679; RECORD EVP</button>
+      <button type="button" id="btnEvpListen" class="amber">LISTEN FOR EVP WORDS</button>
+    </div>
+    <div class="evpwords" id="evpWords"></div>
+    <ul class="clips" id="clips"></ul>
+  </div>
+
+  <!-- ================= JOURNAL ================= -->
+  <div class="panel" id="panelJournal">
+    <h2>FIELD JOURNAL <small>— 44 ghost types &middot; 8 evidence types</small></h2>
+    <div class="note">Tap an evidence row to cycle <b>UNKNOWN &rarr; FOUND &rarr; RULED OUT</b>. Gear findings mark FOUND automatically. Ghosts missing a FOUND evidence, or carrying a RULED OUT one, are crossed off.</div>
+    <div class="evlist" id="evList" style="margin-top:8px"></div>
+    <div class="jcount" id="jCount"></div>
+    <div class="ghosts" id="ghostList"></div>
+    <div class="btns">
+      <button type="button" id="btnDiagnose" class="primary" disabled>CONFIRM DIAGNOSIS</button>
+      <button type="button" id="btnClearJournal" class="small">CLEAR MARKS</button>
+    </div>
+    <div class="note" id="diagNote" style="margin-top:6px">Select a ghost type above, then confirm your diagnosis.</div>
+  </div>
+
+  <!-- ================= RESOLVE ================= -->
+  <div class="panel" id="panelResolve">
+    <h2>TRAP OR BANISH</h2>
+    <div class="note" id="resolveNote">Locate the ghost and confirm a diagnosis to arm the containment gear.</div>
+    <div class="btns">
+      <button type="button" id="btnTrap" class="red" disabled>TRAP — CONTAINMENT BURST</button>
+      <button type="button" id="btnBanish" class="amber" disabled>BANISH — BEGIN RITUAL</button>
+    </div>
+    <div id="trapBox" class="hidden">
+      <div class="note" style="margin-top:8px">TRAP: keep the EMF lock (stay close and face the hotspot). Containment rises while locked and drains when the lock breaks. Hold it to 100%.</div>
+      <div class="trapmeter"><i id="trapFill"></i></div>
+      <div class="note" id="trapTxt" style="margin-top:4px"></div>
+    </div>
+    <div id="banishBox" class="hidden">
+      <div class="note" style="margin-top:8px" id="banishTxt"></div>
+      <div class="ritual" id="ritualSeq"></div>
+      <div class="seals" id="seals"></div>
+    </div>
+  </div>
+
+  <!-- ================= LOG ================= -->
+  <div class="panel">
+    <h2>CASE LOG</h2>
+    <ul class="log" id="log"></ul>
+  </div>
+
+  <footer>
+    <div class="req">Captain Rick's Ghost Detector, by AARPOTECH</div>
+    <div>Ghost Hunter — built for Richard Dale Medcoff Jr. / AARPOTECH. Licensed under the AARPOTECH Attribution License.</div>
+    <div>Reference inspirations: Nasir684/Ghost-detector-EMI (Var-Rho anomaly engine, MIT License) and deavid/unhaunter (44 ghost types / 8 evidence types, Apache License 2.0).</div>
+    <div>For entertainment. EMF spikes can come from wiring, speakers, motors and magnets. Phone sensors need a secure page (HTTPS or localhost) and permission.</div>
+    <details>
+      <summary>AARPOTECH ATTRIBUTION LICENSE</summary>
+      <pre>CAPTAIN RICK'S GHOST DETECTOR — AARPOTECH ATTRIBUTION LICENSE
+
+Copyright (c) 2016–2026 AARPOTECH.
+All rights reserved except as granted below.
+
+THE NAME CLAUSE (the heart of this license)
+The name of the inventor — AARPOTECH — and the
+name AARPOTECH ride on this work permanently. Any use,
+copy, modification, product, publication, or derivative work
+built on Captain Rick's Ghost Detector, in whole or in part, must carry the
+credit, visibly and unaltered:
+
+    "Captain Rick's Ghost Detector, by AARPOTECH"
+
+The credit requirement flows downstream: every subsequent
+work built on a work built on Captain Rick's Ghost Detector carries the same
+credit, on the same terms. The name is never bought off,
+stripped, renamed, or separated from the work. Use of this
+work without the credit terminates this license
+automatically, and any further use is infringement.
+
+WHAT IS GRANTED
+Permission is granted to use, study, copy, modify, and build
+upon this work, including for commercial purposes, provided
+the Name Clause above is honored in full and this license
+text accompanies the work or is linked from it wherever the
+work is distributed.
+
+WHAT IS NOT GRANTED
+No right is granted to claim authorship or invention of
+Captain Rick's Ghost Detector or of any part of its design. No patent rights are
+granted or implied by this license; patent rights, if any,
+are held separately by the inventor. The names "Captain Rick's Ghost Detector"
+and "AARPOTECH" may not be used to imply endorsement of any
+product or work the inventor has not endorsed.
+
+AS-IS
+This work is provided as-is, without warranty of any kind.
+
+Inventor: AARPOTECH, Lansing, Michigan
+Business: AARPOTECH (est. 2002)
+Design motto: "What it wants to be."
+Recorded: December 21, 2026</pre>
+    </details>
+  </footer>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 id="dbTitle">CASE CLOSED</h2>
+    <div class="note" id="dbLead"></div>
+    <table id="dbTable"></table>
+    <div class="btns"><button type="button" id="btnAgain" class="primary">NEW HUNT</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* =====================================================================
+   GHOST HUNTER — game logic. No external scripts, no network calls.
+   ===================================================================== */
+
+/* ---------------- data: 8 evidence types (after deavid/unhaunter) ---------------- */
+var EVIDENCE = [
+  { id:'freezing',  name:'Freezing Temps', gear:'THERMOMETER',    star:true,  hint:'Temperature below 0 °C near the ghost.' },
+  { id:'orbs',      name:'Floating Orbs',  gear:'NIGHT VISION',   star:false, hint:'Orbs drifting through the dark.' },
+  { id:'uv',        name:'UV Ectoplasm',   gear:'UV LIGHT',       star:false, hint:'Ectoplasm glowing green under UV.' },
+  { id:'emf5',      name:'EMF Level 5',    gear:'EMF METER',      star:true,  hint:'Meter pinned at level 5 (red zone, > 65 µT).' },
+  { id:'evp',       name:'EVP Recording',  gear:'EVP RECORDER',   star:true,  hint:'A voice captured on the recorder.' },
+  { id:'spiritbox', name:'Spirit Box',     gear:'SPIRIT BOX',     star:false, hint:'A reply through the sweeping radio.' },
+  { id:'rl',        name:'RL Presence',    gear:'RED LIGHT',      star:false, hint:'A shape glowing orange under red light.' },
+  { id:'cpm500',    name:'500+ cpm',       gear:'GEIGER COUNTER', star:false, hint:'Geiger counter settling above 500 cpm.' }
+];
+var EV_IDS = EVIDENCE.map(function(e){ return e.id; });
+
+/* ---------------- data: 44 ghost types, 5 evidence each ----------------
+   Evidence sets follow the data-driven catalog in deavid/unhaunter
+   (uncore/src/types/ghost/types.rs). Each combination is unique. */
+var GHOSTS = [
+  { id:'BeanSidhe',   name:'Bean Sidhe',    bits:'00011111' },
+  { id:'Dullahan',    name:'Dullahan',      bits:'01101101' },
+  { id:'Leprechaun',  name:'Leprechaun',    bits:'00110111' },
+  { id:'Barghest',    name:'Barghest',      bits:'00111011' },
+  { id:'WillOWisp',   name:"Will O'Wisp",   bits:'00111101' },
+  { id:'Widow',       name:'Widow',         bits:'00111110' },
+  { id:'HobsTally',   name:'Hobs Tally',    bits:'01001111' },
+  { id:'Ghoul',       name:'Ghoul',         bits:'01010111' },
+  { id:'Afrit',       name:'Afrit',         bits:'01011011' },
+  { id:'BaobhanSith', name:'Baobhan Sith',  bits:'01011101' },
+  { id:'Ghostlight',  name:'Ghostlight',    bits:'01011110' },
+  { id:'Kappa',       name:'Kappa',         bits:'11100101' },
+  { id:'Tengu',       name:'Tengu',         bits:'01101011' },
+  { id:'LaLlorona',   name:'La Llorona',    bits:'10111100' },
+  { id:'Curupira',    name:'Curupira',      bits:'01101110' },
+  { id:'Dybbuk',      name:'Dybbuk',        bits:'01110011' },
+  { id:'Phooka',      name:'Phooka',        bits:'01110101' },
+  { id:'Aswang',      name:'Aswang',        bits:'01110110' },
+  { id:'GrayMan',     name:'Gray Man',      bits:'01111001' },
+  { id:'LadyInWhite', name:'Lady in White', bits:'11110001' },
+  { id:'Maresca',     name:'Maresca',       bits:'10001111' },
+  { id:'Gashadokuro', name:'Gashadokuro',   bits:'10010111' },
+  { id:'Jorogumo',    name:'Jorōgumo',      bits:'10011011' },
+  { id:'Namahage',    name:'Namahage',      bits:'10011101' },
+  { id:'Tsuchinoko',  name:'Tsuchinoko',    bits:'10011110' },
+  { id:'Obayifo',     name:'Obayifo',       bits:'10100111' },
+  { id:'Brume',       name:'Brume',         bits:'10101110' },
+  { id:'Bugbear',     name:'Bugbear',       bits:'10101101' },
+  { id:'Boggart',     name:'Boggart',       bits:'10110011' },
+  { id:'GreyLady',    name:'Grey Lady',     bits:'10110101' },
+  { id:'OldNan',      name:'Old Nan',       bits:'10110110' },
+  { id:'BrownLady',   name:'Brown Lady',    bits:'11111000' },
+  { id:'Morag',       name:'Morag',         bits:'10111010' },
+  { id:'Fionnuala',   name:'Fionnuala',     bits:'11000111' },
+  { id:'Ailill',      name:'Ailill',        bits:'11001101' },
+  { id:'Cairbre',     name:'Cairbre',       bits:'11010011' },
+  { id:'Oonagh',      name:'Oonagh',        bits:'11010110' },
+  { id:'Mider',       name:'Mider',         bits:'11011010' },
+  { id:'Orla',        name:'Orla',          bits:'11100011' },
+  { id:'Finvarra',    name:'Finvarra',      bits:'11100110' },
+  { id:'Caoilte',     name:'Caoilte',       bits:'11101010' },
+  { id:'Ceara',       name:'Ceara',         bits:'11101100' },
+  { id:'Muirgheas',   name:'Muirgheas',     bits:'11110010' },
+  { id:'Domovoy',     name:'Domovoy',       bits:'11110100' }
+];
+/* bits are written as in the source (bit 8 ... bit 1, left to right);
+   bit 1 = Freezing, 2 = Orbs, 3 = UV, 4 = EMF5, 5 = EVP, 6 = Spirit Box, 7 = RL, 8 = CPM. */
+GHOSTS.forEach(function(g){
+  var rev = g.bits.split('').reverse().join('');
+  g.evidence = EV_IDS.filter(function(_, i){ return rev.charAt(i) === '1'; });
+});
+
+var EVP_WORDS = ['HELP','COLD','LEAVE','BEHIND YOU','GET OUT','HERE','MINE','WHY','FOLLOW','ALONE','RUN','NAME'];
+var SEALS = ['SALT','IRON','BELL','CANDLE','MIRROR','ASH','KNOT','CHALK'];
+
+/* ---------------- pure helpers (testable without a browser) ---------------- */
+function variance(xs){
+  if (!xs || !xs.length) return 0;
+  var m = 0, i;
+  for (i = 0; i < xs.length; i++) m += xs[i];
+  m /= xs.length;
+  var v = 0;
+  for (i = 0; i < xs.length; i++) v += (xs[i] - m) * (xs[i] - m);
+  return v / xs.length;
+}
+function correlation(a, b){
+  if (!a || !b || a.length !== b.length || !a.length) return 0;
+  var ma = 0, mb = 0, i;
+  for (i = 0; i < a.length; i++){ ma += a[i]; mb += b[i]; }
+  ma /= a.length; mb /= b.length;
+  var num = 0, da = 0, db = 0;
+  for (i = 0; i < a.length; i++){
+    num += (a[i] - ma) * (b[i] - mb);
+    da += (a[i] - ma) * (a[i] - ma);
+    db += (b[i] - mb) * (b[i] - mb);
+  }
+  if (da === 0 || db === 0) return 0;
+  return num / Math.sqrt(da * db);
+}
+var VAR_RHO = { varThreshold: 1000.0, rhoThreshold: 0.8, entityUt: 65, fluctuationUt: 50, window: 25 };
+
+/* Var-Rho engine: mean variance of the two channels, correlation rho between them. */
+function varRhoAnalyze(chA, chB){
+  var vA = variance(chA), vB = variance(chB);
+  var vMean = (vA + vB) / 2;
+  var rho = correlation(chA, chB);
+  var pass = vMean > VAR_RHO.varThreshold && Math.abs(rho) > VAR_RHO.rhoThreshold;
+  return { Var: vMean, VarA: vA, VarB: vB, Rho: rho, pass: pass,
+           type: !pass ? 'background' : (Math.abs(rho) > 0.95 ? 'swarm-global EMI' : 'node-local') };
+}
+function emfZone(ut){
+  if (ut > VAR_RHO.entityUt) return 'red';
+  if (ut >= VAR_RHO.fluctuationUt) return 'orange';
+  return 'green';
+}
+function emfLevel(ut){
+  /* 5-step EMF scale across 0..100 µT; level 5 = red zone (> 65 µT) */
+  if (ut > 65) return 5;
+  if (ut >= 50) return 4;
+  if (ut >= 35) return 3;
+  if (ut >= 20) return 2;
+  return 1;
+}
+/* Entity rule from the Ghost-detector-EMI model: EMF > 65 µT + high variance. */
+function entityCheck(ut, magWindow, motionWindow){
+  var vr = varRhoAnalyze(magWindow, motionWindow && motionWindow.length === magWindow.length ? motionWindow : magWindow);
+  var highVar = vr.VarA > VAR_RHO.varThreshold || vr.pass;
+  var entity = ut > VAR_RHO.entityUt && highVar;
+  var level;
+  if (entity) level = 'ENTITY';
+  else if (ut >= VAR_RHO.fluctuationUt || highVar) level = 'FLUCTUATION';
+  else level = 'SAFE';
+  return { entity: entity, level: level, highVar: highVar, vr: vr };
+}
+function candidates(found, ruled){
+  return GHOSTS.filter(function(g){
+    var i;
+    for (i = 0; i < found.length; i++) if (g.evidence.indexOf(found[i]) < 0) return false;
+    for (i = 0; i < ruled.length; i++) if (g.evidence.indexOf(ruled[i]) >= 0) return false;
+    return true;
+  });
+}
+function angDiff(a, b){
+  var d = ((a - b) % 360 + 540) % 360 - 180;
+  return d;
+}
+function norm360(a){ return ((a % 360) + 360) % 360; }
+
+/* ---------------- game state machine ---------------- */
+function createGame(rng){
+  rng = rng || Math.random;
+  var G = {
+    phase: 'sweep',          /* sweep -> evidence -> identify -> resolve -> closed */
+    outcome: null,           /* null | 'win' | 'loss' */
+    method: null,            /* 'trap' | 'banish' */
+    ghost: null,
+    located: false,
+    diagnosis: null,
+    guess: null,
+    marks: {},               /* evidence id -> 'found' | 'ruled' */
+    collected: [],
+    trapActive: false,
+    trapCharge: 0,
+    trapAttempts: 0,
+    banishActive: false,
+    banishSeq: [],
+    banishProgress: 0,
+    banishMistakes: 0,
+    peaks: { emf: 0, variance: 0, rho: 0 },
+    reason: ''
+  };
+  function newHunt(forceId){
+    var g = forceId ? GHOSTS.filter(function(x){ return x.id === forceId; })[0] : GHOSTS[Math.floor(rng() * GHOSTS.length)];
+    G.ghost = g || GHOSTS[0];
+    G.phase = 'sweep'; G.outcome = null; G.method = null;
+    G.located = false; G.diagnosis = null; G.guess = null;
+    G.marks = {}; G.collected = [];
+    G.trapActive = false; G.trapCharge = 0; G.trapAttempts = 0;
+    G.banishActive = false; G.banishSeq = []; G.banishProgress = 0; G.banishMistakes = 0;
+    G.peaks = { emf: 0, variance: 0, rho: 0 };
+    G.reason = '';
+    G.hotspot = { x: 1.5 + rng() * 7, y: 1.5 + rng() * 7 };
+    G.caseNo = 100 + Math.floor(rng() * 900);
+    return G.ghost;
+  }
+  function markLocated(){
+    if (G.phase === 'closed') return false;
+    if (!G.located){ G.located = true; if (G.phase === 'sweep') G.phase = 'evidence'; }
+    return true;
+  }
+  function hasEvidence(id){ return G.ghost && G.ghost.evidence.indexOf(id) >= 0; }
+  function setMark(id, state){
+    if (EV_IDS.indexOf(id) < 0) return;
+    if (state) G.marks[id] = state; else delete G.marks[id];
+  }
+  function cycleMark(id){
+    var cur = G.marks[id];
+    setMark(id, !cur ? 'found' : (cur === 'found' ? 'ruled' : null));
+    return G.marks[id] || 'unknown';
+  }
+  function foundList(){ return EV_IDS.filter(function(id){ return G.marks[id] === 'found'; }); }
+  function ruledList(){ return EV_IDS.filter(function(id){ return G.marks[id] === 'ruled'; }); }
+  function remaining(){ return candidates(foundList(), ruledList()); }
+  /* Gear result: returns 'found' | 'negative' | 'weak'. Evidence only registers near the hotspot. */
+  function useGear(id, proximity){
+    if (!G.ghost || G.phase === 'closed') return 'weak';
+    if (proximity < 0.45) return 'weak';
+    if (hasEvidence(id)){
+      setMark(id, 'found');
+      if (G.collected.indexOf(id) < 0) G.collected.push(id);
+      if (G.located && G.phase === 'evidence') G.phase = 'identify';
+      return 'found';
+    }
+    if (proximity >= 0.6){ setMark(id, 'ruled'); return 'negative'; }
+    return 'weak';
+  }
+  function diagnose(id){
+    if (G.phase === 'closed') return { ok:false, why:'closed' };
+    if (!G.located) return { ok:false, why:'locate' };
+    var g = GHOSTS.filter(function(x){ return x.id === id; })[0];
+    if (!g) return { ok:false, why:'unknown' };
+    G.guess = g; G.diagnosis = g.id; G.phase = 'resolve';
+    return { ok:true };
+  }
+  function startTrap(){
+    if (G.phase !== 'resolve') return { ok:false, why:'Identify the ghost first.' };
+    G.trapActive = true; G.trapCharge = 0; G.trapAttempts++; G.banishActive = false;
+    return { ok:true };
+  }
+  /* dt seconds; locked = EMF lock held */
+  function tickTrap(dt, locked){
+    if (!G.trapActive || G.phase !== 'resolve') return null;
+    if (locked) G.trapCharge += dt * 22;
+    else G.trapCharge -= dt * 14;
+    G.trapCharge = Math.max(0, Math.min(100, G.trapCharge));
+    if (G.trapCharge >= 100){
+      G.trapActive = false; G.phase = 'closed'; G.outcome = 'win'; G.method = 'trap';
+      G.reason = 'Containment burst held the EMF lock.';
+      return 'trapped';
+    }
+    return 'charging';
+  }
+  function ritualFor(g){
+    /* Banish ritual tailored to the identified ghost: three seals derived from its evidence signature. */
+    var sig = parseInt(g.bits, 2);
+    var a = sig % SEALS.length;
+    var b = (Math.floor(sig / 3) + g.name.length) % SEALS.length;
+    var c = (sig * 7 + g.id.length * 5) % SEALS.length;
+    if (b === a) b = (b + 1) % SEALS.length;
+    if (c === a || c === b) c = (c + 2) % SEALS.length;
+    if (c === a || c === b) c = (c + 1) % SEALS.length;
+    return [SEALS[a], SEALS[b], SEALS[c]];
+  }
+  function startBanish(){
+    if (G.phase !== 'resolve' || !G.guess) return { ok:false, why:'Confirm a diagnosis first.' };
+    G.banishActive = true; G.trapActive = false;
+    G.banishSeq = ritualFor(G.guess); G.banishProgress = 0;
+    return { ok:true, seq: G.banishSeq.slice() };
+  }
+  function banishStep(seal, nearGhost){
+    if (!G.banishActive || G.phase !== 'resolve') return null;
+    if (nearGhost === false) return 'far';
+    if (seal === G.banishSeq[G.banishProgress]){
+      G.banishProgress++;
+      if (G.banishProgress >= G.banishSeq.length){
+        G.banishActive = false; G.phase = 'closed'; G.method = 'banish';
+        if (G.guess && G.guess.id === G.ghost.id){
+          G.outcome = 'win'; G.reason = 'The ritual matched the ' + G.ghost.name + '.';
+          return 'banished';
+        }
+        G.outcome = 'loss'; G.reason = 'The ritual was for the ' + G.guess.name + ', but the ghost was a ' + G.ghost.name + '. It broke free.';
+        return 'wrong';
+      }
+      return 'step';
+    }
+    G.banishMistakes++;
+    G.banishProgress = 0;
+    if (G.banishMistakes >= 3){
+      G.banishActive = false; G.phase = 'closed'; G.method = 'banish'; G.outcome = 'loss';
+      G.reason = 'Three broken seals. The ritual collapsed and the ghost escaped.';
+      return 'collapsed';
+    }
+    return 'mistake';
+  }
+  function notePeaks(emf, varr, rho){
+    if (emf > G.peaks.emf) G.peaks.emf = emf;
+    if (varr > G.peaks.variance) G.peaks.variance = varr;
+    if (Math.abs(rho) > Math.abs(G.peaks.rho)) G.peaks.rho = rho;
+  }
+  newHunt();
+  return {
+    state: G, newHunt: newHunt, markLocated: markLocated, hasEvidence: hasEvidence,
+    setMark: setMark, cycleMark: cycleMark, foundList: foundList, ruledList: ruledList,
+    remaining: remaining, useGear: useGear, diagnose: diagnose,
+    startTrap: startTrap, tickTrap: tickTrap, ritualFor: ritualFor,
+    startBanish: startBanish, banishStep: banishStep, notePeaks: notePeaks
+  };
+}
+
+/* Public model, also usable from Node for verification. */
+var GhostHunterModel = {
+  EVIDENCE: EVIDENCE, GHOSTS: GHOSTS, SEALS: SEALS, VAR_RHO: VAR_RHO,
+  variance: variance, correlation: correlation, varRhoAnalyze: varRhoAnalyze,
+  entityCheck: entityCheck, emfZone: emfZone, emfLevel: emfLevel,
+  candidates: candidates, createGame: createGame, angDiff: angDiff
+};
+if (typeof window !== 'undefined') window.GhostHunterModel = GhostHunterModel;
+if (typeof module !== 'undefined' && module.exports) module.exports = GhostHunterModel;
+
+/* =====================================================================
+   Browser runtime
+   ===================================================================== */
+if (typeof document !== 'undefined' && typeof window !== 'undefined') (function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var game = createGame();
+  var S = game.state;
+
+  /* ---------- runtime sensor / player state ---------- */
+  var R = {
+    mode: 'sim',                 /* 'sim' | 'real' */
+    magLive: false, magSensor: null,
+    mag: null,                   /* {x,y,z,m} real reading */
+    magBaseline: null,
+    heading: null, headingOffset: 0,
+    orientLive: false, motionLive: false,
+    motionMag: 9.81, motionBuf: [],
+    lastStepAt: 0, tiltArmed: true,
+    player: { x: 5, y: 9.2, bearing: 0 },
+    room: { w: 10, h: 10 },
+    magWin: [], motionWin: [],
+    emf: 0, variance: 0, rho: 0, entity: null,
+    lock: 0, locked: false, lockHold: 0,
+    proximity: 0, facing: 0,
+    temp: 19, cpm: 30,
+    t: 0,
+    mic: { stream: null, ctx: null, analyser: null, rec: null, chunks: [], recording: false, live: false, db: -90, spikes: [] },
+    clips: [],
+    sweepAngle: 0,
+    lastTs: 0,
+    gearBusy: {}
+  };
+
+  function log(msg, sim){
+    var ul = $('log');
+    var li = document.createElement('li');
+    var d = new Date();
+    var hh = ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2);
+    li.textContent = hh + ' — ' + msg;
+    if (sim) li.className = 'sim';
+    ul.insertBefore(li, ul.firstChild);
+    while (ul.children.length > 60) ul.removeChild(ul.lastChild);
+  }
+  function setStatus(txt, cls){
+    $('status').textContent = txt;
+    $('lamp').className = 'lamp' + (cls ? ' ' + cls : '');
+  }
+  function fmt(n, d){ return (typeof n === 'number' && isFinite(n)) ? n.toFixed(d) : '—'; }
+  function isSecure(){ return (typeof window.isSecureContext === 'boolean') ? window.isSecureContext : (location.protocol === 'https:' || location.hostname === 'localhost'); }
+
+  /* ---------- segmented bars ---------- */
+  var SEGS = 40, emfSegs = [], dbSegs = [];
+  (function(){
+    var b = $('emfBar'), d = $('dbBar');
+    for (var i = 0; i < SEGS; i++){
+      var s = document.createElement('i'); b.appendChild(s); emfSegs.push(s);
+      var t = document.createElement('i'); d.appendChild(t); dbSegs.push(t);
+    }
+  })();
+  function paintSegs(segs, frac, zoneFn){
+    var lit = Math.max(0, Math.min(SEGS, Math.round(frac * SEGS)));
+    for (var i = 0; i < SEGS; i++) segs[i].className = i < lit ? zoneFn(i / SEGS) : '';
+  }
+
+  /* ---------- geometry ---------- */
+  function ghostVector(){
+    var dx = S.hotspot.x - R.player.x, dy = S.hotspot.y - R.player.y;
+    var dist = Math.sqrt(dx * dx + dy * dy);
+    var brg = norm360(Math.atan2(dx, -dy) * 180 / Math.PI); /* 0 = up (north), clockwise */
+    return { dist: dist, brg: brg };
+  }
+  function computeProximity(){
+    var gv = ghostVector();
+    var distF = Math.max(0, 1 - gv.dist / 9.5);
+    var ad = Math.abs(angDiff(R.player.bearing, gv.brg));
+    var faceF = gv.dist < 0.6 ? 1 : Math.max(0, Math.cos(ad * Math.PI / 180));
+    R.proximity = distF;
+    R.facing = faceF;
+    R.gv = gv;
+    /* signal: strongest when close and facing the hotspot */
+    return distF * (0.35 + 0.65 * faceF);
+  }
+
+  /* ---------- EMF model ----------
+     Real sensors carry the room's own background (Earth's field is ~25-65 µT, and a
+     phone's magnetometer often reads an offset). The first readings set a baseline,
+     and the baseline is mapped onto the 46 µT game background, so only CHANGES in the
+     real field move the meter. The baseline follows slow drift while the meter is calm. */
+  function magBase(){
+    var m = R.mag.m;
+    if (R.magBaseline === null){ R.magBaseline = m; R.magBaseN = 1; return 46; }
+    if (R.magBaseN < 20){ R.magBaseN++; R.magBaseline += (m - R.magBaseline) / R.magBaseN; }
+    else if (Math.abs(m - R.magBaseline) < 3 && R.proximity < 0.35) R.magBaseline += (m - R.magBaseline) * 0.002;
+    return Math.max(0, 46 + (m - R.magBaseline));
+  }
+  function dongleBase(){
+    var m = D.ut;
+    if (D.baseline === null){ D.baseline = m; D.baseN = 1; return 46; }
+    if (D.baseN < 10){ D.baseN++; D.baseline += (m - D.baseline) / D.baseN; }
+    else if (Math.abs(m - D.baseline) < 3 && R.proximity < 0.35) D.baseline += (m - D.baseline) * 0.002;
+    return Math.max(0, 46 + (m - D.baseline));
+  }
+  function ghostField(sig){
+    var has5 = game.hasEvidence('emf5');
+    var peak = has5 ? 58 : 30;        /* added µT at the hotspot */
+    var wobble = has5 ? (10 + 26 * sig) : (2 + 4 * sig);
+    var osc = Math.sin(R.t * 9.1) * 0.6 + Math.sin(R.t * 23.7 + 1.3) * 0.4;
+    var noise = (Math.random() - 0.5) * wobble * 2 * sig;
+    /* EMF-5 ghosts swing hard when close: pushes rolling variance past the Var-Rho 1000 threshold */
+    if (has5) noise += (Math.random() - 0.5) * 150 * Math.pow(sig, 2);
+    return { add: peak * Math.pow(sig, 1.25) + noise + osc * wobble * 0.25 * sig, wobble: wobble * sig };
+  }
+  function sampleEmf(){
+    var sig = computeProximity();
+    var gf = ghostField(sig);
+    var base, src;
+    if (D.live && D.ut !== null && Date.now() - D.lastAt < 5000){
+      base = dongleBase(); src = 'DONGLE';
+    } else if (R.mode === 'real' && R.magLive && R.mag){
+      base = magBase(); src = 'MAG';
+    } else {
+      base = 46 + Math.sin(R.t * 0.7) * 0.6 + (Math.random() - 0.5) * 1.2; src = 'SIM';
+    }
+    var ut = Math.max(0, base + gf.add);
+    R.emf = ut; R.emfSrc = src; R.sig = sig;
+    /* motion channel: accelerometer magnitude deviation (real) or simulated vibration coupled to the ghost */
+    var motion;
+    if (R.mode === 'real' && R.motionLive){
+      motion = (R.motionMag - 9.81) * 12;
+    } else {
+      var coupled = game.hasEvidence('emf5') ? gf.add * 0.9 : gf.add * 0.2;
+      motion = coupled + (Math.random() - 0.5) * 3 + Math.sin(R.t * 9.1) * gf.wobble * 0.5;
+    }
+    R.magWin.push(ut); R.motionWin.push(motion);
+    if (R.magWin.length > VAR_RHO.window) R.magWin.shift();
+    if (R.motionWin.length > VAR_RHO.window) R.motionWin.shift();
+    var ec = entityCheck(ut, R.magWin, R.motionWin);
+    R.entity = ec;
+    R.variance = ec.vr.VarA;
+    R.rho = ec.vr.Rho;
+    if (S.phase !== 'closed') game.notePeaks(ut, R.variance, R.rho);
+
+    /* lock */
+    var close = R.gv.dist < 2.0;
+    var facing = R.facing > 0.86;
+    var strong = ut >= (game.hasEvidence('emf5') ? 60 : 52) || R.gv.dist < 1.2;
+    var target = (close && facing && strong) ? 1 : 0;
+    R.lock += (target ? 0.12 : -0.18);
+    R.lock = Math.max(0, Math.min(1, R.lock));
+    R.locked = R.lock > 0.92;
+
+    /* environment */
+    var cold = game.hasEvidence('freezing');
+    var targetTemp = 19 - (cold ? 24 : 6) * Math.pow(R.proximity, 1.4) + (Math.random() - 0.5) * 0.4;
+    R.temp += (targetTemp - R.temp) * 0.15;
+    var hot = game.hasEvidence('cpm500');
+    var targetCpm = 28 + (hot ? 900 : 180) * Math.pow(R.proximity, 1.6) + (Math.random() - 0.5) * 12;
+    R.cpm += (targetCpm - R.cpm) * 0.12;
+  }
+
+  /* ---------- rendering ---------- */
+  function drawRadar(){
+    var c = $('radar'), ctx = c.getContext('2d');
+    var W = c.width, H = c.height, cx = W / 2, cy = H / 2, rad = W * 0.44;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#070a08'; ctx.fillRect(0, 0, W, H);
+    /* room grid (top-down), rotated so player bearing points up */
+    var scale = (rad * 1.9) / 10;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-R.player.bearing * Math.PI / 180);
+    ctx.translate(-R.player.x * scale, -R.player.y * scale);
+    ctx.strokeStyle = '#1d3a26'; ctx.lineWidth = 1;
+    var i;
+    for (i = 0; i <= 10; i++){
+      ctx.beginPath(); ctx.moveTo(i * scale, 0); ctx.lineTo(i * scale, 10 * scale); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, i * scale); ctx.lineTo(10 * scale, i * scale); ctx.stroke();
+    }
+    ctx.strokeStyle = '#2e7d46'; ctx.lineWidth = 2;
+    ctx.strokeRect(0, 0, 10 * scale, 10 * scale);
+    /* cold spot hint */
+    if (S.marks.freezing === 'found' || R.temp < 4){
+      var grd = ctx.createRadialGradient(S.hotspot.x * scale, S.hotspot.y * scale, 2, S.hotspot.x * scale, S.hotspot.y * scale, scale * 2.2);
+      grd.addColorStop(0, 'rgba(143,211,255,0.35)'); grd.addColorStop(1, 'rgba(143,211,255,0)');
+      ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(S.hotspot.x * scale, S.hotspot.y * scale, scale * 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+    /* trail of EMF samples */
+    for (i = 0; i < R.trail.length; i++){
+      var p = R.trail[i];
+      var z = emfZone(p.ut);
+      ctx.fillStyle = z === 'red' ? 'rgba(255,107,94,0.75)' : (z === 'orange' ? 'rgba(255,196,107,0.6)' : 'rgba(125,255,154,0.35)');
+      ctx.beginPath(); ctx.arc(p.x * scale, p.y * scale, 2.2 + (p.ut - 40) * 0.05, 0, Math.PI * 2); ctx.fill();
+    }
+    /* ghost revealed when located or closed */
+    if (S.located || S.phase === 'closed'){
+      ctx.fillStyle = S.phase === 'closed' && S.outcome === 'win' ? 'rgba(125,255,154,0.9)' : 'rgba(220,230,255,0.85)';
+      ctx.beginPath(); ctx.arc(S.hotspot.x * scale, S.hotspot.y * scale, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(220,230,255,0.4)'; ctx.beginPath(); ctx.arc(S.hotspot.x * scale, S.hotspot.y * scale, 13 + Math.sin(R.t * 3) * 3, 0, Math.PI * 2); ctx.stroke();
+    }
+    /* player */
+    ctx.save();
+    ctx.translate(R.player.x * scale, R.player.y * scale);
+    ctx.rotate(R.player.bearing * Math.PI / 180);
+    ctx.fillStyle = 'rgba(125,255,154,0.12)';
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, scale * 3.2, -Math.PI / 2 - 0.5, -Math.PI / 2 + 0.5); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#7dff9a';
+    ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(6, 7); ctx.lineTo(-6, 7); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    ctx.restore();
+
+    /* radar rings + sweep overlay */
+    ctx.strokeStyle = 'rgba(46,125,70,0.55)'; ctx.lineWidth = 1;
+    for (i = 1; i <= 3; i++){ ctx.beginPath(); ctx.arc(cx, cy, rad * i / 3, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(R.sweepAngle);
+    var sg = ctx.createLinearGradient(0, 0, 0, -rad);
+    sg.addColorStop(0, 'rgba(125,255,154,0.0)'); sg.addColorStop(1, 'rgba(125,255,154,0.55)');
+    ctx.strokeStyle = sg; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -rad); ctx.stroke();
+    ctx.restore();
+    /* direction-to-ghost indicator on rim, intensity by signal */
+    if (R.gv){
+      var rel = angDiff(R.gv.brg, R.player.bearing) * Math.PI / 180;
+      var inten = Math.min(1, R.sig * 1.3);
+      ctx.strokeStyle = inten > 0.6 ? 'rgba(255,107,94,' + inten + ')' : 'rgba(255,196,107,' + (0.25 + inten) + ')';
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.arc(cx, cy, rad + 8, -Math.PI / 2 + rel - 0.12, -Math.PI / 2 + rel + 0.12); ctx.stroke();
+    }
+    ctx.fillStyle = '#8b968c'; ctx.font = '11px "Courier New", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('AHEAD', cx, 14);
+    if (R.mode === 'sim'){ ctx.fillStyle = 'rgba(255,196,107,0.8)'; ctx.fillText('SIMULATED', cx, H - 6); }
+  }
+  R.trail = [];
+
+  function drawWave(){
+    var c = $('wave'), ctx = c.getContext('2d');
+    var W = c.width, H = c.height;
+    ctx.fillStyle = '#05080a'; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#14303f'; ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+    var m = R.mic;
+    if (m.live && m.analyser){
+      var buf = new Uint8Array(m.analyser.fftSize);
+      m.analyser.getByteTimeDomainData(buf);
+      ctx.strokeStyle = m.recording ? '#ff6b5e' : '#8fd3ff'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (var i = 0; i < buf.length; i++){
+        var x = i / (buf.length - 1) * W;
+        var y = buf[i] / 255 * H;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      var sum = 0;
+      for (i = 0; i < buf.length; i++){ var v = (buf[i] - 128) / 128; sum += v * v; }
+      var rms = Math.sqrt(sum / buf.length);
+      m.db = 20 * Math.log10(Math.max(rms, 1e-5));
+    } else {
+      /* idle simulated trace */
+      ctx.strokeStyle = '#2e5d7d'; ctx.beginPath();
+      for (var k = 0; k < W; k += 3){
+        var yy = H / 2 + Math.sin(k * 0.05 + R.t * 4) * (2 + R.proximity * 6) * Math.random();
+        if (k === 0) ctx.moveTo(k, yy); else ctx.lineTo(k, yy);
+      }
+      ctx.stroke();
+      m.db = -70 + R.proximity * 10 + Math.random() * 3;
+    }
+    $('dbVal').textContent = fmt(m.db, 0) + ' dB';
+    var frac = Math.max(0, Math.min(1, (m.db + 80) / 70));
+    paintSegs(dbSegs, frac, function(f){ return f < 0.55 ? 'on-calm' : (f < 0.8 ? 'on-active' : 'on-spike'); });
+  }
+
+  function renderHud(){
+    var z = emfZone(R.emf);
+    var ev = $('emfVal');
+    ev.innerHTML = fmt(R.emf, 1) + ' <small>&micro;T</small>';
+    ev.className = 'val ' + z;
+    var lv = emfLevel(R.emf);
+    $('emfLevel').textContent = 'LEVEL ' + lv;
+    $('emfLevel').className = 'val ' + z;
+    $('emfSrc').textContent = R.emfSrc + ((R.emfSrc === 'MAG' || R.emfSrc === 'DONGLE') ? '+HAUNT' : '');
+    if (R.emfSrc === 'DONGLE'){
+      $('axX').textContent = D.axes ? fmt(D.axes[0], 1) : '—'; $('ayY').textContent = D.axes ? fmt(D.axes[1], 1) : '—'; $('azZ').textContent = D.axes ? fmt(D.axes[2], 1) : '—';
+    } else if (R.mode === 'real' && R.magLive && R.mag){
+      $('axX').textContent = fmt(R.mag.x, 1); $('ayY').textContent = fmt(R.mag.y, 1); $('azZ').textContent = fmt(R.mag.z, 1);
+    } else {
+      $('axX').textContent = '—'; $('ayY').textContent = '—'; $('azZ').textContent = '—';
+    }
+    paintSegs(emfSegs, R.emf / 100, function(f){ var ut = f * 100; return ut < 50 ? 'on-calm' : (ut <= 65 ? 'on-active' : 'on-spike'); });
+
+    var ec = R.entity;
+    var box = $('vrBox');
+    if (ec){
+      var label = ec.level === 'ENTITY' ? 'VAR-RHO: ENTITY DETECTED' : (ec.level === 'FLUCTUATION' ? 'VAR-RHO: FLUCTUATION' : 'VAR-RHO: SAFE ZONE');
+      box.className = 'vr ' + (ec.level === 'ENTITY' ? 'red' : (ec.level === 'FLUCTUATION' ? 'orange' : 'green'));
+      box.firstChild.nodeValue = label;
+      $('vrSub').textContent = 'Variance ' + fmt(R.variance, 1) + ' (high > ' + VAR_RHO.varThreshold + ') · Rho ' + fmt(R.rho, 2) +
+        ' · engine ' + (ec.vr.pass ? 'PASS (' + ec.vr.type + ')' : 'background') + ' · entity = EMF > 65 µT + high variance';
+    }
+    var lb = $('lockBar');
+    lb.firstChild.style.width = (R.lock * 100).toFixed(0) + '%';
+    lb.className = 'lockbar' + (R.locked ? ' locked' : '');
+    $('lockTxt').textContent = R.locked ? 'LOCKED' : (R.lock > 0.3 ? 'closing in' : 'searching');
+    $('btnLocate').disabled = !(R.locked && !S.located && S.phase !== 'closed');
+    if (S.located) $('locateNote').textContent = 'Location marked. Gather evidence with the gear, then identify the ghost in the Field Journal.';
+
+    $('bearingVal').textContent = Math.round(R.player.bearing) + '°';
+    $('posVal').textContent = R.player.x.toFixed(1) + ', ' + R.player.y.toFixed(1);
+    $('compassVal').textContent = R.heading === null ? (R.orientLive ? '…' : 'n/a') : Math.round(R.heading) + '°';
+    $('motionVal').textContent = R.motionLive ? fmt(R.motionMag, 1) + ' m/s²' : 'n/a';
+    $('bearingSlider').value = Math.round(R.player.bearing);
+    $('bearingSliderVal').textContent = Math.round(R.player.bearing) + '°';
+
+    /* phases */
+    var order = ['sweep', 'evidence', 'identify', 'resolve'];
+    var cur = S.phase === 'closed' ? 4 : order.indexOf(S.phase);
+    var spans = $('phases').children;
+    for (var i = 0; i < spans.length; i++){
+      spans[i].className = i === cur ? 'on' : (i < cur ? 'done' : '');
+    }
+    /* gear readouts that are continuous */
+    var tEl = $('gearRead_freezing'); if (tEl){ tEl.textContent = fmt(R.temp, 1) + ' °C'; tEl.className = 'tr' + (R.temp < 0 ? ' hit' : ''); }
+    var cEl = $('gearRead_cpm500'); if (cEl){ cEl.textContent = Math.round(R.cpm) + ' cpm'; cEl.className = 'tr' + (R.cpm > 500 ? ' hit' : ''); }
+    var eEl = $('gearRead_emf5'); if (eEl){ eEl.textContent = 'L' + lv + ' · ' + fmt(R.emf, 1) + ' µT'; eEl.className = 'tr ' + z; }
+
+    /* resolve buttons */
+    var canResolve = S.phase === 'resolve';
+    $('btnTrap').disabled = !canResolve || S.trapActive;
+    $('btnBanish').disabled = !canResolve || S.banishActive;
+    if (S.trapActive){
+      $('trapFill').style.width = S.trapCharge.toFixed(0) + '%';
+      $('trapTxt').textContent = 'Containment ' + S.trapCharge.toFixed(0) + '% — ' + (R.locked ? 'EMF LOCK HELD' : 'lock lost, hold position');
+    }
+  }
+
+  /* ---------- gear ---------- */
+  function buildGear(){
+    var g = $('gear'); g.innerHTML = '';
+    EVIDENCE.forEach(function(e){
+      var d = document.createElement('div');
+      d.className = 'tool' + (e.star ? ' star' : '');
+      d.innerHTML = '<div class="tn">' + e.gear + (e.star ? ' ★' : '') + '</div>' +
+        '<div class="te">' + e.name.toUpperCase() + '</div>' +
+        '<div class="tr" id="gearRead_' + e.id + '">—</div>' +
+        '<div class="prog"><i id="gearProg_' + e.id + '"></i></div>';
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = 'USE'; b.id = 'gearBtn_' + e.id;
+      b.addEventListener('click', function(){ useGearUi(e.id); });
+      d.appendChild(b);
+      g.appendChild(d);
+    });
+  }
+  var GEAR_TIME = { freezing: 2.5, orbs: 3, uv: 2.5, emf5: 3, evp: 0, spiritbox: 3.5, rl: 2.5, cpm500: 4 };
+  function useGearUi(id){
+    if (S.phase === 'closed') return;
+    if (id === 'evp'){ listenEvp(); return; }
+    if (R.gearBusy[id]) return;
+    R.gearBusy[id] = true;
+    var dur = GEAR_TIME[id] || 2.5, el = 0;
+    var btn = $('gearBtn_' + id); btn.disabled = true;
+    var hunt = R.huntSeq;
+    var iv = setInterval(function(){
+      if (hunt !== R.huntSeq){ clearInterval(iv); return; }
+      el += 0.1;
+      $('gearProg_' + id).style.width = Math.min(100, el / dur * 100) + '%';
+      if (el >= dur){
+        clearInterval(iv);
+        R.gearBusy[id] = false; btn.disabled = false;
+        $('gearProg_' + id).style.width = '0%';
+        finishGear(id);
+      }
+    }, 100);
+  }
+  function gearText(id, res){
+    var e = EVIDENCE.filter(function(x){ return x.id === id; })[0];
+    if (res === 'weak') return { txt: 'Too far / weak signal — move closer to the hotspot.', cls: '' };
+    if (res === 'found'){
+      var t = { freezing: fmt(R.temp, 1) + ' °C — FREEZING', orbs: 'ORBS OBSERVED', uv: 'ECTOPLASM GLOWS',
+                emf5: 'EMF LEVEL 5', evp: 'EVP RECORDED', spiritbox: 'SPIRIT BOX REPLY', rl: 'ORANGE GLOW', cpm500: Math.round(R.cpm) + ' cpm' };
+      return { txt: t[id] + ' — ' + e.name + ' FOUND', cls: 'hit' };
+    }
+    return { txt: 'No ' + e.name.toLowerCase() + ' — ruled out', cls: 'neg' };
+  }
+  function finishGear(id){
+    var res = game.useGear(id, Math.max(R.proximity, R.locked ? 1 : 0));
+    var gt = gearText(id, res);
+    var el = $('gearRead_' + id);
+    if (el && id !== 'freezing' && id !== 'cpm500' && id !== 'emf5'){ el.textContent = res === 'found' ? 'FOUND' : (res === 'negative' ? 'NONE' : 'WEAK'); el.className = 'tr ' + gt.cls; }
+    log(EVIDENCE.filter(function(x){ return x.id === id; })[0].gear + ': ' + gt.txt, R.mode === 'sim');
+    renderJournal();
+  }
+
+  /* ---------- EVP ---------- */
+  function addEvpWord(w, sim){
+    var s = document.createElement('span');
+    s.textContent = '“' + w + '”' + (sim ? ' (sim)' : '');
+    $('evpWords').appendChild(s);
+  }
+  function listenEvp(){
+    if (S.phase === 'closed') return;
+    var prox = Math.max(R.proximity, R.locked ? 1 : 0);
+    var btn = $('btnEvpListen'); btn.disabled = true;
+    var el = 0;
+    var hunt = R.huntSeq;
+    var iv = setInterval(function(){
+      if (hunt !== R.huntSeq){ clearInterval(iv); btn.disabled = false; return; }
+      el += 0.1;
+      if (el >= 3){
+        clearInterval(iv); btn.disabled = false;
+        var res = game.useGear('evp', prox);
+        var sim = !(R.mic.live);
+        if (res === 'found'){
+          var w = EVP_WORDS[Math.floor(Math.random() * EVP_WORDS.length)];
+          addEvpWord(w, sim);
+          log('EVP RECORDER: voice captured — “' + w + '” — EVP Recording FOUND' + (sim ? ' (simulated voice)' : ''), sim);
+        } else if (res === 'negative'){
+          log('EVP RECORDER: playback clean — EVP Recording ruled out', sim);
+        } else {
+          log('EVP RECORDER: too far from the hotspot to hear anything', sim);
+        }
+        var er = $('gearRead_evp'); if (er){ er.textContent = res === 'found' ? 'FOUND' : (res === 'negative' ? 'NONE' : 'WEAK'); }
+        renderJournal();
+      }
+    }, 100);
+    log('EVP RECORDER: listening for 3 s…', !R.mic.live);
+  }
+
+  function startMic(){
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      $('micStatus').textContent = 'This browser does not expose the microphone to pages' + (isSecure() ? '.' : ' (needs HTTPS or localhost).') + ' Simulated EVP still works.';
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      var ctx = new AC();
+      if (ctx.state === 'suspended' && ctx.resume) { try { ctx.resume(); } catch (e){} }
+      var srcNode = ctx.createMediaStreamSource(stream);
+      var an = ctx.createAnalyser();
+      an.fftSize = 1024;
+      srcNode.connect(an);
+      R.mic.stream = stream; R.mic.ctx = ctx; R.mic.analyser = an; R.mic.live = true;
+      $('btnMic').textContent = 'MIC LIVE'; $('btnMic').disabled = true;
+      $('btnRec').disabled = typeof MediaRecorder === 'undefined';
+      $('micStatus').textContent = typeof MediaRecorder === 'undefined'
+        ? 'Microphone live (level meter only — this browser has no MediaRecorder).'
+        : 'Microphone live. Record EVP clips and play them back; loud spikes during recording are flagged.';
+      log('Microphone enabled.');
+    }).catch(function(err){
+      var why = err && err.name ? err.name : 'error';
+      var hint = why === 'NotAllowedError' ? ' Permission was denied or dismissed — allow the microphone in the browser settings to record real EVP.'
+               : (why === 'NotFoundError' ? ' No microphone was found.' : (why === 'NotReadableError' ? ' The microphone is busy in another app.' : ''));
+      $('micStatus').textContent = 'Microphone unavailable: ' + why + '.' + hint + ' Simulated EVP still works.';
+      log('Microphone not available (' + (err && err.name ? err.name : 'error') + ').');
+    });
+  }
+  function toggleRecord(){
+    var m = R.mic;
+    if (!m.live) return;
+    if (!m.recording){
+      try {
+        var opts = null;
+        if (MediaRecorder.isTypeSupported){
+          var types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/aac', 'audio/ogg;codecs=opus'];
+          for (var ti = 0; ti < types.length; ti++){ if (MediaRecorder.isTypeSupported(types[ti])){ opts = { mimeType: types[ti] }; break; } }
+        }
+        m.rec = opts ? new MediaRecorder(m.stream, opts) : new MediaRecorder(m.stream);
+      }
+      catch (e){
+        try { m.rec = new MediaRecorder(m.stream); }
+        catch (e2){ $('micStatus').textContent = 'Recording not supported here: ' + e2.name + '. LISTEN FOR EVP WORDS still works.'; return; }
+      }
+      m.chunks = []; m.spikes = [];
+      m.rec.ondataavailable = function(ev){ if (ev.data && ev.data.size) m.chunks.push(ev.data); };
+      m.rec.onstop = function(){
+        var blobType = m.rec.mimeType || (m.chunks[0] && m.chunks[0].type) || '';
+        var blob = blobType ? new Blob(m.chunks, { type: blobType }) : new Blob(m.chunks);
+        var url = URL.createObjectURL(blob);
+        var clip = { url: url, spikes: m.spikes.slice(), at: new Date(), words: [] };
+        /* EVP word check on playback: if near the ghost and it leaves EVP, a word is heard in the clip */
+        var prox = Math.max(R.proximity, R.locked ? 1 : 0);
+        if (S.phase !== 'closed' && prox >= 0.45 && game.hasEvidence('evp')){
+          var w = EVP_WORDS[Math.floor(Math.random() * EVP_WORDS.length)];
+          clip.words.push(w);
+          addEvpWord(w, false);
+          game.useGear('evp', prox);
+          log('EVP CLIP: voice heard on playback — “' + w + '” — EVP Recording FOUND');
+          renderJournal();
+        } else if (S.phase !== 'closed' && prox >= 0.6 && !game.hasEvidence('evp') && clip.spikes.length === 0){
+          game.useGear('evp', prox);
+          log('EVP CLIP: playback clean — EVP Recording ruled out');
+          renderJournal();
+        }
+        R.clips.push(clip);
+        renderClips();
+      };
+      m.rec.start();
+      m.recording = true;
+      $('recDot').className = 'recdot on';
+      $('btnRec').textContent = '■ STOP RECORDING';
+      m.spikeTimer = setInterval(function(){
+        if (m.db > -28) m.spikes.push({ t: new Date(), db: m.db });
+      }, 100);
+      log('EVP recording started.');
+    } else {
+      m.recording = false;
+      clearInterval(m.spikeTimer);
+      try { m.rec.stop(); } catch (e){}
+      $('recDot').className = 'recdot';
+      $('btnRec').innerHTML = '&#9679; RECORD EVP';
+      log('EVP recording stopped.');
+    }
+  }
+  function renderClips(){
+    var ul = $('clips'); ul.innerHTML = '';
+    R.clips.forEach(function(c, i){
+      var li = document.createElement('li');
+      var lab = document.createElement('span');
+      lab.textContent = 'CLIP ' + (i + 1) + ' · ' + c.at.toLocaleTimeString() + ' · spikes ' + c.spikes.length +
+        (c.words.length ? ' · EVP: “' + c.words.join('”, “') + '”' : '');
+      var a = document.createElement('audio');
+      a.controls = true; a.src = c.url;
+      li.appendChild(lab); li.appendChild(a);
+      ul.appendChild(li);
+    });
+  }
+
+  /* ---------- journal ---------- */
+  function buildJournal(){
+    var el = $('evList'); el.innerHTML = '';
+    EVIDENCE.forEach(function(e){
+      var row = document.createElement('div');
+      row.className = 'evrow'; row.id = 'evrow_' + e.id;
+      row.innerHTML = '<div class="en">' + e.name + (e.star ? ' ★' : '') + '<small>' + e.gear + ' — ' + e.hint + '</small></div>';
+      var b = document.createElement('button');
+      b.type = 'button'; b.id = 'evbtn_' + e.id; b.textContent = 'UNKNOWN';
+      b.addEventListener('click', function(){
+        if (S.phase === 'closed') return;
+        game.cycleMark(e.id); renderJournal();
+      });
+      row.appendChild(b);
+      el.appendChild(row);
+    });
+    var gl = $('ghostList'); gl.innerHTML = '';
+    GHOSTS.forEach(function(g){
+      var c = document.createElement('button');
+      c.type = 'button'; c.className = 'gcard'; c.id = 'ghost_' + g.id;
+      c.innerHTML = '<div class="gn">' + g.name + '</div><div class="ge">' +
+        g.evidence.map(function(id){ return EVIDENCE.filter(function(e){ return e.id === id; })[0].name; }).join(' · ') + '</div>';
+      c.addEventListener('click', function(){
+        if (S.phase === 'closed') return;
+        if (c.className.indexOf('out') >= 0) return;
+        S.pick = g.id;
+        renderJournal();
+      });
+      gl.appendChild(c);
+    });
+  }
+  function renderJournal(){
+    EVIDENCE.forEach(function(e){
+      var m = S.marks[e.id] || 'unknown';
+      $('evrow_' + e.id).className = 'evrow' + (m === 'found' ? ' found' : (m === 'ruled' ? ' ruled' : ''));
+      $('evbtn_' + e.id).textContent = m === 'found' ? 'FOUND' : (m === 'ruled' ? 'RULED OUT' : 'UNKNOWN');
+    });
+    var rem = game.remaining();
+    var remIds = rem.map(function(g){ return g.id; });
+    GHOSTS.forEach(function(g){
+      var c = $('ghost_' + g.id);
+      var out = remIds.indexOf(g.id) < 0;
+      c.className = 'gcard' + (out ? ' out' : '') + (S.pick === g.id && !out ? ' pick' : '');
+    });
+    if (S.pick && remIds.indexOf(S.pick) < 0) S.pick = null;
+    $('jCount').textContent = rem.length + ' OF 44 GHOST TYPES STILL POSSIBLE · FOUND ' + game.foundList().length + ' · RULED OUT ' + game.ruledList().length;
+    $('btnDiagnose').disabled = !S.pick || !S.located || S.phase === 'closed' || S.phase === 'resolve';
+    if (!S.located) $('diagNote').textContent = 'Mark the ghost location first, then select a ghost type and confirm.';
+    else if (S.phase === 'resolve' && S.guess) $('diagNote').textContent = 'Diagnosis confirmed: ' + S.guess.name + '. Choose TRAP or BANISH.';
+    else if (S.diagnosis && S.phase === 'closed') $('diagNote').textContent = 'Case closed.';
+    else $('diagNote').textContent = S.pick ? 'Selected: ' + GHOSTS.filter(function(g){ return g.id === S.pick; })[0].name + '. Confirm to lock in the diagnosis.' : 'Select a ghost type above, then confirm your diagnosis.';
+    renderResolve();
+  }
+  function renderResolve(){
+    if (S.phase === 'resolve'){
+      $('resolveNote').textContent = 'Diagnosis: ' + S.guess.name + '. TRAP works by holding the EMF lock. BANISH uses the ritual for the ' + S.guess.name + ' — a wrong diagnosis lets the ghost break free.';
+    } else if (S.phase === 'closed'){
+      $('resolveNote').textContent = 'Case closed — ' + (S.outcome === 'win' ? 'WIN' : 'LOSS') + '. Start a NEW HUNT.';
+    } else {
+      $('resolveNote').textContent = 'Locate the ghost and confirm a diagnosis to arm the containment gear.';
+    }
+    $('trapBox').className = S.trapActive ? '' : 'hidden';
+    $('banishBox').className = S.banishActive ? '' : 'hidden';
+  }
+
+  /* ---------- banish UI ---------- */
+  function renderBanish(){
+    var seq = $('ritualSeq'); seq.innerHTML = '';
+    S.banishSeq.forEach(function(s, i){
+      var d = document.createElement('div');
+      d.className = 'step' + (i < S.banishProgress ? ' ok' : '');
+      d.textContent = (i + 1) + '. ' + (i < S.banishProgress ? s : '???');
+      seq.appendChild(d);
+    });
+    var seals = $('seals'); seals.innerHTML = '';
+    SEALS.forEach(function(s){
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = s;
+      b.addEventListener('click', function(){ doBanishStep(s); });
+      seals.appendChild(b);
+    });
+  }
+  function doBanishStep(seal){
+    var near = R.proximity >= 0.4 || R.locked;
+    var r = game.banishStep(seal, near);
+    if (r === 'far'){ $('banishTxt').textContent = 'Too far from the ghost — move back to the hotspot to place seals.'; return; }
+    if (r === 'step'){ log('BANISH: seal ' + seal + ' placed.'); renderBanish(); $('banishTxt').textContent = 'Seal accepted. Next seal…'; }
+    else if (r === 'mistake'){ log('BANISH: wrong seal (' + seal + '). Ritual reset. Mistakes ' + S.banishMistakes + '/3.'); renderBanish(); $('banishTxt').textContent = 'Wrong seal — the ritual reset. Mistakes ' + S.banishMistakes + ' of 3.'; }
+    else if (r === 'banished' || r === 'wrong' || r === 'collapsed'){ log('BANISH: ' + r + '.'); endCase(); }
+  }
+
+  /* ---------- case end ---------- */
+  function endCase(){
+    renderJournal();
+    var win = S.outcome === 'win';
+    $('dbTitle').textContent = win ? 'CASE CLOSED — ' + (S.method === 'trap' ? 'GHOST TRAPPED' : 'GHOST BANISHED') : 'CASE FAILED — GHOST ESCAPED';
+    $('dbTitle').className = win ? 'win' : 'loss';
+    $('dbLead').textContent = S.reason;
+    var evName = function(id){ return EVIDENCE.filter(function(e){ return e.id === id; })[0].name; };
+    var rows = [
+      ['CASE', '#' + S.caseNo],
+      ['ACTUAL GHOST', S.ghost.name],
+      ['YOUR DIAGNOSIS', S.guess ? S.guess.name + (S.guess.id === S.ghost.id ? ' (correct)' : ' (wrong)') : 'none'],
+      ['METHOD', S.method ? S.method.toUpperCase() : '—'],
+      ['ACTUAL EVIDENCE', S.ghost.evidence.map(evName).join(', ')],
+      ['EVIDENCE COLLECTED', S.collected.length ? S.collected.map(evName).join(', ') : 'none'],
+      ['EMF PEAK', fmt(S.peaks.emf, 1) + ' µT (level ' + emfLevel(S.peaks.emf) + ')'],
+      ['VAR-RHO PEAK', 'variance ' + fmt(S.peaks.variance, 1) + ' · |rho| ' + fmt(Math.abs(S.peaks.rho), 2)],
+      ['SENSOR MODE', R.mode === 'real' ? 'REAL SENSORS' + (D.used ? ' (external dongle)' : (R.magLive ? ' (magnetometer live)' : ' (no magnetometer — simulated EMF)')) : 'FIELD SIMULATOR']
+    ];
+    $('dbTable').innerHTML = rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('');
+    $('overlay').className = 'overlay on';
+  }
+
+  function newHunt(){
+    game.newHunt();
+    R.huntSeq = (R.huntSeq || 0) + 1;
+    R.gearBusy = {};
+    EVIDENCE.forEach(function(e){
+      var b = $('gearBtn_' + e.id); if (b) b.disabled = false;
+      var p = $('gearProg_' + e.id); if (p) p.style.width = '0%';
+    });
+    $('btnEvpListen').disabled = false;
+    S.pick = null;
+    R.player = { x: 5, y: 9.2, bearing: 0 };
+    R.trail = []; R.magWin = []; R.motionWin = []; R.lock = 0; R.locked = false;
+    R.temp = 19; R.cpm = 30;
+    $('evpWords').innerHTML = '';
+    $('overlay').className = 'overlay';
+    $('locateNote').textContent = 'Follow rising µT and Var-Rho alerts toward the hotspot. Hold a steady lock (close + facing it) to mark the location.';
+    $('caseId').textContent = '— CASE #' + S.caseNo;
+    EVIDENCE.forEach(function(e){
+      var el = $('gearRead_' + e.id);
+      if (el && ['freezing', 'cpm500', 'emf5'].indexOf(e.id) < 0){ el.textContent = '—'; el.className = 'tr'; }
+    });
+    log('New hunt — case #' + S.caseNo + '. Sweep the room.', R.mode === 'sim');
+    renderJournal();
+  }
+
+  /* ---------- movement ---------- */
+  function move(kind){
+    if (kind === 'l') R.player.bearing = norm360(R.player.bearing - 15);
+    else if (kind === 'r') R.player.bearing = norm360(R.player.bearing + 15);
+    else {
+      var dir = kind === 'f' ? 1 : -1;
+      var a = R.player.bearing * Math.PI / 180;
+      R.player.x = Math.max(0.3, Math.min(9.7, R.player.x + Math.sin(a) * 0.6 * dir));
+      R.player.y = Math.max(0.3, Math.min(9.7, R.player.y - Math.cos(a) * 0.6 * dir));
+    }
+  }
+
+  /* ---------- sensors ---------- */
+  function requestIosPermissions(){
+    var jobs = [];
+    try {
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function')
+        jobs.push(DeviceOrientationEvent.requestPermission().then(function(s){ return 'orientation:' + s; }, function(){ return 'orientation:denied'; }));
+    } catch (e){}
+    try {
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function')
+        jobs.push(DeviceMotionEvent.requestPermission().then(function(s){ return 'motion:' + s; }, function(){ return 'motion:denied'; }));
+    } catch (e){}
+    return Promise.all(jobs);
+  }
+  function startMagnetometer(){
+    if (!('Magnetometer' in window)) return Promise.resolve('unsupported');
+    try {
+      var m = new Magnetometer({ frequency: 20 });
+      m.addEventListener('reading', function(){
+        R.mag = { x: m.x, y: m.y, z: m.z, m: Math.sqrt(m.x * m.x + m.y * m.y + m.z * m.z) };
+        R.magLive = true;
+      });
+      m.addEventListener('error', function(ev){
+        R.magLive = false;
+        log('Magnetometer error: ' + (ev.error && ev.error.name ? ev.error.name : 'unknown') + '. EMF falls back to the simulator.');
+        updateModeUi();
+      });
+      m.start();
+      R.magSensor = m;
+      return Promise.resolve('started');
+    } catch (e){
+      return Promise.resolve('error:' + e.name);
+    }
+  }
+  function onOrientation(ev){
+    var h = null;
+    if (typeof ev.webkitCompassHeading === 'number') h = ev.webkitCompassHeading;
+    else if (ev.absolute === true && typeof ev.alpha === 'number'){ h = 360 - ev.alpha; R.compassRelative = false; }
+    else if (typeof ev.alpha === 'number'){ h = 360 - ev.alpha; if (ev.type !== 'deviceorientationabsolute') R.compassRelative = true; }
+    if (h === null || !isFinite(h)) return;
+    R.orientLive = true;
+    R.heading = norm360(h);
+    if (R.mode === 'real') R.player.bearing = norm360(R.heading - R.headingOffset);
+  }
+  function onMotion(ev){
+    var a = ev.accelerationIncludingGravity || ev.acceleration;
+    if (!a || a.x === null || a.x === undefined) return;
+    R.motionLive = true;
+    var mag = Math.sqrt((a.x || 0) * (a.x || 0) + (a.y || 0) * (a.y || 0) + (a.z || 0) * (a.z || 0));
+    R.motionMag = mag;
+    if (R.mode !== 'real') return;
+    var now = Date.now();
+    /* step detection: shake/step spike */
+    var lin = ev.acceleration && ev.acceleration.x !== null && ev.acceleration.x !== undefined
+      ? Math.sqrt(ev.acceleration.x * ev.acceleration.x + ev.acceleration.y * ev.acceleration.y + ev.acceleration.z * ev.acceleration.z)
+      : Math.abs(mag - 9.81);
+    if (lin > 2.2 && now - R.lastStepAt > 450){ R.lastStepAt = now; move('f'); }
+    /* tilt forward to step: beta drops when the top of the phone tips away */
+    if (typeof ev.rotationRate === 'object' && ev.rotationRate && typeof ev.rotationRate.beta === 'number'){
+      /* rotationRate is used only for display stability; no action */
+    }
+  }
+  var sensorsStarted = false;
+  function enableSensors(){
+    if (!isSecure()){
+      R.mode = 'sim';
+      updateModeUi();
+      setStatus('Phone sensors need a secure page (HTTPS or localhost). Staying in the Field Simulator.', 'err');
+      log('Real sensors refused: page is not a secure context.', true);
+      return;
+    }
+    requestIosPermissions().then(function(res){
+      if (res && res.length) log('iOS permission: ' + res.join(', '));
+      R.iosDenied = !!(res && res.length && res.every(function(s){ return /denied/.test(s); }));
+      if (!sensorsStarted){
+        window.addEventListener('deviceorientation', onOrientation, true);
+        window.addEventListener('deviceorientationabsolute', onOrientation, true);
+        window.addEventListener('devicemotion', onMotion, true);
+        sensorsStarted = true;
+      }
+      return startMagnetometer();
+    }).then(function(magRes){
+      setTimeout(function(){
+        R.mode = 'real';
+        var parts = [];
+        parts.push(R.magLive ? 'magnetometer live' : 'magnetometer unavailable (' + magRes + ') — EMF simulated');
+        parts.push(R.orientLive ? ('compass live' + (R.compassRelative ? ' (relative)' : '')) : 'compass unavailable — use the TURN LEFT / TURN RIGHT buttons');
+        parts.push(R.motionLive ? 'motion live' : 'motion unavailable');
+        if (R.iosDenied) parts.push('motion & orientation permission denied');
+        setStatus('Real sensor mode: ' + parts.join(' · ') + '.', (R.magLive || D.live) ? 'live' : 'sim');
+        $('sensorNote').textContent = 'Real EMF = phone magnetometer magnitude + the haunting overlay, so the hunt stays playable in a quiet room. Readings are labeled MAG+HAUNT. iPhone Safari does not expose raw magnetometer data; it falls back to simulated EMF with real compass/motion.';
+        updateModeUi();
+        log('Sensor mode: REAL — ' + parts.join(' · ') + '.');
+      }, 700);
+    });
+  }
+  function updateModeUi(){
+    $('modeReal').className = R.mode === 'real' ? 'on' : '';
+    $('modeSim').className = R.mode === 'sim' ? 'on' : '';
+    var simShown = R.mode === 'sim' || (!R.magLive && !D.live);
+    $('simBanner').className = 'sim-banner' + (simShown ? ' on' : '');
+    $('simBanner').innerHTML = R.mode === 'sim'
+      ? '&#9888; FIELD SIMULATOR — SIMULATED READINGS &#9888;'
+      : '&#9888; REAL MODE — NO MAGNETOMETER, EMF SIMULATED &#9888;';
+    $('simControls').className = R.mode === 'sim' ? '' : 'hidden';
+    $('realControls').className = R.mode === 'real' ? '' : 'hidden';
+    if (R.mode === 'sim') setStatus('Field simulator. Drag on the radar or use the controls to sweep. Tap ENABLE PHONE SENSORS on a phone for real sensors.', 'sim');
+    $('lamp').className = 'lamp ' + ((R.mode === 'real' && R.magLive) || D.live ? 'live' : 'sim');
+  }
+
+
+  /* =====================================================================
+     CAMERA ANOMALY SENSOR — rear camera, frame-difference motion and
+     light-shift detection, night-vision / false-color HUD.
+     Falls back to a simulated camera view when no camera is available
+     or permission is denied. Frames stay on the device.
+     ===================================================================== */
+  var CAM = {
+    stream: null, live: false, sim: false, facing: 'environment',
+    w: 160, h: 120, prev: null, prevMean: null,
+    motion: 0, light: 0, score: 0, events: 0, lastEventAt: 0,
+    view: 'night', timer: null, lastErr: ''
+  };
+  var camSegs = [];
+  (function(){
+    var b = $('camBar');
+    for (var i = 0; i < SEGS; i++){ var s = document.createElement('i'); b.appendChild(s); camSegs.push(s); }
+  })();
+  var camWork = document.createElement('canvas');
+  camWork.width = CAM.w; camWork.height = CAM.h;
+  var camPix = document.createElement('canvas');
+  camPix.width = CAM.w; camPix.height = CAM.h;
+
+  function camStatus(txt, cls){
+    $('camStatus').textContent = txt;
+    $('camLamp').className = 'lamp' + (cls ? ' ' + cls : '');
+  }
+  function stopCameraTracks(){
+    if (CAM.stream){
+      try { CAM.stream.getTracks().forEach(function(t){ t.stop(); }); } catch (e){}
+    }
+    CAM.stream = null; CAM.live = false;
+    var v = $('camVideo'); try { v.srcObject = null; } catch (e){}
+  }
+  function startSimCamera(reason){
+    stopCameraTracks();
+    CAM.sim = true;
+    $('camSrc').textContent = 'SIM';
+    $('btnCam').textContent = 'STOP CAMERA';
+    $('btnCamSwitch').disabled = true;
+    camStatus('Simulated camera view — ' + reason + ' Motion and light shifts shown here are generated by the game.', 'sim');
+    log('Camera: simulated view (' + reason + ')', true);
+    runCamLoop();
+  }
+  function startCamera(){
+    if (CAM.live || CAM.sim){ stopCamera(); return; }
+    if (!isSecure()){ startSimCamera('this page is not a secure context (camera needs HTTPS or localhost).'); return; }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      startSimCamera('this browser does not expose a camera to pages.'); return;
+    }
+    camStatus('Requesting camera permission…', '');
+    var constraints = { audio: false, video: { facingMode: { ideal: CAM.facing }, width: { ideal: 640 }, height: { ideal: 480 } } };
+    navigator.mediaDevices.getUserMedia(constraints).catch(function(err){
+      /* some desktops reject facingMode constraints; retry with any camera */
+      if (err && (err.name === 'OverconstrainedError' || err.name === 'ConstraintNotSatisfiedError'))
+        return navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+      throw err;
+    }).then(function(stream){
+      CAM.stream = stream; CAM.sim = false; CAM.prev = null; CAM.prevMean = null;
+      var v = $('camVideo');
+      v.setAttribute('playsinline', ''); v.muted = true;
+      v.srcObject = stream;
+      var p = v.play(); if (p && p.catch) p.catch(function(){});
+      CAM.live = true;
+      $('camSrc').textContent = 'CAMERA';
+      $('btnCam').textContent = 'STOP CAMERA';
+      $('btnCamSwitch').disabled = false;
+      camStatus('Camera live. Watching for motion and light shifts.', 'live');
+      log('Camera anomaly sensor live.');
+      var track = stream.getVideoTracks && stream.getVideoTracks()[0];
+      if (track) track.addEventListener('ended', function(){
+        if (CAM.live){ stopCamera(); camStatus('Camera stopped by the device or browser.', 'err'); }
+      });
+      runCamLoop();
+    }).catch(function(err){
+      var why = err && err.name ? err.name : 'error';
+      var reason = why === 'NotAllowedError' || why === 'SecurityError' ? 'camera permission denied (' + why + ').'
+                 : why === 'NotFoundError' || why === 'DevicesNotFoundError' ? 'no camera found (' + why + ').'
+                 : why === 'NotReadableError' || why === 'TrackStartError' ? 'camera busy or unavailable (' + why + ').'
+                 : 'camera error (' + why + ').';
+      startSimCamera(reason);
+    });
+  }
+  function stopCamera(){
+    stopCameraTracks();
+    CAM.sim = false;
+    if (CAM.timer){ clearInterval(CAM.timer); CAM.timer = null; }
+    CAM.prev = null; CAM.prevMean = null;
+    $('camSrc').textContent = 'OFF';
+    $('btnCam').textContent = 'START CAMERA';
+    $('btnCamSwitch').disabled = true;
+    camStatus('Camera off. Start the camera to watch the live view for motion and sudden light shifts.', '');
+    drawCamIdle();
+  }
+  function switchCamera(){
+    if (!CAM.live) return;
+    CAM.facing = CAM.facing === 'environment' ? 'user' : 'environment';
+    stopCameraTracks();
+    CAM.live = false;
+    startCamera();
+  }
+  function runCamLoop(){
+    if (CAM.timer) clearInterval(CAM.timer);
+    CAM.timer = setInterval(analyzeCamera, 100);
+  }
+  function simCameraFrame(buf){
+    /* simulated night scene: dim noise + occasional drifting blob near the ghost signal */
+    var t = R.t, i, x, y;
+    var blobOn = (Math.sin(t * 0.37) > 0.2) || R.proximity > 0.6;
+    var bx = CAM.w * (0.5 + 0.3 * Math.sin(t * 0.6)), by = CAM.h * (0.5 + 0.25 * Math.cos(t * 0.43));
+    var flash = (Math.sin(t * 0.11) > 0.985) ? 40 : 0;
+    for (y = 0; y < CAM.h; y++){
+      for (x = 0; x < CAM.w; x++){
+        i = y * CAM.w + x;
+        var v = 28 + Math.random() * 10 + flash;
+        if (blobOn){
+          var d2 = (x - bx) * (x - bx) + (y - by) * (y - by);
+          if (d2 < 90) v += (1 - d2 / 90) * (60 + 80 * R.proximity);
+        }
+        buf[i] = Math.min(255, v);
+      }
+    }
+  }
+  function analyzeCamera(){
+    var W = CAM.w, H = CAM.h, n = W * H, i;
+    var gray = new Uint8Array(n);
+    if (CAM.live){
+      var v = $('camVideo');
+      if (!v.videoWidth){ return; }
+      var wc = camWork.getContext('2d', { willReadFrequently: true });
+      try {
+        wc.drawImage(v, 0, 0, W, H);
+        var img = wc.getImageData(0, 0, W, H).data;
+        for (i = 0; i < n; i++) gray[i] = (img[i * 4] * 0.299 + img[i * 4 + 1] * 0.587 + img[i * 4 + 2] * 0.114) | 0;
+      } catch (e){
+        /* e.g. frame not ready */
+        return;
+      }
+    } else if (CAM.sim){
+      simCameraFrame(gray);
+    } else return;
+
+    var mean = 0;
+    for (i = 0; i < n; i++) mean += gray[i];
+    mean /= n;
+    var diffMask = new Uint8Array(n);
+    var motion = 0, light = 0;
+    if (CAM.prev){
+      var changed = 0, lightShift = Math.abs(mean - CAM.prevMean);
+      for (i = 0; i < n; i++){
+        /* subtract the global brightness change so a light switch reads as LIGHT, not MOTION */
+        var d = (gray[i] - CAM.prev[i]) - (mean - CAM.prevMean);
+        if (d < 0) d = -d;
+        if (d > 22){ changed++; diffMask[i] = 1; }
+      }
+      motion = changed / n * 100;
+      light = lightShift;
+    }
+    CAM.prev = gray; CAM.prevMean = mean;
+    CAM.motion += (motion - CAM.motion) * 0.5;
+    CAM.light += (light - CAM.light) * 0.5;
+    var score = Math.min(100, CAM.motion * 6 + CAM.light * 2.5);
+    CAM.score = score;
+
+    var anomaly = CAM.motion > 2.5 || CAM.light > 12;
+    var now = Date.now();
+    if (anomaly && now - CAM.lastEventAt > 2500){
+      CAM.lastEventAt = now; CAM.events++;
+      $('camEvents').textContent = CAM.events;
+      log('CAMERA: ' + (CAM.light > 12 ? 'light shift ' + CAM.light.toFixed(1) : 'motion ' + CAM.motion.toFixed(1) + '%') + ' detected' + (CAM.sim ? ' (simulated view)' : ''), CAM.sim);
+    }
+    renderCamera(gray, diffMask, anomaly);
+  }
+  function renderCamera(gray, mask, anomaly){
+    var W = CAM.w, H = CAM.h, n = W * H, i;
+    var pc = camPix.getContext('2d');
+    var out = pc.createImageData(W, H);
+    var o = out.data;
+    for (i = 0; i < n; i++){
+      var g = gray[i], r, gg, b;
+      if (CAM.view === 'night'){
+        r = g * 0.15; gg = Math.min(255, g * 1.25 + 18); b = g * 0.25;
+      } else if (CAM.view === 'false'){
+        /* false color: dark blue -> cyan -> green -> yellow -> red */
+        var f = g / 255;
+        r = Math.max(0, Math.min(255, (f - 0.5) * 4 * 255));
+        gg = Math.max(0, Math.min(255, f < 0.5 ? f * 3 * 255 : (1 - f) * 3 * 255 + 60));
+        b = Math.max(0, Math.min(255, (0.6 - f) * 2.2 * 255));
+      } else {
+        r = gg = b = g;
+      }
+      if (mask[i]){ r = 255; gg = Math.min(gg, 90); b = Math.min(b, 80); }
+      o[i * 4] = r; o[i * 4 + 1] = gg; o[i * 4 + 2] = b; o[i * 4 + 3] = 255;
+    }
+    pc.putImageData(out, 0, 0);
+    var c = $('camView'), ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(camPix, 0, 0, c.width, c.height);
+    /* HUD overlay */
+    var CW = c.width, CH = c.height;
+    ctx.strokeStyle = anomaly ? 'rgba(255,107,94,0.9)' : 'rgba(125,255,154,0.55)';
+    ctx.lineWidth = 1.5;
+    var m = 14, L = 18;
+    [[m, m, 1, 1], [CW - m, m, -1, 1], [m, CH - m, 1, -1], [CW - m, CH - m, -1, -1]].forEach(function(k){
+      ctx.beginPath(); ctx.moveTo(k[0] + k[2] * L, k[1]); ctx.lineTo(k[0], k[1]); ctx.lineTo(k[0], k[1] + k[3] * L); ctx.stroke();
+    });
+    ctx.beginPath(); ctx.moveTo(CW / 2 - 10, CH / 2); ctx.lineTo(CW / 2 + 10, CH / 2); ctx.moveTo(CW / 2, CH / 2 - 10); ctx.lineTo(CW / 2, CH / 2 + 10); ctx.stroke();
+    ctx.font = '11px "Courier New", monospace'; ctx.textAlign = 'left';
+    ctx.fillStyle = 'rgba(201,209,201,0.9)';
+    ctx.fillText((CAM.sim ? 'SIMULATED VIEW' : 'LIVE CAMERA') + ' · ' + ({ night: 'NIGHT VISION', false: 'FALSE COLOR', raw: 'RAW' })[CAM.view], 10, CH - 8);
+    if (anomaly){
+      ctx.fillStyle = 'rgba(255,107,94,0.95)'; ctx.textAlign = 'right';
+      ctx.fillText('▲ ANOMALY', CW - 10, 20);
+    }
+    /* readouts */
+    $('camMotion').innerHTML = fmt(CAM.motion, 1) + '<small>%</small>';
+    $('camMotion').className = 'val ' + (CAM.motion > 6 ? 'red' : (CAM.motion > 2.5 ? 'orange' : 'green'));
+    $('camLight').textContent = fmt(CAM.light, 1);
+    $('camLight').className = 'val ' + (CAM.light > 25 ? 'red' : (CAM.light > 12 ? 'orange' : 'green'));
+    $('camScoreTxt').textContent = Math.round(CAM.score);
+    paintSegs(camSegs, CAM.score / 100, function(f){ return f < 0.35 ? 'on-calm' : (f < 0.7 ? 'on-active' : 'on-spike'); });
+    var vb = $('camVerdict');
+    vb.className = 'vr ' + (anomaly ? (CAM.score > 70 ? 'red' : 'orange') : 'green');
+    vb.firstChild.nodeValue = anomaly ? 'CAMERA: CHANGE DETECTED' : 'CAMERA: QUIET';
+    $('camSub').textContent = 'Motion ' + fmt(CAM.motion, 1) + '% of frame changed · light shift ' + fmt(CAM.light, 1) +
+      ' · ' + CAM.events + ' event' + (CAM.events === 1 ? '' : 's') + (CAM.sim ? ' · simulated view' : ' · changed pixels marked red');
+  }
+  function drawCamIdle(){
+    var c = $('camView'), ctx = c.getContext('2d');
+    ctx.fillStyle = '#020403'; ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#2e5d7d'; ctx.font = '13px "Courier New", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('CAMERA OFF', c.width / 2, c.height / 2);
+    $('camVerdict').className = 'vr green';
+    $('camVerdict').firstChild.nodeValue = 'CAMERA: STANDBY';
+  }
+  function cycleCamView(){
+    CAM.view = CAM.view === 'night' ? 'false' : (CAM.view === 'false' ? 'raw' : 'night');
+    var name = { night: 'NIGHT VISION', false: 'FALSE COLOR', raw: 'RAW' }[CAM.view];
+    $('btnCamView').textContent = 'VIEW: ' + name;
+    $('camViewMode').textContent = name;
+  }
+
+  /* =====================================================================
+     EXTERNAL SENSOR DONGLE — optional Web Serial / Web Bluetooth hook.
+     Reads numeric µT / sensor lines. Never throws on unsupported browsers.
+     ===================================================================== */
+  var D = {
+    kind: null, live: false, used: false, ut: null, axes: null, lastAt: 0, lines: 0,
+    baseline: null, baseN: 0, port: null, reader: null, device: null, buf: '', closing: false
+  };
+  function dongleStatus(txt, cls){
+    $('dongleStatus').textContent = txt;
+    $('dongleStatus').className = 'note dongle-state' + (cls === 'live' ? ' live' : '');
+    $('dongleLamp').className = 'lamp' + (cls ? ' ' + cls : '');
+  }
+  function dongleSupportNote(){
+    var serial = !!(navigator.serial && navigator.serial.requestPort);
+    var bt = !!(navigator.bluetooth && navigator.bluetooth.requestDevice);
+    var parts = [];
+    parts.push('USB serial: ' + (serial ? 'supported by this browser' : 'not supported by this browser (desktop Chrome / Edge support it)'));
+    parts.push('Bluetooth: ' + (bt ? 'supported by this browser' : 'not supported by this browser (iPhone Safari and some others do not expose Web Bluetooth)'));
+    if (!isSecure()) parts.push('both need HTTPS or localhost');
+    $('dongleSupport').textContent = parts.join(' · ') + '. Without a dongle the game plays in full.';
+    if (!serial) $('btnSerial').disabled = true;
+    if (!bt) $('btnBt').disabled = true;
+  }
+  /* Parse one line from a dongle. Returns { ut, axes } or null. */
+  function parseDongleLine(line){
+    if (!line) return null;
+    var s = String(line).trim();
+    if (!s) return null;
+    var labeled = s.match(/(?:emf|mag(?:netic)?|field|b)\s*[:=]?\s*(-?\d+(?:\.\d+)?)\s*(?:u|µ|μ)?t?\b/i);
+    var nums = (s.match(/-?\d+(?:\.\d+)?/g) || []).map(Number).filter(function(x){ return isFinite(x); });
+    if (!nums.length) return null;
+    if (labeled && labeled[1] !== undefined) return { ut: Math.abs(parseFloat(labeled[1])), axes: null };
+    if (nums.length >= 3){
+      var x = nums[nums.length - 3], y = nums[nums.length - 2], z = nums[nums.length - 1];
+      /* if the line ends with a magnitude after three axes (x,y,z,mag), prefer the magnitude */
+      if (nums.length >= 4 && Math.abs(nums[nums.length - 1] - Math.sqrt(x * x + y * y + z * z)) < 0.05 * Math.max(1, nums[nums.length - 1]))
+        return { ut: Math.abs(nums[nums.length - 1]), axes: [x, y, z] };
+      if (nums.length === 3) return { ut: Math.sqrt(x * x + y * y + z * z), axes: [x, y, z] };
+      return { ut: Math.abs(nums[nums.length - 1]), axes: null };
+    }
+    return { ut: Math.abs(nums[nums.length - 1]), axes: null };
+  }
+  function dongleLine(line){
+    var p = parseDongleLine(line);
+    D.lines++;
+    $('dongleLines').textContent = D.lines;
+    $('dongleLast').textContent = String(line).trim().slice(0, 22) || '—';
+    if (!p) return;
+    if (D.ut === null) { D.baseline = null; }
+    D.ut = p.ut; D.axes = p.axes; D.lastAt = Date.now();
+    if (!D.live){
+      D.live = true;
+      dongleStatus('Dongle live over ' + (D.kind === 'serial' ? 'USB serial' : 'Bluetooth') + '. EMF base now comes from the dongle.', 'live');
+      log('Dongle: first reading ' + p.ut.toFixed(1) + ' µT.');
+      updateModeUi();
+    }
+    D.used = true;
+    $('dongleVal').textContent = p.ut.toFixed(1) + ' µT';
+  }
+  function dongleBytes(text){
+    D.buf += text;
+    var parts = D.buf.split(/\r\n|\n|\r/);
+    D.buf = parts.pop();
+    if (D.buf.length > 200) D.buf = D.buf.slice(-200);
+    parts.forEach(dongleLine);
+    /* devices that send readings without a line break: use the partial line once it settles */
+    clearTimeout(D.partialTimer);
+    if (D.buf.trim() && /\d/.test(D.buf)){
+      D.partialTimer = setTimeout(function(){
+        var rest = D.buf; D.buf = '';
+        if (rest.trim()) dongleLine(rest);
+      }, 400);
+    }
+  }
+  function dongleClosed(why){
+    var was = D.kind;
+    D.live = false; D.kind = null; D.ut = null; D.axes = null; D.reader = null; D.port = null; D.device = null; D.buf = '';
+    $('btnDongleOff').disabled = true;
+    $('dongleLink').textContent = 'NONE';
+    $('dongleVal').textContent = '—';
+    dongleStatus('Dongle disconnected' + (why ? ' (' + why + ')' : '') + '. EMF returns to the ' + (R.mode === 'real' && R.magLive ? 'phone magnetometer' : 'Field Simulator') + '.', was ? 'sim' : '');
+    if (was) log('Dongle disconnected' + (why ? ': ' + why : '') + '.');
+    updateModeUi();
+  }
+  function connectSerial(){
+    if (!navigator.serial || !navigator.serial.requestPort){
+      dongleStatus('USB serial is not supported by this browser. Desktop Chrome or Edge can connect a USB dongle.', 'sim');
+      return;
+    }
+    if (!isSecure()){ dongleStatus('USB serial needs a secure page (HTTPS or localhost).', 'err'); return; }
+    if (D.kind) disconnectDongle();
+    dongleStatus('Choose the USB serial device…', '');
+    var baud = parseInt($('serialBaud').value, 10) || 115200;
+    navigator.serial.requestPort().then(function(port){
+      D.port = port;
+      return port.open({ baudRate: baud }).then(function(){
+        D.kind = 'serial'; D.closing = false;
+        $('dongleLink').textContent = 'USB ' + baud;
+        $('btnDongleOff').disabled = false;
+        dongleStatus('USB serial open at ' + baud + ' baud. Waiting for readings…', 'sim');
+        log('Dongle: USB serial opened at ' + baud + ' baud.');
+        readSerialLoop(port);
+      });
+    }).catch(function(err){
+      var why = err && err.name ? err.name : 'error';
+      dongleStatus(why === 'NotFoundError' ? 'No USB device was selected.' : (why === 'SecurityError' ? 'The browser did not allow the USB chooser here (it needs a direct tap on the button, and HTTPS or localhost).' : 'USB serial could not connect (' + why + ').'), 'sim');
+    });
+  }
+  function readSerialLoop(port){
+    (async function(){
+      var decoder = new TextDecoder();
+      try {
+        while (port.readable && !D.closing){
+          var reader = port.readable.getReader();
+          D.reader = reader;
+          try {
+            while (true){
+              var res = await reader.read();
+              if (res.done) break;
+              if (res.value) dongleBytes(typeof res.value === 'string' ? res.value : decoder.decode(res.value, { stream: true }));
+            }
+          } finally {
+            try { reader.releaseLock(); } catch (e){}
+          }
+        }
+        if (!D.closing) dongleClosed('device closed the connection');
+      } catch (e){
+        if (!D.closing) dongleClosed(e && e.name ? e.name : 'read error');
+      }
+    })();
+  }
+  var BT_SERVICES = [
+    'battery_service',
+    0xffe0, 0xfff0, 0xffe5,
+    '6e400001-b5a3-f393-e0a9-e50e24dcca9e', /* Nordic UART */
+    '0000ffe0-0000-1000-8000-00805f9b34fb',
+    '0000fff0-0000-1000-8000-00805f9b34fb'
+  ];
+  function connectBluetooth(){
+    if (!navigator.bluetooth || !navigator.bluetooth.requestDevice){
+      dongleStatus('Bluetooth is not supported by this browser. Android Chrome or desktop Chrome / Edge can connect a Bluetooth dongle.', 'sim');
+      return;
+    }
+    if (!isSecure()){ dongleStatus('Bluetooth needs a secure page (HTTPS or localhost).', 'err'); return; }
+    if (D.kind) disconnectDongle();
+    dongleStatus('Choose the Bluetooth device…', '');
+    navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: BT_SERVICES }).then(function(device){
+      D.device = device;
+      device.addEventListener('gattserverdisconnected', function(){ if (D.kind === 'bt') dongleClosed('Bluetooth link lost'); });
+      dongleStatus('Connecting to ' + (device.name || 'Bluetooth device') + '…', '');
+      return device.gatt.connect().then(function(server){
+        return server.getPrimaryServices();
+      }).then(function(services){
+        var jobs = services.map(function(svc){
+          return svc.getCharacteristics().then(function(chars){
+            return chars.filter(function(ch){ return ch.properties && (ch.properties.notify || ch.properties.indicate); });
+          }).catch(function(){ return []; });
+        });
+        return Promise.all(jobs);
+      }).then(function(lists){
+        var chars = [].concat.apply([], lists);
+        if (!chars.length) throw Object.assign(new Error('no notify characteristic'), { name: 'NoNotifyCharacteristic' });
+        return Promise.all(chars.map(function(ch){
+          ch.addEventListener('characteristicvaluechanged', function(ev){
+            var dv = ev.target.value;
+            var bytes = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength);
+            var text = new TextDecoder().decode(bytes);
+            if (/[\x20-\x7e]/.test(text)) dongleBytes(text.indexOf('\n') >= 0 || text.indexOf('\r') >= 0 ? text : text + '\n');
+            else if (bytes.length >= 2){
+              /* binary fallback: little-endian 16-bit values in tenths of µT */
+              var vals = [];
+              for (var i = 0; i + 1 < bytes.length; i += 2){ var v = bytes[i] | (bytes[i + 1] << 8); if (v > 32767) v -= 65536; vals.push(v / 10); }
+              dongleLine(vals.join(','));
+            }
+          });
+          return ch.startNotifications();
+        })).then(function(){
+          D.kind = 'bt'; D.closing = false;
+          $('dongleLink').textContent = 'BT';
+          $('btnDongleOff').disabled = false;
+          dongleStatus('Bluetooth connected to ' + (device.name || 'device') + '. Waiting for readings…', 'sim');
+          log('Dongle: Bluetooth connected (' + chars.length + ' notify channel' + (chars.length === 1 ? '' : 's') + ').');
+        });
+      });
+    }).catch(function(err){
+      var why = err && err.name ? err.name : 'error';
+      dongleStatus(why === 'NotFoundError' ? 'No Bluetooth device was selected.' : (why === 'SecurityError' ? 'The browser did not allow the Bluetooth chooser here (it needs a direct tap on the button, and HTTPS or localhost).' : 'Bluetooth could not connect (' + why + ').'), 'sim');
+      try { if (D.device && D.device.gatt && D.device.gatt.connected) D.device.gatt.disconnect(); } catch (e){}
+    });
+  }
+  function disconnectDongle(){
+    D.closing = true;
+    var port = D.port, reader = D.reader, dev = D.device;
+    (async function(){
+      try { if (reader) await reader.cancel(); } catch (e){}
+      try { if (port) await port.close(); } catch (e){}
+      try { if (dev && dev.gatt && dev.gatt.connected) dev.gatt.disconnect(); } catch (e){}
+    })();
+    dongleClosed('disconnected by user');
+  }
+  /* If the dongle goes quiet for 5 s, EMF falls back automatically (sampleEmf checks freshness). */
+  setInterval(function(){
+    if (D.live && Date.now() - D.lastAt > 5000){
+      D.live = false;
+      dongleStatus('Dongle connected but no readings for 5 s. EMF falls back until data resumes.', 'sim');
+      updateModeUi();
+    }
+  }, 1000);
+
+  /* ---------- wiring ---------- */
+  function wire(){
+    $('btnEnable').addEventListener('click', enableSensors);
+    $('modeReal').addEventListener('click', function(){ if (R.mode !== 'real') enableSensors(); });
+    $('modeSim').addEventListener('click', function(){ R.mode = 'sim'; updateModeUi(); log('Sensor mode: FIELD SIMULATOR.', true); });
+    $('btnNew').addEventListener('click', newHunt);
+    $('btnAgain').addEventListener('click', newHunt);
+    $('bearingSlider').addEventListener('input', function(){ R.player.bearing = norm360(parseFloat(this.value) || 0); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-move]'), function(b){
+      b.addEventListener('click', function(){ move(b.getAttribute('data-move')); });
+    });
+    $('btnRecenter').addEventListener('click', function(){ if (R.heading !== null){ R.headingOffset = R.heading; R.player.bearing = 0; } });
+    $('btnLocate').addEventListener('click', function(){
+      if (R.locked && game.markLocated()){
+        log('Location marked at ' + R.player.x.toFixed(1) + ', ' + R.player.y.toFixed(1) + ' — EMF ' + fmt(R.emf, 1) + ' µT.', R.mode === 'sim');
+        renderJournal();
+      }
+    });
+    $('btnCam').addEventListener('click', startCamera);
+    $('btnCamView').addEventListener('click', cycleCamView);
+    $('btnCamSwitch').addEventListener('click', switchCamera);
+    $('btnSerial').addEventListener('click', connectSerial);
+    $('btnBt').addEventListener('click', connectBluetooth);
+    $('btnDongleOff').addEventListener('click', disconnectDongle);
+    document.addEventListener('visibilitychange', function(){
+      /* pause camera analysis while hidden to save battery; it resumes on return */
+      if (document.hidden){ if (CAM.timer){ clearInterval(CAM.timer); CAM.timer = null; } }
+      else if ((CAM.live || CAM.sim) && !CAM.timer){ CAM.prev = null; runCamLoop(); }
+    });
+    $('btnMic').addEventListener('click', startMic);
+    $('btnRec').addEventListener('click', toggleRecord);
+    $('btnEvpListen').addEventListener('click', listenEvp);
+    $('btnDiagnose').addEventListener('click', function(){
+      if (!S.pick) return;
+      var r = game.diagnose(S.pick);
+      if (r.ok){ log('Diagnosis confirmed: ' + S.guess.name + '.'); renderJournal(); }
+    });
+    $('btnClearJournal').addEventListener('click', function(){
+      if (S.phase === 'closed') return;
+      S.marks = {}; S.collected = []; renderJournal();
+    });
+    $('btnTrap').addEventListener('click', function(){
+      var r = game.startTrap();
+      if (r.ok){ log('TRAP armed — hold the EMF lock.'); renderResolve(); }
+    });
+    $('btnBanish').addEventListener('click', function(){
+      var r = game.startBanish();
+      if (r.ok){
+        log('BANISH ritual for the ' + S.guess.name + ': ' + r.seq.join(' → '));
+        $('banishTxt').textContent = 'Ritual for the ' + S.guess.name + ': place the seals in this order — ' + r.seq.join(' → ') + '. Stand near the hotspot.';
+        renderBanish(); renderResolve();
+      }
+    });
+    document.addEventListener('keydown', function(ev){
+      var tag = ev.target && ev.target.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if ($('overlay').className.indexOf('on') >= 0) return;
+      var k = ev.key;
+      if (k === 'ArrowUp' || k === 'w') move('f');
+      else if (k === 'ArrowDown' || k === 's') move('b');
+      else if (k === 'ArrowLeft' || k === 'a') move('l');
+      else if (k === 'ArrowRight' || k === 'd') move('r');
+      else return;
+      ev.preventDefault();
+    });
+    /* radar drag: horizontal drag turns, vertical drag steps */
+    var drag = null;
+    var rc = $('radar');
+    rc.addEventListener('pointerdown', function(ev){ drag = { x: ev.clientX, y: ev.clientY }; try { rc.setPointerCapture(ev.pointerId); } catch (e){} });
+    rc.addEventListener('pointermove', function(ev){
+      if (!drag) return;
+      var dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+      if (Math.abs(dx) > 6){
+        if (R.mode === 'real' && R.orientLive && R.heading !== null){
+          /* compass steers in real mode; drag turns the compass offset instead so the turn sticks */
+          R.headingOffset = norm360(R.headingOffset - dx * 0.4);
+          R.player.bearing = norm360(R.heading - R.headingOffset);
+        } else R.player.bearing = norm360(R.player.bearing + dx * 0.4);
+        drag.x = ev.clientX;
+      }
+      if (Math.abs(dy) > 18){ move(dy < 0 ? 'f' : 'b'); drag.y = ev.clientY; }
+    });
+    var end = function(){ drag = null; };
+    rc.addEventListener('pointerup', end); rc.addEventListener('pointercancel', end);
+  }
+
+  /* ---------- main loop ---------- */
+  var trailTick = 0;
+  function frame(ts){
+    var dt = R.lastTs ? Math.min(0.1, (ts - R.lastTs) / 1000) : 0.016;
+    R.lastTs = ts;
+    R.t += dt;
+    R.sweepAngle = (R.sweepAngle + dt * 1.6) % (Math.PI * 2);
+    sampleEmf();
+    trailTick += dt;
+    if (trailTick > 0.25){
+      trailTick = 0;
+      R.trail.push({ x: R.player.x, y: R.player.y, ut: R.emf });
+      if (R.trail.length > 160) R.trail.shift();
+    }
+    if (S.trapActive){
+      var tr = game.tickTrap(dt, R.locked);
+      if (tr === 'trapped'){ log('TRAP: containment complete.'); endCase(); }
+    }
+    drawRadar();
+    drawWave();
+    renderHud();
+    requestAnimationFrame(frame);
+  }
+
+  buildGear();
+  buildJournal();
+  drawCamIdle();
+  dongleSupportNote();
+  wire();
+  updateModeUi();
+  newHunt();
+  if (!isSecure()) $('sensorNote').textContent = 'This page is not in a secure context. Phone sensors and the microphone need HTTPS (or localhost). The Field Simulator works anywhere, including opened as a local file.';
+  else $('sensorNote').textContent = 'Secure context detected. Phone sensors still need permission; desktop browsers usually have no magnetometer and use the Field Simulator.';
+  requestAnimationFrame(frame);
+
+  window.GhostHunter = { game: game, runtime: R, newHunt: newHunt, camera: CAM, dongle: D, parseDongleLine: parseDongleLine, feedDongleLine: dongleLine };
+})();
+</script>
+</body>
+</html>
