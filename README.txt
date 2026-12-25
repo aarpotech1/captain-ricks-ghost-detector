@@ -208,6 +208,16 @@ DEMO (public): the EMF meter only — ghost-detector-panel.html.
 FULL (private): everything above, plus the build notes and the
 dictionary and Bible text files.
 
+GHOST HUNTER — ghost-hunter-game.html
+A playable single-file browser game modeled on Captain Rick's
+Ghost Detector, by AARPOTECH. Open ghost-hunter-game.html in a
+browser to play. It carries the Var-Rho EMF sensor engine, 44
+ghosts, 8 evidence types, real phone sensor calibration, a live
+Camera Anomaly Sensor with night vision / false color / raw
+modes, and a USB Serial / Bluetooth External Sensor Dongle hook.
+Simulated readings stay labeled SIMULATED. The AARPOTECH
+Attribution License and the required credit ride on the game.
+
 BROWSERS
 Runs in every modern browser — Chrome, Edge, Firefox, Safari
 (desktop, Android, iPhone). Where a browser does not expose
